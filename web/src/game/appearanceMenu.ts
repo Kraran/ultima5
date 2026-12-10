@@ -8,6 +8,7 @@
  * Britannia (ultima5Mirror); another game shows its mirror in a scene of its own (chooseLook).
  */
 
+import { t as tx, type Key } from '../i18n/index.ts';
 import { readBritannia, tileAt } from '../data/maps.ts';
 import {
   addressedAsLady,
@@ -146,13 +147,15 @@ interface ValueRow {
 
 const hueName = (v: number): string => {
   const h = HUES[v];
-  return h === null ? 'default' : typeof h === 'string' ? h : HUE_NAMES[h / 30];
+  return h === null ? tx('look.default') : typeof h === 'string' ? h : tx(`look.hue.${HUE_NAMES[h / 30]}` as Key);
 };
 
 export const VALUES: readonly ValueRow[] = [
   // Those the game has drawn when the screen is shown (appearance.ts placeFigures).
   {
-    label: 'Figure',
+    get label() {
+      return tx('look.figure');
+    },
     field: 'figure',
     get count() {
       return offeredFigures().length;
@@ -160,24 +163,56 @@ export const VALUES: readonly ValueRow[] = [
     name: (v) => FIGURES[v]?.name ?? FIGURES[0].name,
     choices: offeredFigures,
   },
-  { label: 'Skin', field: 'skin', count: SKIN.length, name: (v) => `${v + 1} of ${SKIN.length}` },
-  { label: 'Hair', field: 'hair', count: HAIR.length, name: (v) => HAIR[v].name },
-  { label: 'Clothes', field: 'main', count: HUES.length, name: hueName },
-  { label: 'Trim', field: 'trim', count: HUES.length, name: hueName },
+  {
+    get label() {
+      return tx('look.skin');
+    },
+    field: 'skin',
+    count: SKIN.length,
+    name: (v) => tx('look.of', { a: v + 1, b: SKIN.length }),
+  },
+  {
+    get label() {
+      return tx('look.hair');
+    },
+    field: 'hair',
+    count: HAIR.length,
+    name: (v) => HAIR[v].name,
+  },
+  {
+    get label() {
+      return tx('look.clothes');
+    },
+    field: 'main',
+    count: HUES.length,
+    name: hueName,
+  },
+  {
+    get label() {
+      return tx('look.trim');
+    },
+    field: 'trim',
+    count: HUES.length,
+    name: hueName,
+  },
 ];
-const COPY_LABEL = 'Copy to clipboard';
+const COPY_LABEL = (): string => tx('look.copy');
 
 /** A companion's first figure, their trade's (TRADE_FIGURE), by name: the default, as they look till a mirror. */
 export const TRADE_LABEL = "Trade's";
+/** TRADE_LABEL in the language in use (i18n). */
+const tradeLabel = (): string => tx('look.trade');
 
 /** A companion's Figure row: their trade's figure first, then those the game has drawn. */
 export const COMPANION_FIGURE: ValueRow = {
-  label: 'Figure',
+  get label() {
+    return tx('look.figure');
+  },
   field: 'figure',
   get count() {
     return offeredFigures().length + 1;
   },
-  name: (v) => (v === TRADE_FIGURE ? TRADE_LABEL : (FIGURES[v]?.name ?? TRADE_LABEL)),
+  name: (v) => (v === TRADE_FIGURE ? tradeLabel() : (FIGURES[v]?.name ?? tradeLabel())),
   choices: () => [TRADE_FIGURE, ...offeredFigures()],
 };
 
@@ -214,10 +249,10 @@ export const MENU_SIDES: readonly [number, number] = [(((40 - WIDTH) >> 1) - 1) 
 
 /** One row's text, `WIDTH` long, of the screen laid out as `rows`; `copy`, what the copying row says. */
 function rowText(look: Appearance, r: number, copy: string, rows: ReturnType<typeof rowsFor>): string {
-  if (r === rows.surprise) return centred('Surprise me', WIDTH);
+  if (r === rows.surprise) return centred(tx('look.surprise'), WIDTH);
   // Its arrows the pose's: the one to copy, chosen with left and right.
   if (r === rows.copy) return '\x1b' + centred(copy, WIDTH - 2) + '\x1a';
-  if (r === rows.done) return centred('Done', WIDTH);
+  if (r === rows.done) return centred(tx('look.done'), WIDTH);
   const row = rows.values[r];
   // The arrows are the font's own (0x1b and 0x1a), as the frame's marks use them.
   return row.label.padEnd(FIELD) + '\x1b' + centred(row.name(look[row.field]), VALUE_WIDTH) + '\x1a';
@@ -268,11 +303,11 @@ export async function chooseLook(g: GameCore, start: Appearance, scene: MirrorSc
         ? VALUES.map((v) => (v.field === 'figure' ? COMPANION_FIGURE : v))
         : VALUES.filter((v) => v.field !== 'figure'),
   );
-  const title = who ? who.name : 'Appearance';
+  const title = who ? who.name : tx('menu.appearance');
   let at = 0;
   let step = 0;
   let pass = 0;
-  let copyNote = COPY_LABEL;
+  let copyNote = COPY_LABEL();
   const drawRoom = (): void => {
     scene.scene(step & 3);
     // And beside the menu, large, in the same step of his walk, out in the world drawn behind the menu (drawWorld).
@@ -338,7 +373,7 @@ export async function chooseLook(g: GameCore, start: Appearance, scene: MirrorSc
     // At the title, the room's name in the border under it, as each scene's is (in play the screen has no border).
     const was = g.text.current;
     g.text.select(0);
-    scene.banner('The Mirror');
+    scene.banner(tx('look.mirror'));
     g.text.select(was);
   }
   changed();
@@ -347,7 +382,7 @@ export async function chooseLook(g: GameCore, start: Appearance, scene: MirrorSc
     for (;;) {
       draw();
       const k = asPad(g, await g.p.waitKey(idle));
-      copyNote = COPY_LABEL;
+      copyNote = COPY_LABEL();
       if (k === K.Up || k === K.Down) {
         at = (at + (k === K.Up ? rows.count - 1 : 1)) % rows.count;
         menuSound(g, 'move');
@@ -373,7 +408,7 @@ export async function chooseLook(g: GameCore, start: Appearance, scene: MirrorSc
         drawRoom();
       } else if (at === rows.copy && (k === Pad.A || k === K.Enter)) {
         const copied = (await g.p.fx.copyFigure?.(0x100 + AVATAR_ACTOR + (step & 3), LARGE_SIZE / 16)) ?? false;
-        copyNote = copied ? 'Copied!' : 'Cannot copy here';
+        copyNote = copied ? tx('look.copied') : tx('look.cannotCopy');
         menuSound(g, copied ? 'move' : 'back');
       } else if (at === rows.done && (k === Pad.A || k === K.Enter)) {
         result = look;

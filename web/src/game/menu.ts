@@ -1066,7 +1066,7 @@ const STATUS_LETTERS_NOTE = (): string => tx('menu.statusLettersNote');
 /** The edition and the app's version as Settings' last lines, greyed: the version where the page has one. */
 function editionLines(g: GameCore): Setting[] {
   const version = g.hooks.version?.();
-  return [{ label: 'Enhanced Edition', enabled: false }, ...(version ? [{ label: `Version ${version}`, enabled: false }] : [])];
+  return [{ label: tx('menu.edition'), enabled: false }, ...(version ? [{ label: `Version ${version}`, enabled: false }] : [])];
 }
 
 /** One line of the Settings menu: what it says, and what choosing it does. */
@@ -1625,7 +1625,7 @@ async function cheatsMenu(g: Game): Promise<void> {
 // --- The journal and the letter picker ----------------------------------------------------------------------
 
 const PICKER_ROWS = ['ABCDEFGHIJK', 'LMNOPQRSTUV', 'WXYZ0123456', '789.,!?-\'"*'];
-const SPECIAL = ['Space', 'Del', 'Done', 'Cancel'];
+const SPECIAL = lazy(() => [tx('picker.space'), tx('picker.del'), tx('picker.done'), tx('picker.cancel')]);
 
 /**
  * The letter picker: a grid of letters for a controller to type with. A
@@ -1655,7 +1655,7 @@ export async function letterPicker(g: GameCore, mixedCase = false, restore = tru
   const rows = mixedCase ? CASE + 1 : SPECIALS + 1;
   const widthOf = (row: number): number => (row === CASE ? 1 : row === SPECIALS ? SPECIAL.length : PICKER_ROWS[row].length);
   const draw = (): void => {
-    panel(g, 'Letters');
+    panel(g, tx('picker.title'));
     put(g, 0, 2, `>${word}`.slice(-(WIDTH - 1)).padEnd(WIDTH));
     const cell = (x: number, y: number, text: string, on: boolean): void => {
       t.inverse = on;

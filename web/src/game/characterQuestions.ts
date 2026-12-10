@@ -7,6 +7,7 @@
  * createCharacter (intro.ts); a game made on this engine without Ultima V's files asks the same.
  */
 
+import { lazy, t as tx, tp } from '../i18n/index.ts';
 import { TICK_MS } from './effects.ts';
 import type { GameCore } from './gameCore.ts';
 import { asPad, typedKey, upper } from './input.ts';
@@ -45,10 +46,10 @@ const SUGGESTED = [
 const NAME_MENU_ROW = 0x15;
 
 /** The answers to how the Avatar is addressed, as shown: the save's 0x0c (female) and 0x0b (male). */
-const ADDRESSED: readonly [string, number][] = [
-  ['Lady', 0x0c],
-  ['Sir', 0x0b],
-];
+const ADDRESSED: readonly [string, number][] = lazy(() => [
+  [tx('char.lady'), 0x0c],
+  [tx('char.sir'), 0x0b],
+]);
 
 /**
  * How the Avatar is addressed (the port's words for the original's "Art thou Male or Female?", which only ever chose
@@ -78,8 +79,8 @@ export async function askAddress(g: GameCore, start?: number): Promise<number | 
     t.advance = advance;
   };
   const centre = (row: number, text: string): void => put((WIDTH - text.length) >> 1, row, text);
-  centre(0, 'How art thou');
-  centre(1, 'addressed?');
+  centre(0, tx('char.addressed1'));
+  centre(1, tx('char.addressed2'));
   let chosen = ADDRESSED.findIndex(([, gender]) => gender === start);
   // The arrows are the font's own (0x1b and 0x1a): the way to press for each.
   const show = (): void => {
@@ -137,7 +138,7 @@ export async function askName(g: GameCore, max: number, at: number, start = '', 
   let s = '';
   /** Whether the name is one of the port's, as given: a letter typed then begins a name of the player's own. */
   let given = false;
-  const items = (): string[] => ['Type a name', 'Suggest a name', ...(s ? ['Continue'] : [])];
+  const items = (): string[] => [tx('char.typeName'), tx('char.suggestName'), ...(s ? [tx('char.continue')] : [])];
   let sel = 0;
   const show = (): void => {
     t.moveTo(at, 0x13);
@@ -160,7 +161,7 @@ export async function askName(g: GameCore, max: number, at: number, start = '', 
     s = name.slice(0, max);
     given = false;
     // A name of the player's own in hand: the bar goes to taking it.
-    if (s) sel = items().indexOf('Continue');
+    if (s) sel = items().indexOf(tx('char.continue'));
   };
   /** One of the port's names, not the one there already; the bar left on "Suggest a name", to be pressed again. */
   const suggest = (): void => {
@@ -168,12 +169,12 @@ export async function askName(g: GameCore, max: number, at: number, start = '', 
     while (name === s) name = SUGGESTED[g.random(0, SUGGESTED.length - 1)].slice(0, max);
     s = name;
     given = true;
-    sel = items().indexOf('Suggest a name');
+    sel = items().indexOf(tx('char.suggestName'));
   };
   // A name to begin with: the one given, come back to, or one of the port's, to be kept, rolled again or typed over.
   if (start) {
     s = start.slice(0, max);
-    sel = items().indexOf('Continue');
+    sel = items().indexOf(tx('char.continue'));
   } else suggest();
   const type = async (): Promise<void> => {
     // A gamepad has no keyboard to type in the page's box with (a television, a handheld): the letter picker, over
@@ -192,7 +193,7 @@ export async function askName(g: GameCore, max: number, at: number, start = '', 
     const burning = g.titleIdle ? setInterval(() => g.titleIdle?.(), TICK_MS * 2) : null;
     let typed: string | null;
     try {
-      typed = await g.hooks.askText('By what name shalt thou be known?', s, max);
+      typed = await g.hooks.askText(tp('char.askName'), s, max);
     } finally {
       if (burning !== null) clearInterval(burning);
     }
@@ -214,8 +215,8 @@ export async function askName(g: GameCore, max: number, at: number, start = '', 
     else if ((k === Pad.B || k === K.Escape) && !s) break;
     else if (k === Pad.A || (k === K.Enter && !s)) {
       const choice = list[sel];
-      if (choice === 'Continue') break;
-      if (choice === 'Suggest a name') suggest();
+      if (choice === tx('char.continue')) break;
+      if (choice === tx('char.suggestName')) suggest();
       else await type();
     } else if (k === K.Enter) break;
     // Rubbing out one of the port's names takes it all: it is not a name the player began.
@@ -248,17 +249,17 @@ export async function askAdventure(g: GameCore, classicYear = 1988): Promise<voi
   // In the middle of the screen in its own frame, above the name and address just given.
   const i = await choose(
     g,
-    'Thine Adventure',
+    tx('char.adventure'),
     [
       {
-        label: 'Modern (recommended)',
-        note: 'Poison, hunger never kill. XP to all. Fights eased.',
+        label: tx('char.modern'),
+        note: tx('char.modernNote'),
       },
       {
-        label: `Classic (as in ${classicYear})`,
-        note: `As in ${classicYear}: deadly, XP unshared.`,
+        label: tx('char.classic', { year: classicYear }),
+        note: tx('char.classicNote', { year: classicYear }),
       },
-      { label: 'Story (relaxed)', note: 'As Modern, never hungry, full XP; fights eased more.' },
+      { label: tx('char.story'), note: tx('char.storyNote') },
     ],
     0,
     true,

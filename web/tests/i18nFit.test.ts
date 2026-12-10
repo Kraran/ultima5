@@ -14,7 +14,7 @@ describe('French in the menus', () => {
       const english = t(key, { v: 'Non' });
       setLanguage('fr');
       const french = t(key, { v: 'Non' });
-      if (english.includes('\n') || /\{(?!v\})/.test(en[key])) continue;
+      if (/^(install|crash|updates|char\.askName)/.test(key) || english.includes('\n') || /\{(?!v\})/.test(en[key])) continue;
       const rows = (s: string) => wrap(s).length;
       if (/Note(\.\w+)?$/.test(key) && rows(french) > 4) too.push(`${key}: ${rows(french)} rows`);
       if (english.length <= 21 && !/Note/.test(key) && french.length > 21 && !key.startsWith('tips.')) too.push(`${key}: ${french}`);

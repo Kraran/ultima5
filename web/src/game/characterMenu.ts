@@ -7,6 +7,7 @@
  * game files.
  */
 
+import { t } from '../i18n/index.ts';
 import { GAME_NAME } from '../brand.ts';
 import type { GameCore } from './gameCore.ts';
 import { choose, confirm, transferLines, WIDTH, type Item, type Setting } from './menu.ts';
@@ -17,7 +18,7 @@ import { saveCodec, type StoredSave } from './saveCodec.ts';
 const LINES = 3;
 
 /** A character's name, or what stands for none. */
-const nameOf = (c: Character): string => saveCodec().avatarName(c.data) || 'The nameless';
+const nameOf = (c: Character): string => saveCodec().avatarName(c.data) || t('char.nameless');
 
 /**
  * A save as a character's card: their name and level, to be chosen; in grey, where they are and when they saved.
@@ -31,7 +32,7 @@ export function cardOf(g: GameCore, stored: StoredSave): Item[] {
   const detail = codec.cardDetail?.(stored);
   const place = where.charAt(0).toUpperCase() + where.slice(1);
   return [
-    { label: `${codec.avatarName(stored) || 'The nameless'}, level ${level}` },
+    { label: t('char.level', { name: codec.avatarName(stored) || t('char.nameless'), level }) },
     { label: detail && `${detail}, ${place}`.length <= WIDTH ? `${detail}, ${place}` : place, enabled: false },
     { label: savedWhen(stored.written), enabled: false },
   ];
@@ -75,11 +76,11 @@ function boxes(redraw: () => Promise<void>): () => Promise<void> {
  */
 async function deleteOne(g: GameCore, all: Character[], box: () => Promise<void>): Promise<boolean> {
   await box();
-  const d = await choose(g, 'Delete whom?', linesOf(g, all), 0, true);
+  const d = await choose(g, t('char.deleteWhom'), linesOf(g, all), 0, true);
   if (d < 0) return false;
   const c = all[Math.floor(d / LINES)];
   await box();
-  if (!(await confirm(g, `Delete ${nameOf(c)} and all their saves?`, true))) return false;
+  if (!(await confirm(g, t('char.deleteConfirm', { name: nameOf(c) }), true))) return false;
   deleteCharacter(c.id);
   return true;
 }
@@ -104,8 +105,8 @@ export async function pickCharacter(g: GameCore, redraw: () => Promise<void>): P
     const all = characters();
     if (all.length < 2) return null;
     await box();
-    const items: Item[] = [...linesOf(g, all), { label: '', enabled: false }, { label: 'Delete a character...' }];
-    const i = await choose(g, 'Whose journey?', items, 0, true);
+    const items: Item[] = [...linesOf(g, all), { label: '', enabled: false }, { label: t('title.deleteCharacter') }];
+    const i = await choose(g, t('char.whose'), items, 0, true);
     if (i === -2) continue; // to be drawn anew
     if (i < 0) return null;
     if (i < all.length * LINES) return all[Math.floor(i / LINES)];
@@ -129,31 +130,24 @@ export async function manageSavesMenu(g: GameCore, redraw: () => Promise<void>):
     const [exporting, importing] = transferLines(g);
     const lines: Setting[] = [
       // Notes short enough for the box's three lines (Settings' are wider).
-      { ...exporting, note: 'A game, to the clipboard or a file.', enabled: exporting.enabled !== false && kept },
-      { ...importing, note: 'A game from the clipboard or a file.' },
+      { ...exporting, note: t('char.exportNote'), enabled: exporting.enabled !== false && kept },
+      { ...importing, note: t('char.importNote') },
       {
-        label: 'Delete Character',
+        label: t('char.deleteCharacter'),
         key: 0x44,
-        note: 'A character, and all their saves.',
+        note: t('char.deleteNote'),
         enabled: kept,
         act: async () => {
           if (await deleteCharacterMenu(g, redraw)) deleted = true;
         },
       },
       {
-        label: 'Remove game files',
+        label: t('char.removeFiles'),
         key: 0x52,
-        note: 'Forget the game files. Saves are kept.',
+        note: t('char.removeNote'),
         enabled: !!g.hooks.uninstall,
         act: async () => {
-          if (
-            !(await confirm(
-              g,
-              `Forget the installed ${GAME_NAME} files? The saved games are kept; the files must be installed again to play.`,
-              true,
-            ))
-          )
-            return;
+          if (!(await confirm(g, t('char.removeConfirm', { name: GAME_NAME }), true))) return;
           await g.hooks.uninstall?.();
           return 0;
         },
@@ -163,7 +157,7 @@ export async function manageSavesMenu(g: GameCore, redraw: () => Promise<void>):
     // A line greyed since it was chosen (Delete Character, the last one gone): the bar from the top again (choose then
     // takes it to the first line it may be on), not on to the line after - Remove game files.
     if (lines[at]?.enabled === false) at = 0;
-    at = await choose(g, 'Manage Saves', lines, at, true);
+    at = await choose(g, t('title.manageSaves'), lines, at, true);
     if (at === -2) continue; // to be drawn anew
     if (at < 0) return deleted ? 'deleted' : null;
     if (typeof (await lines[at].act?.()) === 'number') return 'left';
