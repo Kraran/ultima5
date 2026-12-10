@@ -45,22 +45,22 @@ function typeset(s: string): string {
   return s.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 }
 
-/** The raw string for `key` in the language in use, its {params} filled in. */
-function raw(key: Key, params?: Record<string, string | number>): string {
+/** The string for `key` in the language in use, typeset, then made by `form`; its {params} filled in as given. */
+function say(key: Key, form: (s: string) => string, params?: Record<string, string | number>): string {
   let s = TABLES[current][key] ?? en[key] ?? key;
   if (current === 'fr') s = typeset(s);
+  s = form(s);
   return params ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? String(params[k]) : m)) : s;
 }
 
-/** The words for `key`, for the game's grid. */
+/** The words for `key`, for the game's grid (a param is put in as it is: a name, a number, a control code). */
 export function t(key: Key, params?: Record<string, string | number>): string {
-  const s = raw(key, params);
-  return ascii ? asciiFold(s) : gridSafe(s);
+  return say(key, ascii ? asciiFold : gridSafe, params);
 }
 
 /** The words for `key`, for the page (plain Unicode). */
 export function tp(key: Key, params?: Record<string, string | number>): string {
-  return plain(raw(key, params));
+  return plain(say(key, (s) => s, params));
 }
 
 /** Lines: a key's string split at its newlines (a hand-wrapped page). */

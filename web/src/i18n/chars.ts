@@ -51,8 +51,8 @@ const SPECIAL: Record<string, string> = {
 /** Plain ASCII for the DOS font, which has no accents: é to e, œ to oe, « to ". */
 export function asciiFold(s: string): string {
   return plain(s)
-    .replace(/[^\u0000-\u007f]/g, (ch) => SPECIAL[ch] ?? ch.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
-    .replace(/[^\u0000-\u007f]/g, '?');
+    .replace(/[^ -~\n\r\t]/g, (ch) => SPECIAL[ch] ?? ch.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
+    .replace(/[^ -~\n\r\t]/g, '?');
 }
 
 /** The one ASCII character the DOS font draws for a wide code (a letter printed before a change of font). */
