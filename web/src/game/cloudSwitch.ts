@@ -15,6 +15,7 @@
  * earlier save (nothing is lost), or to leave it off, which is kept so it is not offered again.
  */
 
+import { t } from '../i18n/index.ts';
 import { GAME_ID_PATTERN } from '../brand.ts';
 import { applyChoice, planCopy, type Clash } from './cloudCopy.ts';
 import { cardOf } from './characterMenu.ts';
@@ -59,9 +60,9 @@ function inSafeOrder(writes: Keys, to: Keys): [string, string][] {
  * last save as its card, under where it was played.
  */
 async function keepWhich(g: GameCore, clash: Clash, on: boolean): Promise<'from' | 'to' | null> {
-  const here = 'On this computer:';
-  const steam = 'In Steam:';
-  const said = wrap(`${saveCodec().avatarName(clash.from) || 'The nameless'} was played here and in Steam apart. Keep which?`);
+  const here = t('cloudswitch.onThisComputer');
+  const steam = t('cloudswitch.inSteam');
+  const said = wrap(t('cloudswitch.wasPlayedHereAnd', { a: saveCodec().avatarName(clash.from) || t('cloudswitch.theNameless') }));
   const grey = (label: string): Item => ({ label, enabled: false });
   const fromAt = said.length + 2;
   const toAt = fromAt + 5;
@@ -74,9 +75,9 @@ async function keepWhich(g: GameCore, clash: Clash, on: boolean): Promise<'from'
     grey(on ? steam : here),
     ...cardOf(g, clash.to),
     grey(''),
-    { label: 'Cancel' },
+    { label: t('cloudswitch.cancel') },
   ];
-  const i = await choose(g, 'Keep which?', items, fromAt);
+  const i = await choose(g, t('cloudswitch.keepWhich'), items, fromAt);
   return i === fromAt ? 'from' : i === toAt ? 'to' : null;
 }
 
@@ -90,7 +91,7 @@ export async function switchCloud(
   on: boolean,
   pick: Pick = (clash) => keepWhich(g, clash, on),
 ): Promise<string> {
-  const stays = `Steam Cloud saves stays ${on ? 'off' : 'on'}.`;
+  const stays = on ? t('cloudswitch.steamCloudSavesStays') : t('cloudswitch.steamCloudSavesStays2');
   const read = (): { from: Keys; to: Keys } | null => {
     const steam = cloud.steam();
     if (steam === null) return null;
@@ -100,18 +101,18 @@ export async function switchCloud(
   const first = read();
   if (first === null) {
     await cloud.record(on, 'unreadable');
-    return `Steam's saves can't be reached, so nothing was copied. ${stays}`;
+    return t('cloudswitch.steamSSavesCan', { a: stays });
   }
   const kept = new Map<string, 'from' | 'to'>();
   for (const clash of planCopy(first.from, first.to).clashes) {
     const keep = await pick(clash);
-    if (keep === null) return `Nothing was copied. ${stays}`;
+    if (keep === null) return t('cloudswitch.nothingWasCopied', { a: stays });
     kept.set(clash.id, keep);
   }
   // Read again: what the player chose between must still be what is there.
   const now = read();
   if (now === null || !sameSaves(first.from, now.from) || !sameSaves(first.to, now.to))
-    return `The saves changed while you chose, so nothing was copied. ${stays}`;
+    return t('cloudswitch.theSavesChangedWhile', { a: stays });
   const plan = planCopy(now.from, now.to);
   const writes: Keys = { ...plan.writes };
   const removes = [...plan.removes];
@@ -132,21 +133,19 @@ export async function switchCloud(
   // Saves let go only once everything is written.
   for (const key of failed === null ? removes : []) {
     if (!cloud.remove(side, key)) {
-      failed = 'not removed';
+      failed = t('cloudswitch.notRemoved');
       break;
     }
   }
   if (failed !== null) {
     await cloud.record(on, failed);
-    return `Some saves could not be copied (${failed}). ${stays}`;
+    return t('cloudswitch.someSavesCouldNot', { a: failed, b: stays });
   }
   const recorded = await cloud.record(on);
   // Not kept by the app (refused, or its settings not written): the game's saves stay where they were.
-  if (recorded?.on !== on) return `${recorded?.message || "Steam Cloud saves can't be changed in this launch."} ${stays}`;
+  if (recorded?.on !== on) return `${recorded?.message || t('cloudswitch.steamCloudSavesCan')} ${stays}`;
   cloud.use(on);
-  return on
-    ? 'Done. Your saves are copied into Steam, and saves made while playing from Steam stay with Steam.'
-    : "Done. Steam's saves are copied back to this computer, and saves stay here from now on.";
+  return on ? t('cloudswitch.doneYourSavesAre') : t('cloudswitch.doneSteamSSaves');
 }
 
 /** The games that have had Cloud saves offered by default this launch: it is asked once a launch, whatever came of it. */
@@ -158,7 +157,7 @@ const listOf = (names: string[]): string => (names.length < 2 ? names.join('') :
 /** A box of text with OK. */
 async function say(g: GameCore, text: string): Promise<void> {
   const lines = wrap(text).map((label): Item => ({ label, enabled: false }));
-  await choose(g, 'Steam Cloud', [...lines, { label: '', enabled: false }, { label: 'OK' }], lines.length + 1, true);
+  await choose(g, t('cloudswitch.steamCloud'), [...lines, { label: '', enabled: false }, { label: 'OK' }], lines.length + 1, true);
 }
 
 /**
@@ -179,26 +178,27 @@ export async function cloudByDefault(g: GameCore): Promise<boolean> {
   const clashes = planCopy(steam.cloud.own(), theirs).clashes;
   let said: string;
   if (clashes.length > 0) {
-    const names = [...new Set(clashes.map((c) => saveCodec().avatarName(c.from) || 'The nameless'))];
+    const names = [...new Set(clashes.map((c) => saveCodec().avatarName(c.from) || t('cloudswitch.theNameless')))];
     const lines = wrap(
-      `${listOf(names)} ${names.length > 1 ? 'were' : 'was'} played here and in Steam apart. Turn Steam Cloud saves on? ` +
-        'The newer save of each is kept, and the other as an earlier save.',
+      names.length > 1
+        ? t('cloudswitch.werePlayedHereAnd', { a: listOf(names) })
+        : t('cloudswitch.wasPlayedHereAnd2', { a: listOf(names) }),
     ).map((label): Item => ({ label, enabled: false }));
     const on = lines.length + 1;
     const i = await choose(
       g,
-      'Steam Cloud',
-      [...lines, { label: '', enabled: false }, { label: 'Turn on' }, { label: 'Leave off' }],
+      t('cloudswitch.steamCloud'),
+      [...lines, { label: '', enabled: false }, { label: t('cloudswitch.turnOn') }, { label: t('cloudswitch.leaveOff') }],
       on,
       true,
     );
     if (i !== on) {
       await steam.cloud.record(false);
-      await say(g, 'Steam Cloud saves stays off. It can be turned on in Steam (beta).');
+      await say(g, t('cloudswitch.steamCloudSavesStays3'));
       return true;
     }
     said = await switchCloud(g, steam.cloud, true, (c) => Promise.resolve(c.from.written >= c.to.written ? 'from' : 'to'));
   } else said = await switchCloud(g, steam.cloud, true);
-  await say(g, steam.options().cloud ? `Steam Cloud saves is on. ${said.replace(/^Done\. /, '')}` : said);
+  await say(g, steam.options().cloud ? t('cloudswitch.steamCloudSavesIs', { a: said.replace(/^(Done|Fait)\. /, '') }) : said);
   return true;
 }

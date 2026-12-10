@@ -10,6 +10,7 @@
  * offered only in development builds.
  */
 
+import { t, lazy } from '../i18n/index.ts';
 import { Relocate } from './relocate.ts';
 import * as modern from './modernKarma.ts';
 import { CF, Game } from './game.ts';
@@ -91,9 +92,9 @@ function outside(g: Game, id: number): Promise<never> {
   return relocate(g, 0, loc.x, loc.y, 0);
 }
 
-export const CHEATS: Cheat[] = [
+export const CHEATS: Cheat[] = lazy(() => [
   {
-    label: 'Full restore',
+    label: t('cheats.fullRestore'),
     penalty: 1,
     available: () => true,
     async apply(g) {
@@ -129,12 +130,12 @@ export const CHEATS: Cheat[] = [
         party(g).b5 = 99;
       }
       g.vitalsDirty = 1;
-      return 'Everyone is whole again.';
+      return t('cheats.everyoneIsWholeAgain');
     },
   },
   {
     // An escape home (the port's): the end of Lord British's raising of a fallen party alone (story.ts returnToCastle).
-    label: 'Return to castle',
+    label: t('cheats.returnToCastle'),
     available: notInCombat,
     async apply(g) {
       const { returnToCastle } = await import('./story.ts');
@@ -142,27 +143,27 @@ export const CHEATS: Cheat[] = [
     },
   },
   {
-    label: 'Gold +500',
+    label: t('cheats.gold'),
     penalty: 2,
     available: () => true,
     apply(g) {
       g.s.gold = cap(g.s.gold, 500, 9999);
       g.vitalsDirty = 1;
-      return `Gold: ${g.s.gold}.`;
+      return t('cheats.gold2', { a: g.s.gold });
     },
   },
   {
-    label: 'Food +100',
+    label: t('cheats.food'),
     penalty: 1,
     available: () => true,
     apply(g) {
       g.s.food = cap(g.s.food, 100, 9999);
       g.vitalsDirty = 1;
-      return `Food: ${g.s.food}.`;
+      return t('cheats.food2', { a: g.s.food });
     },
   },
   {
-    label: 'Gems, keys, torches',
+    label: t('cheats.gemsKeysTorches'),
     penalty: 2,
     available: () => true,
     apply(g) {
@@ -170,30 +171,30 @@ export const CHEATS: Cheat[] = [
       s.gems = cap(s.gems, 10, 99);
       s.keys = cap(s.keys, 10, 99);
       s.torches = cap(s.torches, 10, 99);
-      return 'Ten of each more.';
+      return t('cheats.tenOfEachMore');
     },
   },
   {
-    label: 'Glass swords +5',
+    label: t('cheats.glassSwords'),
     penalty: 2,
     available: () => true,
     apply(g) {
       // Each strikes once, surely and to the death, and shatters (combat.ts damageRoll).
       g.s.equipment[0x27] = cap(g.s.equipment[0x27], 5, 99);
-      return `Glass swords: ${g.s.equipment[0x27]}.`;
+      return t('cheats.glassSwords2', { a: g.s.equipment[0x27] });
     },
   },
   {
-    label: 'Reagents',
+    label: t('cheats.reagents'),
     penalty: 2,
     available: () => true,
     apply(g) {
       for (let i = 0; i < 8; i++) g.s.reagents[i] = cap(g.s.reagents[i], 30, 99);
-      return 'Thirty of every reagent more.';
+      return t('cheats.thirtyOfEveryReagent');
     },
   },
   {
-    label: 'Renew virtue',
+    label: t('cheats.renewVirtue'),
     available: () => true,
     apply(g) {
       // Karma up to 75, where the party's death would put it (story.ts): every word the townsfolk keep for the virtuous
@@ -203,14 +204,14 @@ export const CHEATS: Cheat[] = [
       const s = g.s;
       // (The Quest is the journey, not virtue: never given.)
       const pools = modern.CONDUCT.map((p) => g.path.pools[p]);
-      if (s.karma >= 75 && pools.every((v) => v >= 75)) return 'Thou walkest the path of the Avatar already.';
+      if (s.karma >= 75 && pools.every((v) => v >= 75)) return t('cheats.thouWalkestThePath');
       s.karma = Math.max(s.karma, 75);
       for (const p of modern.CONDUCT) g.path.pools[p] = Math.max(g.path.pools[p], 75);
-      return 'Thy life of Virtue is renewed.';
+      return t('cheats.thyLifeOfVirtue');
     },
   },
   {
-    label: 'Add word',
+    label: t('cheats.addWord'),
     available: () => true,
     async apply(g) {
       // A word from a guide, or remembered from another game, made known as if heard, so the lists offer it where
@@ -218,16 +219,18 @@ export const CHEATS: Cheat[] = [
       // is kept, and the player is told so: the lists are no place to guess, and this is no way to make them one.
       const { letterPicker } = await import('./menu.ts');
       const typed = String.fromCharCode(...(await letterPicker(g, false, true, true)).filter((c) => c >= 0x20 && c < 0x7f)).trim();
-      if (!typed) return 'No word added.';
+      if (!typed) return t('cheats.noWordAdded');
       const before = new Set(g.words.all());
       g.words.learn(g, typed);
       const added = g.words.all().filter((w) => !before.has(w));
       if (added.length)
-        return `Known now: ${added.join(', ')}. ${added.length === 1 ? 'It is offered where it' : 'They are offered where they'} may be said.`;
-      return g.words.knows(typed) ? `${typed} is known already.` : `Nobody in Britannia answers to ${typed}.`;
+        return added.length === 1
+          ? t('cheats.knownNowItIs', { a: added.join(', ') })
+          : t('cheats.knownNowTheyAre', { a: added.join(', ') });
+      return g.words.knows(typed) ? t('cheats.isKnownAlready', { a: typed }) : t('cheats.nobodyInBritanniaAnswers', { a: typed });
     },
   },
-];
+]);
 
 /** The story's shortcuts, for development builds only. */
 /**
@@ -256,9 +259,9 @@ export async function slayAll(g: Game): Promise<number> {
 }
 
 /** The development build's own: those that skip the climb or the story. */
-export const DEV_CHEATS: Cheat[] = [
+export const DEV_CHEATS: Cheat[] = lazy(() => [
   {
-    label: 'Raise every level',
+    label: t('cheats.raiseEveryLevel'),
     available: () => true,
     apply(g) {
       // What the old man's visit gives, to everyone at once: enough experience for the next level, and its hit points.
@@ -271,11 +274,11 @@ export const DEV_CHEATS: Cheat[] = [
         p.mp = fullMp(g, m);
       }
       g.vitalsDirty = 1;
-      return 'The party is stronger.';
+      return t('cheats.thePartyIsStronger');
     },
   },
   {
-    label: 'Exit dungeon',
+    label: t('cheats.exitDungeon'),
     available: (g) => g.inDungeon,
     apply(g) {
       const loc = g.data.locations[g.s.mapId - 1];
@@ -283,49 +286,49 @@ export const DEV_CHEATS: Cheat[] = [
     },
   },
   {
-    label: 'Auto kill: Off',
+    label: t('cheats.autoKillOff'),
     available: (g) => !g.autoKill,
     apply(g) {
       g.autoKill = true;
-      return 'Every foe will fall at the start of each turn of the party, until this is turned off.';
+      return t('cheats.everyFoeWillFall');
     },
   },
   {
-    label: 'Auto kill: On',
+    label: t('cheats.autoKillOn'),
     available: (g) => g.autoKill,
     apply(g) {
       g.autoKill = false;
-      return 'The party fights its own fights again.';
+      return t('cheats.thePartyFightsIts');
     },
   },
   {
-    label: 'Slay every foe',
+    label: t('cheats.slayEveryFoe'),
     available: (g) => g.s.mapId === 0xff,
     async apply(g) {
       g.cheatedFight = true; // won by this, the fight earns no Battle karma (modernKarma.ts)
       const n = await slayAll(g);
-      return n === 0 ? 'No foe stands.' : `${n} ${n === 1 ? 'foe' : 'foes'} slain.`;
+      return n === 0 ? t('cheats.noFoeStands') : `${n} ${n === 1 ? 'foe' : 'foes'} slain.`;
     },
   },
   {
-    label: 'Mix 10 of every spell',
+    label: t('cheats.mixOfEverySpell'),
     available: () => true,
     apply(g) {
       for (let i = 0; i < 0x30; i++) g.s.mixtures[i] = cap(g.s.mixtures[i], 10, 99);
-      return 'Every spell mixed.';
+      return t('cheats.everySpellMixed');
     },
   },
   {
-    label: 'Unseal the dungeons',
+    label: t('cheats.unsealTheDungeons'),
     available: () => true,
     apply(g) {
       g.s.d58d0.fill(1);
       g.viewDirty = 1;
-      return 'Every Word of Power spoken.';
+      return t('cheats.everyWordOfPower');
     },
   },
   {
-    label: "The quest's items",
+    label: t('cheats.theQuestSItems'),
     available: () => true,
     apply(g) {
       const s = g.s;
@@ -336,17 +339,17 @@ export const DEV_CHEATS: Cheat[] = [
       s.skullKeys = cap(s.skullKeys, 5, 99);
       s.carpets = cap(s.carpets, 1, 99);
       s.spyglasses = s.sextants = s.pocketWatch = s.blackBadge = 0xff;
-      return 'Shards, regalia, box and tools.';
+      return t('cheats.shardsRegaliaBoxAnd');
     },
   },
   {
-    label: 'Go to...',
+    label: t('cheats.goTo'),
     available: notInCombat,
     async apply(g) {
       const { choose } = await import('./menu.ts');
       const places = g.data.locations.map((l) => ({ label: cased(l.name) }));
-      const i = await choose(g, 'Go to', places);
-      if (i < 0) return 'Stayed.';
+      const i = await choose(g, t('cheats.goTo2'), places);
+      if (i < 0) return t('cheats.stayed');
       // A dungeon is gone into (its first level); anywhere else, the party stands at its entrance.
       if (i + 1 > 0x20) return relocate(g, i + 1, 1, 1, 0);
       return outside(g, i + 1);
@@ -355,21 +358,21 @@ export const DEV_CHEATS: Cheat[] = [
   {
     // The Underworld beneath each dungeon's entrance, where its lowest ladder lets a party out (dungeon.ts
     // dungeonExitNow); Doom's own door, which is down there.
-    label: 'Go to Underworld...',
+    label: t('cheats.goToUnderworld'),
     available: notInCombat,
     async apply(g) {
       const { choose } = await import('./menu.ts');
       const below = g.data.locations.slice(0x20, 0x28);
       const i = await choose(
         g,
-        'Beneath',
+        t('cheats.beneath'),
         below.map((l) => ({ label: cased(l.name) })),
       );
-      if (i < 0) return 'Stayed.';
+      if (i < 0) return t('cheats.stayed');
       return relocate(g, 0, below[i].x, below[i].y, 0xff);
     },
   },
-];
+]);
 
 /** The cheats offered here and now. */
 export function cheatsFor(g: Game, dev: boolean): Cheat[] {

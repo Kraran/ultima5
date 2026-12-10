@@ -213,7 +213,7 @@ function dialog(message: string, paste: boolean, buttons: string[]): Promise<{ b
     };
     for (const b of buttons) {
       const el = document.createElement('button');
-      el.textContent = b;
+      el.textContent = b === 'Cancel' ? tp('dialog.cancel') : b === 'Import' ? tp('dialog.import') : b;
       el.style.cssText = 'font:inherit;background:#0000aa;color:#fff;border:1px solid #fff;padding:4px 12px;cursor:pointer;';
       el.addEventListener('click', () => done(b));
       row.appendChild(el);
@@ -438,7 +438,7 @@ export function installPageHooks(g: GameCore, screen: Screen, canvas: HTMLCanvas
       copy,
       paste: () => navigator.clipboard.readText(),
       async pasteBox() {
-        const r = await dialog('The clipboard cannot be read here. Paste the saved game below.', true, ['Cancel', 'Import']);
+        const r = await dialog(tp('dialog.pasteSave'), true, ['Cancel', 'Import']);
         screen.flushKeys();
         return r.button === 'Import' ? r.text : null;
       },
