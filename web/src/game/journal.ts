@@ -9,6 +9,7 @@
  * the place and the day.
  */
 
+import { t as tx, lazy } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { Game, type Note } from './game.ts';
 import { Save } from './save.ts';
@@ -112,11 +113,12 @@ function questState(g: Game, v: number): '' | 'ordained' | 'answered' | 'done' {
 }
 
 /** Where an ordained quest goes next: the Codex (a shrine's hint while its quest is ordained). */
-const CODEX_HINT =
-  'The Codex answers an ordained quest. It lies on the Isle of the Avatar, in the far southeast: a ship is needed, and its stone guardians let pass only one on a quest. Then return to the shrine to finish it.';
+const CODEX_HINT = (): string => tx('journal.theCodexAnswersAn');
 
 /** What A says of a shrine or dungeon nothing is known of. */
 export const MYSTERY = 'A mystery...';
+/** MYSTERY in the language in use (i18n). */
+const mystery = (): string => tx('journal.aMystery');
 
 /**
  * What the party knows of a shrine (A on its line): found - its square seen on the map, or its quest begun - its
@@ -129,12 +131,12 @@ function shrineStatus(g: Game, v: number): string {
   const found = state !== '' || ((x | y) !== 0 && g.fog.seen(false, x, y));
   const mantra = g.data.table(0x1f5e, 8)[v].trim();
   const out: string[] = [];
-  if (found) out.push('Found.');
-  if (g.words.knows(mantra)) out.push(`Mantra: ${mantra.toUpperCase()}.`);
-  if (state === 'ordained') out.push('Quest ordained: seek the Codex.');
-  else if (state === 'answered') out.push('The Codex has answered: return to the shrine.');
-  else if (state === 'done') out.push('Quest complete.');
-  return out.length ? out.join(' ') : MYSTERY;
+  if (found) out.push(tx('journal.found'));
+  if (g.words.knows(mantra)) out.push(tx('journal.mantra', { a: mantra.toUpperCase() }));
+  if (state === 'ordained') out.push(tx('journal.questOrdainedSeekThe'));
+  else if (state === 'answered') out.push(tx('journal.theCodexHasAnswered'));
+  else if (state === 'done') out.push(tx('journal.questComplete'));
+  return out.length ? out.join(' ') : mystery();
 }
 
 /**
@@ -147,10 +149,10 @@ function dungeonStatus(g: Game, d: number): string {
   const found = unsealed || (!!at && g.fog.seen(d === 7, at.x, at.y));
   const word = g.data.table(0x4502, 8)[d].trim();
   const out: string[] = [];
-  if (found) out.push('Found.');
-  if (g.words.knows(word)) out.push(`Word of Power: ${word.toUpperCase()}.`);
-  if (unsealed) out.push('Unsealed.');
-  return out.length ? out.join(' ') : MYSTERY;
+  if (found) out.push(tx('journal.found'));
+  if (g.words.knows(word)) out.push(tx('journal.wordOfPower', { a: word.toUpperCase() }));
+  if (unsealed) out.push(tx('journal.unsealed'));
+  return out.length ? out.join(' ') : mystery();
 }
 
 /** A name's first three letters, as the game matches a townsman to the roster on joining (talk.ts join). */
@@ -336,10 +338,14 @@ function equipmentHeld(g: Game): Record<string, { n: number; counted?: boolean; 
 function equipment(g: Game): JournalLine[] {
   const held = equipmentHeld(g);
   return EQUIPMENT.map((e) => {
-    if (e.gate && !knowsOf(g, e.gate)) return { label: 'Mystery...?', about: MYSTERY, hint: e.where };
+    if (e.gate && !knowsOf(g, e.gate)) return { label: tx('journal.mystery'), about: mystery(), hint: e.where };
     const h = held[e.name];
-    const right = !h ? '' : h.of ? `${h.n}/${h.of}` : h.counted ? `${h.n}` : h.n !== 0 ? 'held' : '';
-    return { label: row(e.name, right), about: e.use ?? `Rumors of the ${e.rumored ?? e.name.toLowerCase()} abound.`, hint: e.where };
+    const right = !h ? '' : h.of ? `${h.n}/${h.of}` : h.counted ? `${h.n}` : h.n !== 0 ? tx('journal.heldTag') : '';
+    return {
+      label: row(e.name, right),
+      about: e.use ?? tx('journal.rumorsOfTheAbound', { a: e.rumored ?? e.name.toLowerCase() }),
+      hint: e.where,
+    };
   });
 }
 
@@ -350,34 +356,39 @@ function equipmentCount(g: Game): { held: number; of: number } {
 }
 
 /** The settlements by kind, as Places opens them: each kind's map ids, and what the map calls one not yet named. */
-const PLACE_GROUPS: { name: string; ids: number[]; about: string }[] = [
-  { name: 'Townes', ids: [1, 2, 3, 4, 5, 6, 7, 8], about: 'The eight townes.' },
-  { name: 'Castles', ids: [17, 18, 19, 20, 21, 22, 23, 24], about: "Lord British's castle, Blackthorn's palace, and the villages." },
-  { name: 'Keeps', ids: [25, 26, 27, 28, 29, 30, 31, 32], about: 'The keeps, the Lycaeum and Empath Abbey among them.' },
-  { name: 'Dwellings', ids: [9, 10, 11, 12, 13, 14, 15, 16], about: 'The lighthouses and the huts.' },
-];
+const PLACE_GROUPS: { name: string; ids: number[]; about: string }[] = lazy(() => [
+  { name: tx('journal.townes'), ids: [1, 2, 3, 4, 5, 6, 7, 8], about: tx('journal.theEightTownes') },
+  { name: tx('journal.castles'), ids: [17, 18, 19, 20, 21, 22, 23, 24], about: tx('journal.lordBritishSCastle') },
+  { name: tx('journal.keeps'), ids: [25, 26, 27, 28, 29, 30, 31, 32], about: tx('journal.theKeepsTheLycaeum') },
+  { name: tx('journal.dwellings'), ids: [9, 10, 11, 12, 13, 14, 15, 16], about: tx('journal.theLighthousesAndThe') },
+]);
 
 /** What a place is, by its map id: as the map calls one it has not named ("Towne?"), and as its hint says it. */
 const placeKind = (id: number): string =>
   id <= 8
-    ? 'Towne'
+    ? tx('journal.towne')
     : id <= 12
-      ? 'Lighthouse'
+      ? tx('journal.lighthouse')
       : id <= 16
-        ? 'Hut'
+        ? tx('journal.hut')
         : id === 17
-          ? 'Castle'
+          ? tx('journal.castle')
           : id === 18
-            ? 'Palace'
+            ? tx('journal.palace')
             : id <= 24
-              ? 'Village'
-              : 'Keep';
+              ? tx('journal.village')
+              : tx('journal.keep');
 
 /** A place's name on its line, where the files' is too long for it beside a count. */
-const PLACE_SHORT: Record<number, string> = { 17: 'Castle British', 18: "Blackthorn's" };
+const PLACE_SHORT: Record<number, string> = lazy(() => ({ 17: tx('journal.castleBritish'), 18: tx('journal.blackthornS') }));
 
 /** A place's card title, where its name shortened by words (menu.ts cardTitle) would say too little. */
-const PLACE_CARD: Record<number, string> = { 17: 'Castle', 19: 'W. Britanny', 20: 'N. Britanny', 21: 'E. Britanny' };
+const PLACE_CARD: Record<number, string> = lazy(() => ({
+  17: tx('journal.castle'),
+  19: 'W. Britanny',
+  20: 'N. Britanny',
+  21: 'E. Britanny',
+}));
 
 /** The landmarks a place's hint says it lies by: the townes and Lord British's castle. */
 const LANDMARKS = [1, 2, 3, 4, 5, 6, 7, 8, 17];
@@ -387,7 +398,7 @@ function placeHint(g: Game, id: number): string {
   const here = g.data.locations[id - 1];
   if (!here) return '';
   // Below, no towne stands to say it by.
-  if (underground(g, id)) return `A ${placeKind(id).toLowerCase()}, on an isle in the Underworld: a ship is needed.`;
+  if (underground(g, id)) return tx('journal.aOnAnIsle', { a: placeKind(id).toLowerCase() });
   const wrapped = (d: number): number => ((((d + 128) % 256) + 256) % 256) - 128;
   let best = -1;
   let far = Infinity;
@@ -405,16 +416,16 @@ function placeHint(g: Game, id: number): string {
   const way = far < 4 ? 'beside' : `${[ns, ew].filter(Boolean).join('-')} of`;
   const kind = placeKind(id).toLowerCase();
   const more = PLACE_MORE[id] ? ` ${PLACE_MORE[id]}` : '';
-  const by = best === 17 ? "Lord British's castle" : placeTitle(g, best);
+  const by = best === 17 ? tx('journal.lordBritishSCastle2') : placeTitle(g, best);
   return `A${/^[aeiou]/.test(kind) ? 'n' : ''} ${kind}, ${way} ${by}.${more}`;
 }
 
 /** What a place's hint adds to where it lies. */
-const PLACE_MORE: Record<number, string> = {
-  18: 'On an isle in the far south-east: a ship is needed.',
-  28: 'In the far north-east.',
-  29: 'Among mountains no horse crosses: the grapple climbs them, on foot.',
-};
+const PLACE_MORE: Record<number, string> = lazy(() => ({
+  18: tx('journal.onAnIsleIn'),
+  28: tx('journal.inTheFarNorth'),
+  29: tx('journal.amongMountainsNoHorse'),
+}));
 
 /** Whether the party has set foot in a place (any of its levels, Fog.places). */
 const beenIn = (g: Game, id: number): boolean => [...g.fog.places.keys()].some((k) => k.startsWith(`${id}.`));
@@ -477,11 +488,16 @@ function placeLine(g: Game, id: number): JournalLine {
   const entered = beenIn(g, id);
   const known = g.fog.named.has(`place:${id}`) || entered;
   const seen = placeSeen(g, id);
-  if (!known && !seen) return { label: row('Mystery...', ''), about: MYSTERY, hint };
+  if (!known && !seen) return { label: row(tx('journal.mystery2'), ''), about: mystery(), hint };
   const name = known ? (PLACE_SHORT[id] ?? placeTitle(g, id)) : `${placeKind(id)}?`;
   const card = { ...(known && PLACE_CARD[id] ? { card: PLACE_CARD[id] } : {}), view: `place:${id}` };
   if (!entered)
-    return { label: row(name, seen ? 'seen' : ''), ...card, about: seen ? 'Found, not yet entered.' : 'Heard of, not yet found.', hint };
+    return {
+      label: row(name, seen ? tx('journal.seen') : ''),
+      ...card,
+      about: seen ? tx('journal.foundNotYetEntered') : tx('journal.heardOfNotYet'),
+      hint,
+    };
   const { heard, all, left } = placeCount(g, id);
   const here = placeTitle(g, id);
   const read: { text: string; dim: boolean }[] = [];
@@ -490,17 +506,17 @@ function placeLine(g: Game, id: number): JournalLine {
     read.push({ text: n.text, dim: false });
     read.push({ text: '', dim: false });
   }
-  if (all > heard) read.push({ text: `${all - heard} more to hear.`, dim: true });
-  if (!read.length) read.push({ text: all ? 'Nothing noted here yet.' : 'Nothing here bears on the quest.', dim: true });
+  if (all > heard) read.push({ text: tx('journal.moreToHear', { a: all - heard }), dim: true });
+  if (!read.length) read.push({ text: all ? tx('journal.nothingNotedHereYet') : tx('journal.nothingHereBearsOn'), dim: true });
   return {
     label: row(name, all ? `${heard}/${all}` : 'visited'),
     ...card,
     about: !all
-      ? 'Entered. Nothing here bears on the quest.'
+      ? tx('journal.enteredNothingHereBears')
       : heard === all
-        ? 'Entered. All its clues heard.'
-        : `Entered. ${heard} of its ${all} clues heard.`,
-    hint: left.length ? `${hint} Still to hear from: ${left.join(', ')}.` : hint,
+        ? tx('journal.enteredAllItsClues')
+        : tx('journal.enteredOfItsClues', { a: heard, b: all }),
+    hint: left.length ? tx('journal.stillToHearFrom', { a: hint, b: left.join(', ') }) : hint,
     read,
   };
 }
@@ -519,21 +535,21 @@ function placeGroups(g: Game): JournalLine[] {
 export const pathTier = modern.pathTier;
 
 /** Each pool of the Modern karma as The Path names it, and how it is walked (its Y). */
-const POOL_LINES: Record<modern.Pool, { name: string; hint: string }> = {
-  words: { name: 'In word', hint: 'What thou sayest when it matters: the truth, mercy, loyalty, humility. Each choice counts once.' },
+const POOL_LINES: Record<modern.Pool, { name: string; hint: string }> = lazy(() => ({
+  words: { name: tx('journal.inWord'), hint: tx('journal.whatThouSayestWhen') },
   deeds: {
-    name: 'In deed',
-    hint: 'Alms to beggars, prisoners freed, gold at a shrine and the fallen raised walk it; theft, chests opened in a towne and harm to its folk stray from it.',
+    name: tx('journal.inDeed'),
+    hint: tx('journal.almsToBeggarsPrisoners'),
   },
   battle: {
-    name: 'In battle',
-    hint: 'Fights won raise it, the more against greater numbers; fleeing with foes standing, and harm to the innocent, lower it.',
+    name: tx('journal.inBattle'),
+    hint: tx('journal.fightsWonRaiseIt'),
   },
   quest: {
-    name: 'In the quest',
-    hint: "The shrines' quests, the Shadowlords undone, the dungeons braved, the shrines restored, Lord British's regalia found.",
+    name: tx('journal.inTheQuest'),
+    hint: tx('journal.theShrinesQuestsThe'),
   },
-};
+}));
 
 /**
  * The Path's line (the port's): the party's karma - the one the rules read (modernKarma.ts karmaInUse) - as a word,
@@ -544,22 +560,20 @@ function pathLine(g: Game): JournalLine {
   const tier = modern.pathTier(modern.karmaInUse(g));
   const isModern = g.options.rules !== 'classic'; // the rules that read the Modern karma (modernKarma.ts karmaInUse)
   const line: JournalLine = {
-    label: row('The Path', tier.word),
+    label: row(tx('journal.thePath'), tier.word),
     about: tier.about,
-    hint: isModern
-      ? 'In word, in deed, in battle and in the quest: A shows each. Thy weakest holds thee back.'
-      : 'Alms to beggars, prisoners freed, gold offered at a shrine and its quest done walk the Path; theft, chests opened in a towne, harm done to its folk and debts refused stray from it. Lord British, raising the fallen, sets them back upon it.',
+    hint: isModern ? tx('journal.inWordInDeed') : tx('journal.almsToBeggarsPrisoners2'),
   };
   if (isModern)
     line.open = {
-      title: 'The Path',
+      title: tx('journal.thePath'),
       lines: modern.POOLS.map((pool) => {
         const t = modern.poolTier(pool, g.path.pools[pool]);
         const shown = modern.strongest(g.path, pool);
         return {
           label: row(POOL_LINES[pool].name, t.word),
           // The journey's tier says where the road has led; the others, the tier's word.
-          about: `${pool === 'quest' ? t.about : `${t.word}.`}${shown ? ` Thy ${shown} is known.` : ''}`,
+          about: `${pool === 'quest' ? t.about : `${t.word}.`}${shown ? tx('journal.thyIsKnown', { a: shown }) : ''}`,
           hint: POOL_LINES[pool].hint,
         };
       }),
@@ -568,7 +582,7 @@ function pathLine(g: Game): JournalLine {
 }
 
 /** A member's calling, by the class letter the roster keeps. */
-const CALLINGS: Record<string, string> = { F: 'Fighter', B: 'Bard', M: 'Mage' };
+const CALLINGS: Record<string, string> = lazy(() => ({ F: tx('journal.fighter'), B: tx('journal.bard'), M: tx('journal.mage') }));
 
 /**
  * The companions who may join the party: the roster's, but for the Avatar and those the party sets out with (the new
@@ -582,10 +596,16 @@ function companions(g: Game): JournalLine[] {
   return companionMembers(g).map(({ i, name }) => {
     const m = s.members[i];
     const joined = i < s.partySize;
-    const calling = CALLINGS[String.fromCharCode(m.cls)] ?? 'Companion';
+    const calling = CALLINGS[String.fromCharCode(m.cls)] ?? tx('journal.companion');
     const waits = m.mapId >= 1 && m.mapId <= 32 ? m.mapId : 0;
     const home = at.get(stem([...name].map((c) => c.charCodeAt(0)))) ?? 0;
-    const where = joined ? 'in the party' : waits ? `waiting in ${place(waits)}` : home ? `found in ${place(home)}` : 'whereabouts unknown';
+    const where = joined
+      ? tx('journal.inTheParty')
+      : waits
+        ? tx('journal.waitingIn', { a: place(waits) })
+        : home
+          ? tx('journal.foundIn', { a: place(home) })
+          : tx('journal.whereaboutsUnknown');
     const met =
       joined ||
       waits !== 0 ||
@@ -593,8 +613,8 @@ function companions(g: Game): JournalLine[] {
       g.notes.some((n) => n.who.toUpperCase() === name.toUpperCase() || wordOf(name).test(n.text));
     const hint = `${calling}, ${where}.`;
     return met
-      ? { label: row(name, joined ? 'in party' : ''), about: hint, hint }
-      : { label: `${calling}...?`, about: `${calling}, not yet met.`, hint };
+      ? { label: row(name, joined ? tx('journal.inParty') : ''), about: hint, hint }
+      : { label: `${calling}...?`, about: tx('journal.notYetMet', { a: calling }), hint };
   });
 }
 
@@ -615,9 +635,9 @@ export function journalTop(g: Game): JournalLine[] {
       about: shrineStatus(g, v),
       hint:
         state === 'ordained'
-          ? CODEX_HINT
+          ? CODEX_HINT()
           : state === 'answered'
-            ? `The Codex has answered: return to this shrine. ${SHRINE_HINTS[v]}`
+            ? tx('journal.theCodexHasAnswered2', { a: SHRINE_HINTS[v] })
             : SHRINE_HINTS[v],
       view: `shrine:${v}`,
     };
@@ -630,7 +650,7 @@ export function journalTop(g: Game): JournalLine[] {
     // As the map names it (placeNames.ts knowsPlace, #59): its mouth seen where it is - Doom's in the Underworld - its
     // Word or name heard, the party been in, or it unsealed.
     const known = knowsPlace(g, `place:${id}`);
-    if (!known) return { label: row('Mystery...', ''), about: MYSTERY, hint: DUNGEON_HINTS[d] };
+    if (!known) return { label: row(tx('journal.mystery2'), ''), about: mystery(), hint: DUNGEON_HINTS[d] };
     return {
       label: row(named(g.data.locations[0x20 + d]?.name ?? ''), s.d58d0[d] !== 0 ? 'unsealed' : ''),
       about: dungeonStatus(g, d),
@@ -647,10 +667,10 @@ export function journalTop(g: Game): JournalLine[] {
   const heardNames = g.data.table(0x444a, 3).map((n) => (n.trim() && g.words.forStub(n.trim(), true) ? named(n.trim()) : ''));
   const shadowlords = [0, 1, 2].map((i) => {
     const slain = s.shadowlords[i] === 0xff;
-    const state = slain ? 'Slain.' : s.shards[i] !== 0 ? 'At large. Its shard is held.' : 'At large.';
+    const state = slain ? tx('journal.slain') : s.shards[i] !== 0 ? tx('journal.atLargeItsShard') : tx('journal.atLarge');
     return {
       label: row(aspects[i], slain ? 'slain' : heardNames[i]),
-      about: heardNames[i] ? `${heardNames[i]}. ${state}` : `Its name is not known. ${state}`,
+      about: heardNames[i] ? `${heardNames[i]}. ${state}` : tx('journal.itsNameIsNot', { a: state }),
       hint: SHADOWLORD_HINTS[i],
     };
   });
@@ -658,10 +678,10 @@ export function journalTop(g: Game): JournalLine[] {
   const shardLines = [0, 1, 2].map((i): JournalLine => {
     const used = s.shadowlords[i] === 0xff;
     const held = s.shards[i] !== 0;
-    if (!used && !held) return { label: row('Mystery...', ''), about: 'Not yet found.', hint: SHARD_HINT };
+    if (!used && !held) return { label: row(tx('journal.mystery2'), ''), about: tx('journal.notYetFound'), hint: SHARD_HINT };
     return {
-      label: row(aspects[i], used ? 'used' : 'held'),
-      about: `The Shard of ${aspects[i]}. ${used ? 'Used on its Shadowlord.' : 'Held.'}`,
+      label: row(aspects[i], used ? tx('journal.used') : tx('journal.heldTag')),
+      about: tx('journal.theShardOf', { a: aspects[i], b: used ? tx('journal.usedOnItsShadowlord') : tx('journal.held') }),
       hint: SHARD_HINT,
     };
   });
@@ -670,8 +690,8 @@ export function journalTop(g: Game): JournalLine[] {
   // a mystery, whose password it is not said either (its hint, asked for, tells).
   const known = passwords(g);
   const passwordLines = known.map((p) => ({
-    label: p.known ? row(p.label, p.word) : row('Mystery...', ''),
-    about: p.known ? `The password: ${p.word}.` : 'Not yet heard.',
+    label: p.known ? row(p.label, p.word) : row(tx('journal.mystery2'), ''),
+    about: p.known ? tx('journal.thePassword', { a: p.word }) : tx('journal.notYetHeard'),
     hint: p.hint,
   }));
   // The treasures (the port's page): the one-of-a-kind hidden finds, each a mystery till found (the saved game's bit for
@@ -679,7 +699,7 @@ export function journalTop(g: Game): JournalLine[] {
   const taken = (i: number): boolean => (s.d585c[i >> 3] & (1 << (i & 7))) !== 0;
   const treasureLines = TREASURES.map((t): JournalLine => {
     const n = t.finds.filter(taken).length;
-    if (n === 0) return { label: row('Mystery...', ''), about: 'Not yet found.', hint: t.where };
+    if (n === 0) return { label: row(tx('journal.mystery2'), ''), about: tx('journal.notYetFound'), hint: t.where };
     const line: JournalLine = {
       label: row(t.name, t.finds.length > 1 ? `${n}/${t.finds.length}` : 'found'),
       about: (eased(g.options) && t.easedUse) || t.use,
@@ -693,56 +713,56 @@ export function journalTop(g: Game): JournalLine[] {
   const kit = equipmentCount(g);
   return [
     {
-      label: row('Shrines', `${done.length}/8`),
-      about: 'The Avatar is drawn to the shrines...',
-      hint: 'Kneel at a shrine, name its virtue and chant its mantra three times: a quest is ordained. The Codex answers it; return to the shrine to finish it.',
-      open: { title: 'Shrines', lines: [0, 1, 2, 3, 4, 5, 6, 7].map(shrine) },
+      label: row(tx('journal.shrines'), `${done.length}/8`),
+      about: tx('journal.theAvatarIsDrawn'),
+      hint: tx('journal.kneelAtAShrine'),
+      open: { title: tx('journal.shrines'), lines: [0, 1, 2, 3, 4, 5, 6, 7].map(shrine) },
     },
     {
-      label: row('Dungeons unsealed', `${dungeons.filter((_, d) => s.d58d0[d] !== 0).length}/8`),
-      hint: 'A sealed dungeon opens to its Word of Power, yelled at its entrance.',
-      open: { title: 'Dungeons', lines: dungeons },
+      label: row(tx('journal.dungeonsUnsealed'), `${dungeons.filter((_, d) => s.d58d0[d] !== 0).length}/8`),
+      hint: tx('journal.aSealedDungeonOpens'),
+      open: { title: tx('journal.dungeons'), lines: dungeons },
     },
     {
-      label: row('Places', `${placesDone}/32`),
-      about: 'Each been in, and all its clues heard.',
-      hint: 'Every towne, castle, keep and hut, each been in and all its clues heard. Talk to everyone: ask of what they say.',
-      open: { title: 'Places', lines: groups },
+      label: row(tx('journal.places'), `${placesDone}/32`),
+      about: tx('journal.eachBeenInAnd'),
+      hint: tx('journal.everyTowneCastleKeep'),
+      open: { title: tx('journal.places'), lines: groups },
     },
     {
-      label: row('Shards', `${shards}/3`),
+      label: row(tx('journal.shards'), `${shards}/3`),
       hint: SHARD_HINT,
-      open: { title: 'Shards', lines: shardLines },
+      open: { title: tx('journal.shards'), lines: shardLines },
     },
     {
-      label: row('Shadowlords slain', `${shadowlords.filter((_, i) => s.shadowlords[i] === 0xff).length}/3`),
-      hint: 'Each Shadowlord is undone by its own shard at the Flame of the principle it opposes: stand at the flame, Yell its name, Pass until it steps in, then Use the shard.',
-      open: { title: 'Shadowlords', lines: shadowlords },
+      label: row(tx('journal.shadowlordsSlain'), `${shadowlords.filter((_, i) => s.shadowlords[i] === 0xff).length}/3`),
+      hint: tx('journal.eachShadowlordIsUndone'),
+      open: { title: tx('journal.shadowlords'), lines: shadowlords },
     },
     {
-      label: row('Passwords', `${known.filter((p) => p.known).length}/${known.length}`),
-      hint: "Some doors open only to a password: the Resistance has one, and Blackthorn's order another.",
-      open: { title: 'Passwords', lines: passwordLines },
+      label: row(tx('journal.passwords'), `${known.filter((p) => p.known).length}/${known.length}`),
+      hint: tx('journal.someDoorsOpenOnly'),
+      open: { title: tx('journal.passwords'), lines: passwordLines },
     },
     {
-      label: row('Equipment', `${kit.held}/${kit.of}`),
-      hint: 'Guilds sell keys, gems and torches; the rest is found, or given.',
-      open: { title: 'Equipment', lines: equipment(g) },
+      label: row(tx('journal.equipment'), `${kit.held}/${kit.of}`),
+      hint: tx('journal.guildsSellKeysGems'),
+      open: { title: tx('journal.equipment'), lines: equipment(g) },
     },
     {
-      label: row('Treasures', `${treasuresFound}/${treasuresAll}`),
-      about: 'Optional: rare things hidden where few would look. None is needed to win.',
-      hint: 'Search everywhere: in stumps, barrels, beds and chests of drawers, and at bare squares in the Underworld.',
-      open: { title: 'Treasures', lines: treasureLines },
+      label: row(tx('journal.treasures'), `${treasuresFound}/${treasuresAll}`),
+      about: tx('journal.optionalRareThingsHidden'),
+      hint: tx('journal.searchEverywhereInStumps'),
+      open: { title: tx('journal.treasures'), lines: treasureLines },
     },
     pathLine(g),
     {
-      label: 'Companions',
-      hint: 'Those who may join the party: find them, and ask them to join. A party holds six.',
-      open: { title: 'Companions', lines: companions(g) },
+      label: tx('journal.companions'),
+      hint: tx('journal.thoseWhoMayJoin'),
+      open: { title: tx('journal.companions'), lines: companions(g) },
     },
     // No hint: talking to everyone is the Tips' (tips.ts).
-    { label: row('Clues heard', `${g.notes.length}`), hint: '', open: { title: 'Clues heard', lines: clueLines(g) } },
+    { label: row(tx('journal.cluesHeard'), `${g.notes.length}`), hint: '', open: { title: tx('journal.cluesHeard'), lines: clueLines(g) } },
   ];
 }
 
@@ -750,17 +770,17 @@ export function journalTop(g: Game): JournalLine[] {
  * The clues' topics, in the journal's order, by the words that put a clue under one (CLUES, each in at least one). A
  * clue goes under every topic it names.
  */
-const TOPICS: { name: string; words: string[] }[] = [
-  { name: 'Mantras', words: ['MANTRA', 'SHRINE'] },
-  { name: 'Words of Power', words: ['WORD OF POWER', 'WORDS OF POWER'] },
-  { name: 'Shadowlords', words: ['SHADOWLORD', 'FLAME'] },
-  { name: 'Shards', words: ['SHARD'] },
-  { name: 'Lord British', words: ['LORD BRITISH', 'CROWN', 'SCEPTRE', 'AMULET', 'SANDALWOOD'] },
-  { name: 'The Codex', words: ['CODEX'] },
-  { name: 'Resistance', words: ['RESISTANCE', 'PASSWORD'] },
-  { name: 'Underworld/Doom', words: ['UNDERWORLD', 'DOOM'] }, // 15 letters: room beside a count such as 10/12
-  { name: 'Other', words: ['MOONSTONE', 'GLASS SWORD', 'GRAPPLE', 'HARPSICHORD', 'PHRASE'] },
-];
+const TOPICS: { name: string; words: string[] }[] = lazy(() => [
+  { name: tx('journal.mantras'), words: ['MANTRA', 'SHRINE'] },
+  { name: tx('journal.wordsOfPower'), words: ['WORD OF POWER', 'WORDS OF POWER'] },
+  { name: tx('journal.shadowlords'), words: ['SHADOWLORD', 'FLAME'] },
+  { name: tx('journal.shards'), words: ['SHARD'] },
+  { name: tx('journal.lordBritish'), words: ['LORD BRITISH', 'CROWN', 'SCEPTRE', 'AMULET', 'SANDALWOOD'] },
+  { name: tx('journal.theCodex'), words: ['CODEX'] },
+  { name: tx('journal.resistance'), words: ['RESISTANCE', 'PASSWORD'] },
+  { name: tx('journal.underworldDoom'), words: ['UNDERWORLD', 'DOOM'] }, // 15 letters: room beside a count such as 10/12
+  { name: tx('journal.other'), words: ['MOONSTONE', 'GLASS SWORD', 'GRAPPLE', 'HARPSICHORD', 'PHRASE'] },
+]);
 
 /**
  * The topics of each clue (by TOPICS). A paragraph of an answer that names none - kept whole with
@@ -786,7 +806,7 @@ function topicsOf(g: Game, notes: Note[]): string[][] {
       for (const j of [i - k, i + k]) if (same(notes[i], notes[j]) && own[j]?.length) return own[j];
       if (!same(notes[i], notes[i - k]) && !same(notes[i], notes[i + k])) break;
     }
-    return ['Other'];
+    return [tx('journal.other')];
   });
 }
 
@@ -839,7 +859,7 @@ function clueDone(g: Game, text: string, known = false): boolean {
  */
 function clueLines(g: Game): JournalLine[] {
   const notes = g.notes;
-  if (notes.length === 0) return [{ label: 'Nothing yet.', hint: '', enabled: false, about: 'Talk to everyone.' }];
+  if (notes.length === 0) return [{ label: tx('journal.nothingYet'), hint: '', enabled: false, about: tx('journal.talkToEveryone') }];
   const topics = topicsOf(g, notes);
   const out: JournalLine[] = [];
   for (const name of TOPICS.map((t) => t.name)) {
@@ -863,7 +883,7 @@ function clueLines(g: Game): JournalLine[] {
 /** The clues heard, newest first, each with who said it, where and when. */
 export function journalLines(g: Game): string[] {
   const out: string[] = [];
-  if (g.notes.length === 0) out.push('Nothing yet. Talk to everyone.');
+  if (g.notes.length === 0) out.push(tx('journal.nothingYetTalkTo'));
   for (const n of [...g.notes].reverse()) {
     out.push(`${[n.who, n.where !== n.who ? n.where : ''].filter(Boolean).join(', ')}, ${n.date}:`);
     out.push(n.text);
