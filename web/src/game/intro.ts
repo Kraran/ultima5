@@ -51,7 +51,8 @@ export interface Prose {
  * Standard look to set each answer under its bowl; null if it is not one.
  */
 export function splitQuestion(text: string): { question: string; a: string; b: string } | null {
-  const m = text.match(/^(.*?)\s+A\)\s+(.*?);?\s+or\s+B\)\s+(.*)$/is);
+  // (French's "; ou B)" too, its space before the semicolon a no-break one, on the grid as i18n/chars.ts carries it.)
+  const m = text.match(/^(.*?)\s+A\)\s+(.*?)[\s\ue0a0]*;?\s+(?:or|ou)\s+B\)\s+(.*)$/is);
   return m ? { question: m[1], a: m[2], b: m[3] } : null;
 }
 
