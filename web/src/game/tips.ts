@@ -6,6 +6,7 @@
  * Places and shops as the game files and the code have them.
  */
 
+import { lazy, t } from '../i18n/index.ts';
 import type { GameCore } from './gameCore.ts';
 import type { Game } from './game.ts';
 import { choose, showText, wrap } from './menu.ts';
@@ -16,125 +17,72 @@ export interface Tip {
   text: string[];
 }
 
-export const TIPS: Tip[] = [
+export const TIPS: Tip[] = lazy(() => [
   {
-    topic: 'First steps',
-    text: [
-      "You wake in Iolo's hut. Shamino is badly hurt: see Healing. Talk to everyone! The journal keeps the clues.",
-      "Lord British's castle lies south-east about 90 steps away from Iolo's hut. Go here first.",
-      'Yew, some 30 steps north of the hut, sells reagents and arms.',
-    ],
+    topic: t('tips.0.topic'),
+    text: [t('tips.0.0'), t('tips.0.1'), t('tips.0.2')],
   },
   {
-    topic: 'Food',
-    text: [
-      'Each member eats a ration at 6 in the morning, at noon and at 6 at night.',
-      "Pubs sell rations. Nearest: Britain's Wayfarer Tavern, by Lord British's castle.",
-      'With the Story rules hunger never hurts, but a party out of food fights less well (Rules, in Gameplay).',
-    ],
+    topic: t('tips.1.topic'),
+    text: [t('tips.1.0'), t('tips.1.1'), t('tips.1.2')],
   },
   {
-    topic: 'Reagents',
-    text: [
-      'Spells are mixed from reagents, sold by apothecaries.',
-      "Nearest: Yew's, north of Iolo's hut.",
-      'Shops keep hours and only sell mornings and afternoons. Never at night or away from the shop.',
-    ],
+    topic: t('tips.2.topic'),
+    text: [t('tips.2.0'), t('tips.2.1'), t('tips.2.2')],
   },
   {
-    topic: 'Healing',
-    text: [
-      'Healing damage comes from camping, spells, potions and healers.',
-      'Healers cure and heal for gold.',
-      'East Britanny by the castle offers healing.',
-    ],
+    topic: t('tips.3.topic'),
+    text: [t('tips.3.0'), t('tips.3.1'), t('tips.3.2')],
   },
   {
-    topic: 'Camping',
-    text: [
-      'Camp on foot, outdoors. 6 hours or more of rest heals some hit points and restores mana.',
-      'You have to wait 14 hours or more after the last rest to rest again.',
-    ],
+    topic: t('tips.4.topic'),
+    text: [t('tips.4.0'), t('tips.4.1')],
   },
   {
-    topic: 'Poison',
-    text: ['Spells and potions can cure poison.', 'Story and Modern rules stop poison at one hit point (Rules, in Gameplay).'],
+    topic: t('tips.5.topic'),
+    text: [t('tips.5.0'), t('tips.5.1')],
   },
   {
-    topic: 'Magic',
-    text: [
-      'To cast, a member needs the spell mixed, a level as high as its circle, and enough mana.',
-      'Mix makes spells from reagents. With a spell chosen, the panel shows its words, reagents and cost.',
-      'The Avatar and mages have the most mana, bards half; rest restores it.',
-    ],
+    topic: t('tips.6.topic'),
+    text: [t('tips.6.0'), t('tips.6.1'), t('tips.6.2')],
   },
   {
-    topic: 'Magic rings',
-    text: [
-      "Three magic rings are sold, and only one may be worn at a time. Protection is at the North Star Armoury in Lord British's castle, Invisibility at Buccaneers Booty in Buccaneer's Den, and Regeneration at the Shattered Shield in Bordermarch.",
-      "Their magic is old and fickle. As a fight begins, a Ring of Invisibility or of Regeneration may slip from its wearer's finger and vanish, never to be seen again. The Ring of Protection stays. A spare in the pack is wise.",
-    ],
+    topic: t('tips.7.topic'),
+    text: [t('tips.7.0'), t('tips.7.1')],
   },
   {
-    topic: 'Leveling',
-    text: [
-      'Experience comes from battle. A new level is available at 100, 200, 400 etc up to 6400.',
-      'Leveling only happens in camp: after a rest a vision may come... Not in a dungeon or an inn.',
-      'A name is blue while a level waits; Ztats shows XP. Levels cap at 8.',
-    ],
+    topic: t('tips.8.topic'),
+    text: [t('tips.8.0'), t('tips.8.1'), t('tips.8.2')],
   },
   {
-    topic: 'Talking',
-    text: [
-      'Everyone answers NAME and JOB. Ask of any word they use.',
-      'The words you have heard are offered to say; grey ones are asked already.',
-      'The journal keeps clues - mantras, words of power, shards and quest progress.',
-    ],
+    topic: t('tips.9.topic'),
+    text: [t('tips.9.0'), t('tips.9.1'), t('tips.9.2')],
   },
   {
-    topic: 'Day and night',
-    text: [
-      'Shops and other NPCs keep hours: mornings and afternoons, closed shops at night.',
-      'More monsters roam after midnight. Camp to get through the night quickly.',
-      'After dark, 8 at night to 5 in the morning, moongates rise...',
-    ],
+    topic: t('tips.10.topic'),
+    text: [t('tips.10.0'), t('tips.10.1'), t('tips.10.2')],
   },
   {
-    topic: 'Dungeons',
-    text: [
-      'Dungeons are dark: Ignite a torch. The party starts with four; guilds sell more (Paws is the nearest).',
-      'Every dungeon starts sealed. Stand by the entrance and Yell the right word to open...',
-    ],
+    topic: t('tips.11.topic'),
+    text: [t('tips.11.0'), t('tips.11.1')],
   },
   {
-    topic: 'Doors',
-    text: ['A locked door: Jimmy it, with a key. Keys break; guilds sell them, three to a ring. A magic lock breaks every key.'],
+    topic: t('tips.12.topic'),
+    text: [t('tips.12.0')],
   },
   {
-    topic: 'Virtue',
-    text: [
-      'Karma is how virtuous the Avatar is, and it matters...',
-      'It falls: striking townsfolk, opening chests or taking food in a town, some answers.',
-      'It rises: alms to beggars, freeing prisoners, shrine quests.',
-    ],
+    topic: t('tips.13.topic'),
+    text: [t('tips.13.0'), t('tips.13.1'), t('tips.13.2')],
   },
   {
-    topic: 'Travel',
-    text: [
-      'Horses: stables in North Britanny, Trinsic and Paws.',
-      'Ships: shipwrights in East Britanny and other towns... The ship waits at the dock.',
-      'A sextant can tell where the party is at night...',
-      'Blink (In Por) leaps over mountains and other barriers, on the surface or below, to the farthest grass in its line.',
-      'Bards sing of a mysterious flying carpet, said to be hidden in a high place...',
-      'Some peaks can be climbed on foot, with the right gear. Ask around...',
-      'Sailors fear whirlpools. Few ask where they lead...',
-    ],
+    topic: t('tips.14.topic'),
+    text: [t('tips.14.0'), t('tips.14.1'), t('tips.14.2'), t('tips.14.3'), t('tips.14.4'), t('tips.14.5'), t('tips.14.6')],
   },
   {
-    topic: 'The Quest',
-    text: ['Lord British is lost below, and Blackthorn rules!', 'The journal tracks what is to be done...'],
+    topic: t('tips.15.topic'),
+    text: [t('tips.15.0'), t('tips.15.1')],
   },
-];
+]);
 
 /** A topic as the panel shows it: its paragraphs wrapped to the panel, a blank line between. */
 export function topicLines(tip: Tip): string[] {
@@ -147,8 +95,8 @@ export async function tipsMenu(g: Game): Promise<void> {
   for (;;) {
     at = await choose(
       g,
-      'Tips',
-      TIPS.map((t) => ({ label: t.topic })),
+      t('menu.tips'),
+      TIPS.map((tip) => ({ label: tip.topic })),
       at,
     );
     if (at < 0) return;
@@ -162,12 +110,32 @@ export async function tipsMenu(g: Game): Promise<void> {
  * off or Snap targets off; and the shoulders' with only the touch pad, which has none.
  */
 export const COMBAT_TIPS: { id: string; pad: string; keys: string; shoulders?: boolean }[] = [
-  { id: 'snap-attack', pad: 'Tip: Press X for a snap attack!', keys: 'Tip: Press C for a snap attack!' },
-  { id: 'cast', pad: 'Tip: Press Y to cast a spell!', keys: 'Tip: Press Y to cast a spell!' },
+  {
+    id: 'snap-attack',
+    get pad() {
+      return t('tips.combat.snapPad');
+    },
+    get keys() {
+      return t('tips.combat.snapKeys');
+    },
+  },
+  {
+    id: 'cast',
+    get pad() {
+      return t('tips.combat.cast');
+    },
+    get keys() {
+      return t('tips.combat.cast');
+    },
+  },
   {
     id: 'snap-cycle',
-    pad: 'Tip: Press LB/RB to cycle snap targets!',
-    keys: 'Tip: Press [ or ] to cycle snap targets!',
+    get pad() {
+      return t('tips.combat.cyclePad');
+    },
+    get keys() {
+      return t('tips.combat.cycleKeys');
+    },
     shoulders: true,
   },
 ];
@@ -176,7 +144,7 @@ export const COMBAT_TIPS: { id: string; pad: string; keys: string; shoulders?: b
 export function combatTip(g: GameCore): string | null {
   const o = g.options;
   if (o.input !== 'controller' || !o.autoAim || !o.snapTargets) return null;
-  const tip = COMBAT_TIPS.find((t) => !g.tipsShown.has(t.id));
+  const tip = COMBAT_TIPS.find((c) => !g.tipsShown.has(c.id));
   if (!tip || (tip.shoulders && g.lastSource === 'touch')) return null;
   g.tipsShown.add(tip.id);
   return g.lastSource === 'keyboard' ? tip.keys : tip.pad;
