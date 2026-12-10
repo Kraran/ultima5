@@ -546,6 +546,8 @@ export const en = {
     'Every towne, castle, keep and hut, each been in and all its clues heard. Talk to everyone: ask of what they say.',
   'journal.shards': 'Shards',
   'journal.shadowlordsSlain': 'Shadowlords slain',
+  'journal.footHint': 'Y: Hint',
+  'journal.footView': 'X: View',
   'journal.eachShadowlordIsUndone':
     'Each Shadowlord is undone by its own shard at the Flame of the principle it opposes: stand at the flame, Yell its name, Pass until it steps in, then Use the shard.',
   'journal.shadowlords': 'Shadowlords',

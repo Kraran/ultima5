@@ -12,6 +12,7 @@ import { Pad } from './io.ts';
 import { journalTop, type JournalLine } from './journal.ts';
 import { Colour } from '../ui/colours.ts';
 import { LEFT_FOR_HOOK, choose, restoreView, showText, wrap } from './menu.ts';
+import { t as tx } from '../i18n/index.ts';
 /** The journal: the quest's state, then the clues heard. */
 /**
  * The journal (journal.ts journalTop): how the quest stands, a line for each part with its count. A opens a part that
@@ -97,7 +98,9 @@ export async function journalScreen(g: Game): Promise<number> {
       if (line?.about || line?.hint) {
         // Headed by its page's title where it opens one, short enough for the panel's border ("Shadowlords", not
         // "Shadowlords slain").
-        const foot = [line.hint ? 'Y: Hint' : '', line.view && g.hooks.showMap ? 'X: View' : ''].filter(Boolean).join(' ');
+        const foot = [line.hint ? tx('journal.footHint') : '', line.view && g.hooks.showMap ? tx('journal.footView') : '']
+          .filter(Boolean)
+          .join(' ');
         drawTextCard(g, cardTitle(line.card ?? line.open?.title ?? nameOf(line)), line.about ?? '', foot);
         carded = true;
       } else if (carded) {

@@ -557,7 +557,9 @@ export const fr: Partial<Record<Key, string>> = {
   'journal.everyTowneCastleKeep':
     "Chaque ville, château, fort et hutte, visité et tous ses indices entendus. Parlez à tous : interrogez-les sur ce qu'ils disent.",
   'journal.shards': 'Éclats',
-  'journal.shadowlordsSlain': 'Shadowlords abattus',
+  'journal.shadowlordsSlain': 'Shadowlords tués',
+  'journal.footHint': 'Y : Indice',
+  'journal.footView': 'X : Voir',
   'journal.eachShadowlordIsUndone':
     "Chaque Shadowlord est défait par son propre éclat à la Flamme du principe qu'il combat : tenez-vous à la flamme, criez (Yell) son nom, passez (Pass) jusqu'à ce qu'il y entre, puis utilisez (Use) l'éclat.",
   'journal.shadowlords': 'Shadowlords',
