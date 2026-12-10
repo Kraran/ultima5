@@ -294,7 +294,7 @@ describe('the Pause menu, Gameplay and Settings', () => {
       'Quick fights',
     ]);
     expect(appearanceLines(g).map(name)).toEqual(['Back', 'Look', 'Status letters', 'Font', 'Dialog', 'Scanlines', 'Smooth motion']);
-    expect(settingLines(g).map(name)).toEqual(['Back', 'Battery saver', 'Export saved game', 'Import saved game', 'Enhanced Edition']);
+    expect(settingLines(g).map(name)).toEqual(['Back', 'Language', 'Battery saver', 'Export saved game', 'Import saved game', 'Enhanced Edition']);
     // At the title there is no Pause menu: Settings holds Audio, Gameplay and Appearance.
     expect(settingLines(g, true).map(name)).toEqual(expect.arrayContaining(['Audio', 'Gameplay', 'Appearance']));
     // And not the saves', which are Manage Saves' there (characterMenu.ts).

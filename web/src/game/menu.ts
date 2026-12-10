@@ -8,6 +8,7 @@
  * letter picker that lets a controller type names and words.
  */
 
+import { language, LANGUAGES, lazy, setLanguage, t as tx } from '../i18n/index.ts';
 import { GAME_NAME } from '../brand.ts';
 import type { GameCore } from './gameCore.ts';
 import { INPUT_PACE_LABELS, INPUT_PACE_NAMES } from '../ui/holds.ts';
@@ -99,7 +100,12 @@ export interface Item {
   colour?: number | undefined;
   /** What the line is, said at the foot of the list while the bar is on it (a setting's explanation). */
   note?: string;
+  /** A second key that picks it (the fork's: French Oui is O, and Y still answers). */
+  alt?: number;
 }
+
+/** Yes's letter: Y, or O for Oui (i18n). */
+const yesKey = (): number => (language() === 'fr' ? 0x4f : 0x59);
 
 /** The map's square, left and right, in EGA pixels: inside the screen's frame. */
 const VIEW_EDGE: [number, number] = [8, 0xb7];
@@ -325,8 +331,8 @@ export async function askYesNo(g: GameCore): Promise<boolean> {
     g,
     '',
     [
-      { label: 'Yes', key: 0x59 },
-      { label: 'No', key: 0x4e },
+      { label: tx('yes'), key: yesKey(), alt: 0x59 },
+      { label: tx('no'), key: 0x4e },
     ],
     0,
     true,
@@ -354,7 +360,7 @@ export async function amount(
   high: number,
   start = low,
   {
-    title = 'How many?',
+    title = tx('menu.howMany'),
     caption,
     shown,
     onChange,
@@ -542,7 +548,7 @@ export async function choose(g: GameCore, title: string, items: Item[], start = 
       at,
     };
     // (A talk's menu leaves the map going on round it: the townsman and the party, the water.)
-    const k = await menuKey(g, boxed ? items.flatMap((it) => (it.key ? [it.key] : [])) : [], animate);
+    const k = await menuKey(g, boxed ? items.flatMap((it) => (it.key ? [it.key, ...(it.alt ? [it.alt] : [])] : [])) : [], animate);
     if (k === PAUSED) {
       frame(); // the Pause menu was over it
       continue;
@@ -614,7 +620,7 @@ export async function choose(g: GameCore, title: string, items: Item[], start = 
     } else if (!BUTTONS.has(k)) {
       // An item's own key picks it - a letter, or one of the command menu's private keys, which a controller's
       // buttons share numbers with (0x100 up): X is no Journal, Y no Map, Select no sign read.
-      const i = items.findIndex((it) => it.key === letter && it.enabled !== false);
+      const i = items.findIndex((it) => (it.key === letter || it.alt === letter) && it.enabled !== false);
       if (i >= 0) {
         result = i;
         break;
@@ -770,13 +776,13 @@ export async function showText(g: GameCore, title: string, lines: string[], colo
     }
     if (long) {
       t.win.fg = Colour.lightGray;
-      const where = top + rows >= lines.length ? 'end' : `${Math.round(((top + rows) / lines.length) * 100)}%`;
+      const where = top + rows >= lines.length ? tx('menu.end') : `${Math.round(((top + rows) / lines.length) * 100)}%`;
       // How far down, and for Classic input its keys; a controller is told no buttons (it backs out with B as anywhere).
       put(
         g,
         0,
         HEIGHT - 1,
-        `${g.options.input === 'controller' ? '' : 'Arrows Esc close '}${where}`
+        `${g.options.input === 'controller' ? '' : tx('menu.scrollKeys')}${where}`
           .padStart(g.options.input === 'controller' ? WIDTH : 0)
           .padEnd(WIDTH),
       );
@@ -857,12 +863,12 @@ export function menuSound(g: GameCore, what: 'move' | 'back'): void {
  * and leaving of the game. The game goes on again when it closes.
  */
 /** Auto combat's choices as the Pause menu names them, and what each does. */
-const AUTO_COMBAT_NAMES: Record<AutoCombat, string> = { off: 'Off', allies: 'Allies', all: 'All' };
-const AUTO_COMBAT_NOTES: Record<AutoCombat, string> = {
-  off: 'Off: you play every turn of the party.',
-  allies: 'Allies: Play the Avatar only. Press Pass twice to cancel.',
-  all: 'All: Game plays everyone. Press Pass twice to cancel.',
-};
+const AUTO_COMBAT_NAMES: Record<AutoCombat, string> = lazy(() => ({ off: tx('menu.off'), allies: tx('menu.allies'), all: tx('menu.all') }));
+const AUTO_COMBAT_NOTES: Record<AutoCombat, string> = lazy(() => ({
+  off: tx('menu.autoNote.off'),
+  allies: tx('menu.autoNote.allies'),
+  all: tx('menu.autoNote.all'),
+}));
 
 /**
  * The Pause menu. `midCommand`: opened from a prompt or a menu inside a command (Start, Select), where the game is not
@@ -875,7 +881,7 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
    */
   const noSave = (able: boolean): Partial<Item> => {
     if (able) return {};
-    const why = g.s.mapId === 0xff ? 'Not in a fight.' : midCommand ? 'Not in the middle of a command: finish it, then pause.' : 'Not now.';
+    const why = g.s.mapId === 0xff ? tx('menu.notInFight') : midCommand ? tx('menu.notMidCommand') : tx('menu.notNow');
     return { rest: true, note: why };
   };
   /**
@@ -887,19 +893,19 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
     const offer = update?.offer();
     if (!update || !offer?.version) return [];
     const name = `${GAME_NAME} ${offer.version}`;
-    const say = (text: string) => async (): Promise<void> => void (await showText(g, 'Update', wrap(text)));
+    const say = (text: string) => async (): Promise<void> => void (await showText(g, tx('menu.update'), wrap(text)));
     return [
       {
-        label: `Update (${offer.version})`,
+        label: tx('menu.updateLine', { version: offer.version }),
         act:
           offer.kind === 'restart'
             ? say(
                 offer.onQuit
-                  ? `${name} has downloaded. It installs when the game quits.`
-                  : `${name} ${offer.installed ? 'is installed' : 'has downloaded'}. It starts the next time you play: Save and quit, and start the game again, to play it now.`,
+                  ? tx('menu.update.onQuit', { name })
+                  : tx('menu.update.next', { name, state: offer.installed ? tx('menu.update.installed') : tx('menu.update.downloaded') }),
               )
             : offer.page === false
-              ? say(`${name} is out. ${desktopModeWay(offer)}`)
+              ? say(tx('menu.update.out', { name, way: desktopModeWay(offer) }))
               : () => update.apply(),
       },
     ];
@@ -908,12 +914,12 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
   const partyOrder = (): Partial<Item> => {
     const why =
       g.s.mapId === 0xff
-        ? 'Not in a fight.'
+        ? tx('menu.notInFight')
         : midCommand
-          ? 'Not in the middle of a command: finish it, then pause.'
+          ? tx('menu.notMidCommand')
           : newOrderOffer(g) === 'show'
             ? null
-            : 'Needs two companions to swap: the Avatar always leads.';
+            : tx('menu.needsTwo');
     return why ? { enabled: false, rest: true, note: why } : {};
   };
   g.pause(true);
@@ -922,11 +928,11 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
     for (;;) {
       const lines: Setting[] = [
         // The journal and the map are the command menu's, where play is (everything below).
-        { label: 'Resume' },
+        { label: tx('menu.resume') },
         {
           // At hand wherever the next fight may be (the ultima3 port's). A press turns it on through Off, Allies and
           // All. Turned on in the thick of a fight, it takes up the turn when the menu closes; changing it spends no turn.
-          label: `Auto combat: ${AUTO_COMBAT_NAMES[g.options.autoCombat]}`,
+          label: tx('menu.autoCombat', { v: AUTO_COMBAT_NAMES[g.options.autoCombat] }),
           note: AUTO_COMBAT_NOTES[g.options.autoCombat],
           act: () => {
             setAutoCombat(g, AUTO_COMBAT[(AUTO_COMBAT.indexOf(g.options.autoCombat) + 1) % AUTO_COMBAT.length]);
@@ -935,7 +941,7 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
         {
           // New order (cmds.ts), the port's Party order: set seldom, so here beside Auto combat rather than among the
           // commands of play. Chosen, the menu closes and the command asks which two to swap, as it always has.
-          label: 'Party order',
+          label: tx('menu.partyOrder'),
           ...partyOrder(),
           act: async () => {
             await restoreView(g);
@@ -946,11 +952,11 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
         gameplayLine(g, true),
         appearanceLine(g),
         {
-          label: 'Settings',
+          label: tx('menu.settings'),
           act: () => settingsMenu(g).then(() => undefined),
         },
         {
-          label: 'Help',
+          label: tx('menu.help'),
           key: c('H'),
           act: async () => {
             const { helpPages } = await import('./help.ts');
@@ -959,20 +965,20 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
         },
         {
           // Small changes to the world to spare the grind (cheats.ts), behind Help's Y in the ultima3 port.
-          label: 'Cheats',
+          label: tx('menu.cheats'),
           act: () => cheatsMenu(g),
         },
         ...updateLine(),
         {
           // Pointers for a new player (tips.ts): where to go first, and how the game's parts work.
-          label: 'Tips',
+          label: tx('menu.tips'),
           act: async () => {
             const { tipsMenu } = await import('./tips.ts');
             await tipsMenu(g);
           },
         },
         {
-          label: 'Save game',
+          label: tx('menu.saveGame'),
           key: SAVE_NOW,
           enabled: g.s.mapId !== 0xff && !midCommand,
           ...noSave(g.s.mapId !== 0xff && !midCommand),
@@ -985,7 +991,7 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
           // The last save or one of the seven before it, taken up again (storage.ts), as All is lost offers them: asked
           // first, all played since being undone. In a fight too - a fight going badly is when it is wanted - but not
           // inside a command.
-          label: 'Load a save',
+          label: tx('menu.loadSave'),
           enabled: !midCommand,
           ...noSave(!midCommand),
           act: async () => {
@@ -993,32 +999,25 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
             const { takeUp } = await import('./ultima5Saves.ts');
             const kept = localSave.all();
             if (kept.length === 0) {
-              await showText(g, 'Load a save', wrap('No game has been saved yet.'));
+              await showText(g, tx('menu.loadSave'), wrap(tx('menu.noSaves')));
               return;
             }
-            const chosen = await chooseSave(g, 'Load a save', kept);
+            const chosen = await chooseSave(g, tx('menu.loadSave'), kept);
             if (!chosen) return;
-            if (
-              !(await confirm(g, `Back to the game saved ${savedWhen(chosen.data.written, Date.now(), true)}? All played since is undone.`))
-            )
-              return;
+            if (!(await confirm(g, tx('menu.loadConfirm', { when: savedWhen(chosen.data.written, Date.now(), true) })))) return;
             await takeUp(g, chosen.data);
           },
         },
         {
-          label: 'Save and quit',
+          label: tx('menu.saveQuit'),
           enabled: g.s.mapId !== 0xff && !midCommand,
           ...noSave(g.s.mapId !== 0xff && !midCommand),
           act: async () => {
-            if (!(await confirm(g, 'Save the game and leave off playing?'))) return;
+            if (!(await confirm(g, tx('menu.quitConfirm')))) return;
             const { localSave } = await import('./storage.ts');
             // Left only once it is kept: where it could not be, the player is told, and plays on.
             if (!localSave.write(g)) {
-              await showText(
-                g,
-                'Not saved!',
-                wrap('The game could not be saved here. It goes on as it was; the saves before are as they were.'),
-              );
+              await showText(g, tx('menu.notSaved'), wrap(tx('menu.notSavedText')));
               return;
             }
             location.reload();
@@ -1026,7 +1025,7 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
           },
         },
       ];
-      at = await chooseListening(g, 'Paused', lines, at);
+      at = await chooseListening(g, tx('menu.paused'), lines, at);
       if (at < 0 || at === 0) {
         await restoreView(g);
         return 0;
@@ -1042,23 +1041,27 @@ export async function pauseMenu(g: Game, midCommand = false): Promise<number> {
 
 // --- Settings ---------------------------------------------------------------------------------------------
 
-const onOff = (b: boolean): string => (b ? 'On' : 'Off');
-const MAP_NAMES: Record<DungeonMap, string> = { off: 'Off', small: 'Corner', full: 'Whole view' };
-const RULES_NAMES: Record<Rules, string> = { story: 'Story', modern: 'Modern', classic: 'Classic' };
+const onOff = (b: boolean): string => (b ? tx('menu.on') : tx('menu.off'));
+const MAP_NAMES: Record<DungeonMap, string> = lazy(() => ({ off: tx('menu.off'), small: tx('menu.map.small'), full: tx('menu.map.full') }));
+const RULES_NAMES: Record<Rules, string> = lazy(() => ({
+  story: tx('menu.rules.story'),
+  modern: tx('menu.rules.modern'),
+  classic: tx('menu.rules.classic'),
+}));
 /** What each Rules choice is, under its line: Ultima V's words, a game's own first (settingWords). */
-const RULES_NOTES: Record<Rules, string> = {
-  story: 'As Modern, never hungry, full XP to all, fights eased more.',
-  modern: 'Poison, hunger never kill; XP to all; fights eased; a deeper Path.',
-  classic: 'As in 1988, as the Apple II has it: deadly.',
-};
-const INPUT_NAMES: Record<InputMode, string> = { letters: 'Classic', controller: 'Controller' };
+const RULES_NOTES: Record<Rules, string> = lazy(() => ({
+  story: tx('menu.rulesNote.story'),
+  modern: tx('menu.rulesNote.modern'),
+  classic: tx('menu.rulesNote.classic'),
+}));
+const INPUT_NAMES: Record<InputMode, string> = lazy(() => ({ letters: tx('menu.input.letters'), controller: tx('menu.input.controller') }));
 /** The Interface line's note under each interface, the one in use first: Ultima V's words, a game's own first (settingWords). */
-const INTERFACE_NOTES: Record<TileSet, string> = {
-  standard: "Enhanced: smooth motion, combat aids. Retro: 1988's.",
-  original: "Retro: 1988's. Enhanced: smooth motion, combat aids.",
-};
+const INTERFACE_NOTES: Record<TileSet, string> = lazy(() => ({
+  standard: tx('menu.interfaceNote.standard'),
+  original: tx('menu.interfaceNote.original'),
+}));
 /** The Status letters line's note: Ultima V's states' letters, a game's own first (settingWords). */
-const STATUS_LETTERS_NOTE = "P, S, D or C on the frame beside a member, as well as their name's colour.";
+const STATUS_LETTERS_NOTE = (): string => tx('menu.statusLettersNote');
 
 /** The edition and the app's version as Settings' last lines, greyed: the version where the page has one. */
 function editionLines(g: GameCore): Setting[] {
@@ -1092,7 +1095,7 @@ async function chooseListening(g: GameCore, title: string, lines: Setting[], at:
 }
 
 /** A level as the mixer shows it: Off, or 10% to 100%. */
-const percent = (n: number): string => (n === 0 ? 'Off' : `${n * 10}%`);
+const percent = (n: number): string => (n === 0 ? tx('menu.levelOff') : `${n * 10}%`);
 
 /**
  * A level dialled (amount) and heard as it turns: `set` puts each value in the options and it is taken up at once
@@ -1115,33 +1118,47 @@ async function dialLevel(g: GameCore, title: string, start: number, set: (n: num
 function musicLine(g: GameCore): Setting {
   const o = g.options;
   return {
-    label: `Music level: ${percent(o.musicLevel)}`,
-    note: musicNote() ?? "The Upgrade's music: Off, or 10% to 100%.",
+    label: tx('menu.musicLevelLine', { v: percent(o.musicLevel) }),
+    note: musicNote() ?? tx('menu.musicNote'),
     listen: true,
-    act: () => dialLevel(g, 'Music level', o.musicLevel, (n) => void (o.musicLevel = n)),
+    act: () => dialLevel(g, tx('menu.musicLevel'), o.musicLevel, (n) => void (o.musicLevel = n)),
   };
 }
 
 /** Each Sound choice's name on its line (the menu is 21 columns: the year of the 2026 ones is in their note). */
 const SOUND_NAMES: Record<SoundChoice, string> = {
-  classical: 'Classical',
-  electronic: 'Electronic',
-  ambient: 'Ambient',
+  get classical() {
+    return tx('menu.sound.classical');
+  },
+  get electronic() {
+    return tx('menu.sound.electronic');
+  },
+  get ambient() {
+    return tx('menu.sound.ambient');
+  },
   upgrade: 'Upgrade (2001)',
 };
 /** What each Sound choice is, under its line: its music, and its effects with it - Ultima V's words, a game's own first (soundNote). */
 const SOUND_NOTES: Record<SoundChoice, string> = {
-  classical: 'Classical (2026): orchestra, consort, piano; effects to match.',
-  electronic: 'Electronic (2026): analog synths and keys; effects to match.',
-  ambient: 'Ambient (2026): soft pads, bells, mallets; effects to match.',
-  upgrade: "Upgrade (2001): the Upgrade's MIDI and 1988's PC speaker.",
+  get classical() {
+    return tx('menu.soundNote.classical');
+  },
+  get electronic() {
+    return tx('menu.soundNote.electronic');
+  },
+  get ambient() {
+    return tx('menu.soundNote.ambient');
+  },
+  get upgrade() {
+    return tx('menu.soundNote.upgrade');
+  },
 };
 
 /** The Sound: the music and its effects together (Audio). */
 function soundLine(g: GameCore): Setting {
   const o = g.options;
   return {
-    label: `Sound: ${SOUND_NAMES[o.soundChoice]}`,
+    label: tx('menu.soundLine', { v: SOUND_NAMES[o.soundChoice] }),
     note: soundNote(o.soundChoice) ?? SOUND_NOTES[o.soundChoice],
     listen: true,
     act: () => void (o.soundChoice = SOUND_CHOICES[(SOUND_CHOICES.indexOf(o.soundChoice) + 1) % SOUND_CHOICES.length]),
@@ -1152,12 +1169,12 @@ function soundLine(g: GameCore): Setting {
 function effectsLevelLine(g: GameCore): Setting {
   const o = g.options;
   return {
-    label: `Sound FX level: ${percent(o.effectsLevel)}`,
-    note: 'The sound effects: Off, or 10% to 100%.',
+    label: tx('menu.fxLevelLine', { v: percent(o.effectsLevel) }),
+    note: tx('menu.fxNote'),
     act: () =>
       dialLevel(
         g,
-        'Sound FX level',
+        tx('menu.fxLevel'),
         o.effectsLevel,
         (n) => {
           o.effectsLevel = n;
@@ -1176,11 +1193,20 @@ function effectsLevelLine(g: GameCore): Setting {
 export function settingLines(g: GameCore, title = false): Setting[] {
   const o = g.options;
   return [
-    { label: 'Back', note: '' },
+    { label: tx('menu.back'), note: '' },
+    {
+      // The engine's words, English or French (the fork's: i18n).
+      label: tx('menu.language', { v: tx(o.language === 'fr' ? 'lang.fr' : 'lang.en') }),
+      note: tx('menu.languageNote'),
+      act: () => {
+        o.language = LANGUAGES[(LANGUAGES.indexOf(o.language) + 1) % LANGUAGES.length];
+        setLanguage(o.language);
+      },
+    },
     {
       // The map at rest after a quiet minute, till a press (screen.ts waitKey): for a phone left with the game open.
-      label: `Battery saver: ${onOff(o.batterySaver)}`,
-      note: 'The map stops moving after a minute with nothing pressed, until the next press.',
+      label: tx('menu.battery', { v: onOff(o.batterySaver) }),
+      note: tx('menu.batteryNote'),
       act: () => void (o.batterySaver = !o.batterySaver),
     },
     // At the title, with no Pause menu to hold them, Audio, Gameplay and Appearance too: the same lists as the Pause
@@ -1197,26 +1223,59 @@ export function settingLines(g: GameCore, title = false): Setting[] {
 
 /** What each look is, as Appearance's Look line says it (three rows at most): Ultima V's words, a game's own first (lookNote). */
 const TILES_NOTES: Record<Tiles, string> = {
-  'modern-pc': "Remastered: 1988's art redrawn for the Enhanced interface.",
-  'pc-ega': "PC EGA: the 1988 PC game's own tiles.",
-  'pc-cga': "PC CGA: the 1988 PC game's four-colour tiles.",
-  'pc-vga': "Upgrade VGA: the fan-made VGA upgrade's tiles.",
-  apple2: "Apple Color: the Apple II's own tiles, in colour.",
-  apple2e: "Apple //e: the Apple II's, on a green monitor.",
-  apple2c: "Apple //c: the Apple II's, on a white monitor.",
-  x68k: 'Sharp Shukumei: the 1990 X68000 release, colours toned down.',
-  'x68k-original': 'Sharp Senshi: the 1990 X68000 release, in its own colours.',
-  c64: "C64: the Commodore 64's own tiles.",
+  get 'modern-pc'() {
+    return tx('menu.tilesNote.modern-pc');
+  },
+  get 'pc-ega'() {
+    return tx('menu.tilesNote.pc-ega');
+  },
+  get 'pc-cga'() {
+    return tx('menu.tilesNote.pc-cga');
+  },
+  get 'pc-vga'() {
+    return tx('menu.tilesNote.pc-vga');
+  },
+  get apple2() {
+    return tx('menu.tilesNote.apple2');
+  },
+  get apple2e() {
+    return tx('menu.tilesNote.apple2e');
+  },
+  get apple2c() {
+    return tx('menu.tilesNote.apple2c');
+  },
+  get x68k() {
+    return tx('menu.tilesNote.x68k');
+  },
+  get 'x68k-original'() {
+    return tx('menu.tilesNote.x68k-original');
+  },
+  get c64() {
+    return tx('menu.tilesNote.c64');
+  },
 };
 
 /** The fonts' names in Appearance (Options.font), and what each is. */
-const FONT_NAMES: Record<FontChoice, string> = { sixtyfour: 'SixtyFour', legible: 'Legible', dyslexic: 'Dyslexic', dos: 'DOS' };
+const FONT_NAMES: Record<FontChoice, string> = lazy(() => ({
+  sixtyfour: 'SixtyFour',
+  legible: tx('menu.font.legible'),
+  dyslexic: tx('menu.font.dyslexic'),
+  dos: 'DOS',
+}));
 /** Ultima V's words for each font, a game's own first (settingWords). */
 const FONT_NOTES: Record<FontChoice, string> = {
-  sixtyfour: "SixtyFour: the Modern look's own letters.",
-  legible: 'Legible: Atkinson Hyperlegible Mono. Story pages too.',
-  dyslexic: 'Dyslexic: OpenDyslexic Mono. Story pages too.',
-  dos: "DOS: the 1988 game's own letters, 8 by 8.",
+  get sixtyfour() {
+    return tx('menu.fontNote.sixtyfour');
+  },
+  get legible() {
+    return tx('menu.fontNote.legible');
+  },
+  get dyslexic() {
+    return tx('menu.fontNote.dyslexic');
+  },
+  get dos() {
+    return tx('menu.fontNote.dos');
+  },
 };
 
 /**
@@ -1228,11 +1287,11 @@ export function appearanceLines(g: GameCore): Setting[] {
   const o = g.options;
   const pc = o.tileSet !== 'standard';
   return [
-    { label: 'Back', note: '' },
+    { label: tx('menu.back'), note: '' },
     {
       // The look, one set after another - its tiles, its frame and its dungeon (skins.ts): every set the game offers
       // under Enhanced (settings.ts looksOffered), all but Remastered under Retro; one choice for either interface.
-      label: `Look: ${TILES_NAMES[o.tiles]}`,
+      label: tx('menu.look', { v: TILES_NAMES[o.tiles] }),
       note: lookNote(o.tiles) ?? TILES_NOTES[o.tiles],
       act: () => {
         const offered = looksOffered(o.tileSet);
@@ -1242,27 +1301,27 @@ export function appearanceLines(g: GameCore): Setting[] {
     {
       // The state's letter on the frame beside a member (P, S, D, C), as well as their name's colour: the Standard
       // look's, the EGA look showing it in the line as 1988 did.
-      label: `Status letters: ${onOff(o.statusLetters)}`,
-      note: settingWords().statusLetters ?? STATUS_LETTERS_NOTE,
+      label: tx('menu.statusLetters', { v: onOff(o.statusLetters) }),
+      note: settingWords().statusLetters ?? STATUS_LETTERS_NOTE(),
       enabled: o.tileSet === 'standard',
       act: () => void (o.statusLetters = !o.statusLetters),
     },
     {
       // The lettering's font (screen.ts setFont), whatever the UX: SixtyFour, Legible, Dyslexic or DOS.
-      label: `Font: ${FONT_NAMES[o.font]}`,
+      label: tx('menu.font', { v: FONT_NAMES[o.font] }),
       note: settingWords().font?.[o.font] ?? FONT_NOTES[o.font],
       act: () => void (o.font = FONTS[(FONTS.indexOf(o.font) + 1) % FONTS.length]),
     },
     {
       // Where a townsman's words are shown (speech.ts): in the play area, or the log as 1988 had it.
-      label: `Dialog: ${o.dialog === 'play' ? 'Play' : 'Log'}`,
-      note: 'Play: what is said, in the play area. Log: in the message log.',
+      label: tx('menu.dialog', { v: o.dialog === 'play' ? tx('menu.dialog.play') : tx('menu.dialog.log') }),
+      note: tx('menu.dialogNote'),
       act: () => void (o.dialog = o.dialog === 'play' ? 'log' : 'play'),
     },
     {
       // Each look its own: the PC (1988) look's on until turned off.
-      label: `Scanlines: ${onOff(pc ? o.pcScanlines : o.scanlines)}`,
-      note: 'Dark bands over the picture, as an old monitor had; each interface its own.',
+      label: tx('menu.scanlines', { v: onOff(pc ? o.pcScanlines : o.scanlines) }),
+      note: tx('menu.scanlinesNote'),
       act: () => void (pc ? (o.pcScanlines = !o.pcScanlines) : (o.scanlines = !o.scanlines)),
     },
     // The Modern look's alone: the PC (1988) look steps from square to square, as 1988 did.
@@ -1270,8 +1329,8 @@ export function appearanceLines(g: GameCore): Setting[] {
       ? []
       : [
           {
-            label: `Smooth motion: ${onOff(o.smoothMotion)}`,
-            note: 'The map slides under the party, and whoever walks glides to the next square.',
+            label: tx('menu.smooth', { v: onOff(o.smoothMotion) }),
+            note: tx('menu.smoothNote'),
             act: () => void (o.smoothMotion = !o.smoothMotion),
           },
         ]),
@@ -1280,8 +1339,8 @@ export function appearanceLines(g: GameCore): Setting[] {
       ? []
       : [
           {
-            label: `Dungeon map: ${MAP_NAMES[o.dungeonMap]}`,
-            note: "The level's map over the view: in a corner, over all of it, or none.",
+            label: tx('menu.dungeonMap', { v: MAP_NAMES[o.dungeonMap] }),
+            note: tx('menu.dungeonMapNote'),
             act: () => void (o.dungeonMap = o.dungeonMap === 'off' ? 'small' : o.dungeonMap === 'small' ? 'full' : 'off'),
           },
         ]),
@@ -1290,14 +1349,14 @@ export function appearanceLines(g: GameCore): Setting[] {
 
 /** Appearance (appearanceLines). */
 export async function appearanceMenu(g: GameCore): Promise<number> {
-  return optionsMenu(g, 'Appearance', () => appearanceLines(g));
+  return optionsMenu(g, tx('menu.appearance'), () => appearanceLines(g));
 }
 
 /** The line that opens Appearance: on the Pause menu, below Gameplay, and in Settings at the title. */
 function appearanceLine(g: GameCore): Setting {
   return {
-    label: 'Appearance',
-    note: 'How the game looks: the look, font, dialog, scanlines, smooth motion.',
+    label: tx('menu.appearance'),
+    note: tx('menu.appearanceNote'),
     act: () => appearanceMenu(g).then(() => undefined),
   };
 }
@@ -1306,9 +1365,9 @@ function appearanceLine(g: GameCore): Setting {
 export function transferLines(g: GameCore): Setting[] {
   return [
     {
-      label: 'Export saved game',
+      label: tx('menu.exportSave'),
       key: c('E'),
-      note: 'The game as text, to the clipboard or a file, to carry elsewhere.',
+      note: tx('menu.exportNote'),
       enabled: !!g.hooks.transfer,
       act: async () => {
         const { exportGame } = await import('./transfer.ts');
@@ -1316,9 +1375,9 @@ export function transferLines(g: GameCore): Setting[] {
       },
     },
     {
-      label: 'Import saved game',
+      label: tx('menu.importSave'),
       key: c('I'),
-      note: 'A game exported elsewhere, from the clipboard or a file.',
+      note: tx('menu.importNote'),
       enabled: !!g.hooks.transfer,
       act: async () => {
         const { importGame } = await import('./transfer.ts');
@@ -1338,11 +1397,11 @@ export function transferLines(g: GameCore): Setting[] {
 export function gameplayLines(g: GameCore): Setting[] {
   const o = g.options;
   return [
-    { label: 'Back', note: '' },
+    { label: tx('menu.back'), note: '' },
     {
       // The interface (settings.ts tileSet, its values the looks' old names): the port's screen and conveniences, or
       // 1988's. Remastered is Enhanced's alone: Retro asks first, then takes PC EGA, the set it is drawn from.
-      label: `Interface: ${o.tileSet === 'standard' ? 'Enhanced' : 'Retro'}`,
+      label: tx('menu.interface', { v: o.tileSet === 'standard' ? tx('menu.interface.standard') : tx('menu.interface.original') }),
       note: settingWords().interface?.[o.tileSet] ?? INTERFACE_NOTES[o.tileSet],
       act: async () => {
         if (o.tileSet === 'original') {
@@ -1350,7 +1409,7 @@ export function gameplayLines(g: GameCore): Setting[] {
           return;
         }
         if (o.tiles === 'modern-pc') {
-          if (!(await confirm(g, 'Retro has no Remastered look: it changes to PC EGA, the look it is drawn from.'))) return;
+          if (!(await confirm(g, tx('menu.retroNoRemastered')))) return;
           o.tiles = 'pc-ega';
         }
         o.tileSet = 'original';
@@ -1360,54 +1419,54 @@ export function gameplayLines(g: GameCore): Setting[] {
     ...(g.lastSource === 'keyboard'
       ? [
           {
-            label: `Input: ${INPUT_NAMES[o.input]}`,
-            note: "Controller: keys act as a pad's buttons. Classic: a key for each command.",
+            label: tx('menu.input', { v: INPUT_NAMES[o.input] }),
+            note: tx('menu.inputNote'),
             act: () => void (o.input = o.input === 'controller' ? 'letters' : 'controller'),
           },
           {
             // The names of the keys that stand for a pad's (keyPlaces.ts, issue #98): they are read by their place
             // whatever this says, so it is Controller input's alone.
-            label: `Keyboard: ${KEYBOARD_NAMES[o.keyboard]}`,
-            note: 'How keys are named: as this keyboard prints them (Auto), QWERTY or AZERTY.',
+            label: tx('menu.keyboard', { v: KEYBOARD_NAMES[o.keyboard] }),
+            note: tx('menu.keyboardNote'),
             enabled: o.input === 'controller',
             act: () => void (o.keyboard = KEYBOARDS[(KEYBOARDS.indexOf(o.keyboard) + 1) % KEYBOARDS.length]),
           },
         ]
       : []),
     {
-      label: `Auto Pause: ${onOff(o.autoPause)}`,
-      note: 'The Pause menu opens when the game loses focus, waiting for a command.',
+      label: tx('menu.autoPause', { v: onOff(o.autoPause) }),
+      note: tx('menu.autoPauseNote'),
       act: () => void (o.autoPause = !o.autoPause),
     },
     {
-      label: `Rules: ${RULES_NAMES[o.rules]}`,
+      label: tx('menu.rules', { v: RULES_NAMES[o.rules] }),
       note: settingWords().rules?.[o.rules] ?? RULES_NOTES[o.rules],
       act: () => void (o.rules = RULES[(RULES.indexOf(o.rules) + 1) % RULES.length]),
     },
     {
       // Snap attacks (settings.ts autoAim, its name once Auto aim).
-      label: `Snap attacks: ${onOff(o.autoAim)}`,
-      note: `X (keyboard ${keyLabel(o.keyboard, 'KeyQ')} or ${keyLabel(o.keyboard, 'KeyC')}), or walking into a foe, strikes it, no crosshair.`,
+      label: tx('menu.snapAttacks', { v: onOff(o.autoAim) }),
+      note: tx('menu.snapAttacksNote', { a: keyLabel(o.keyboard, 'KeyQ'), b: keyLabel(o.keyboard, 'KeyC') }),
       act: () => void (o.autoAim = !o.autoAim),
     },
     {
       // The foe a snap attack would strike, marked in a fight (combat.ts snapMark): Snap attacks' own.
-      label: `Snap targets: ${onOff(o.snapTargets)}`,
-      note: 'In a fight, small arrows round the foe X would strike. LB/RB or [ ] pick another.',
+      label: tx('menu.snapTargets', { v: onOff(o.snapTargets) }),
+      note: tx('menu.snapTargetsNote'),
       enabled: o.autoAim,
       act: () => void (o.snapTargets = !o.snapTargets),
     },
     // The game's own lines (GameHooks.gameplayLines): none for Ultima V.
     ...(g.hooks.gameplayLines?.() ?? []),
     {
-      label: `Max input: ${INPUT_PACE_LABELS[o.maxInput]}`,
-      note: 'How fast a held key, button or direction repeats.',
+      label: tx('menu.maxInput', { v: INPUT_PACE_LABELS[o.maxInput] }),
+      note: tx('menu.maxInputNote'),
       act: () => void (o.maxInput = INPUT_PACE_NAMES[(INPUT_PACE_NAMES.indexOf(o.maxInput) + 1) % INPUT_PACE_NAMES.length]),
     },
     {
       // Quick fights (settings.ts quickFights, quickFights.ts).
-      label: `Quick fights: ${onOff(o.quickFights)}`,
-      note: 'Weak wandering monsters fought for you at once.',
+      label: tx('menu.quickFights', { v: onOff(o.quickFights) }),
+      note: tx('menu.quickFightsNote'),
       act: () => void (o.quickFights = !o.quickFights),
     },
   ];
@@ -1449,29 +1508,29 @@ async function optionsMenu(g: GameCore, title: string, lines: () => Setting[]): 
 
 /** Settings (settingLines); `title`, opened from the title, where it holds the Pause menu's Audio and Gameplay too. */
 export async function settingsMenu(g: GameCore, title = false): Promise<number> {
-  return optionsMenu(g, 'Settings', () => settingLines(g, title));
+  return optionsMenu(g, tx('menu.settings'), () => settingLines(g, title));
 }
 
 /** Gameplay (gameplayLines). */
 export async function gameplayMenu(g: GameCore): Promise<number> {
-  return optionsMenu(g, 'Gameplay', () => gameplayLines(g));
+  return optionsMenu(g, tx('menu.gameplay'), () => gameplayLines(g));
 }
 
 /** Audio: the Sound (the music and its effects) and how loud each is - the Pause menu's, and Settings' at the title. */
 export function audioLines(g: GameCore): Setting[] {
-  return [{ label: 'Back', note: '' }, soundLine(g), musicLine(g), effectsLevelLine(g)];
+  return [{ label: tx('menu.back'), note: '' }, soundLine(g), musicLine(g), effectsLevelLine(g)];
 }
 
 /** Audio (audioLines). */
 export async function audioMenu(g: GameCore): Promise<number> {
-  return optionsMenu(g, 'Audio', () => audioLines(g));
+  return optionsMenu(g, tx('menu.audio'), () => audioLines(g));
 }
 
 /** The line that opens Audio: on the Pause menu, and in Settings at the title. */
 function audioLine(g: GameCore): Setting {
   return {
-    label: 'Audio',
-    note: 'The soundtrack, the sound effects, and how loud each is.',
+    label: tx('menu.audio'),
+    note: tx('menu.audioNote'),
     act: () => audioMenu(g).then(() => undefined),
   };
 }
@@ -1482,8 +1541,8 @@ function audioLine(g: GameCore): Setting {
  */
 function gameplayLine(g: GameCore, inPlay = false): Setting {
   return {
-    label: 'Gameplay',
-    note: 'How the game plays: interface, input, rules and more.',
+    label: tx('menu.gameplay'),
+    note: tx('menu.gameplayNote'),
     act: async () => {
       const look = g.options.tileSet;
       await gameplayMenu(g);
@@ -1498,15 +1557,15 @@ export async function confirm(g: GameCore, question: string, boxed = false): Pro
   const items: Item[] = [
     ...lines.map((l) => ({ label: l, enabled: false })),
     { label: '', enabled: false },
-    { label: 'No', key: c('N') },
-    { label: 'Yes', key: c('Y') },
+    { label: tx('no'), key: c('N') },
+    { label: tx('yes'), key: yesKey(), alt: c('Y') },
   ];
   // The map's square, as every question in play and in Settings (at the title too); `boxed`, a box of its own - asked
   // of the title's menu, over its picture. At the title, framed in the warning's purple (titleTone).
   const before = warning;
   warning = true;
   try {
-    return (await choose(g, 'Are you sure?', items, lines.length + 1, boxed)) === lines.length + 2;
+    return (await choose(g, tx('menu.areYouSure'), items, lines.length + 1, boxed)) === lines.length + 2;
   } finally {
     warning = before;
   }
@@ -1522,14 +1581,14 @@ async function cheatsMenu(g: Game): Promise<void> {
   const seen = g.choiceSeen;
   g.choiceSeen = (k, raw, title) => {
     // The Cheats list alone: not a menu a cheat opens (Add word's), nor the Pause menu over it.
-    if (devMode() || title !== 'Cheats') return undefined;
+    if (devMode() || title !== tx('menu.cheats')) return undefined;
     const got = konami.feed(k, raw);
     if (got !== 'done') return got;
     enableDevMode();
     const t = g.text;
     const was = t.current;
     t.select(Win.messages);
-    g.print('\nDev cheats enabled - CAN BREAK YOUR GAME!\n');
+    g.print(tx('menu.devCheats'));
     t.select(was);
     return 'again';
   };
@@ -1540,7 +1599,7 @@ async function cheatsMenu(g: Game): Promise<void> {
       // The development build's own in red, to tell them from the player's.
       at = await choose(
         g,
-        'Cheats',
+        tx('menu.cheats'),
         list.map((c) => ({ label: c.label, colour: DEV_CHEATS.includes(c) ? Colour.brightRed : undefined })),
         at,
       );
@@ -1556,7 +1615,7 @@ async function cheatsMenu(g: Game): Promise<void> {
       drawVitals(g);
       const lines = wrap(said);
       const tinted = cost < 0 && g.options.tileSet === 'standard';
-      await showText(g, 'Cheats', lines, tinted ? lines.map(() => Colour.virtueDown) : undefined);
+      await showText(g, tx('menu.cheats'), lines, tinted ? lines.map(() => Colour.virtueDown) : undefined);
     }
   } finally {
     g.choiceSeen = seen;
