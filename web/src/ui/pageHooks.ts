@@ -7,7 +7,7 @@
  * shown. And the controllers: a gamepad, and the touch pad on a touch.
  */
 
-import { setLanguage } from '../i18n/index.ts';
+import { setLanguage, tp } from '../i18n/index.ts';
 import { padNotice } from './padNotice.ts';
 import { storageKey } from '../brand.ts';
 import { INPUT_PACES } from './holds.ts';
@@ -155,12 +155,12 @@ function textBox(title: string, value: string, max: number, st: NameBoxStyle, sp
       else if (code === Pad.B) done(null);
     };
     for (const [name, submit] of [
-      ['Cancel', false],
-      ['OK', true],
+      ['dialog.cancel', false],
+      ['dialog.ok', true],
     ] as const) {
       const b = document.createElement('button');
       b.type = submit ? 'submit' : 'button';
-      b.textContent = name;
+      b.textContent = tp(name);
       b.style.cssText = `font:${font};padding:${st.cell / 4}px ${st.cell / 2}px;background:#000;color:#fff;border:none;cursor:pointer;`;
       if (!submit) b.onclick = () => done(null);
       row.appendChild(b);

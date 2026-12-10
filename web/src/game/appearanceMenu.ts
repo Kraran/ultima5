@@ -177,7 +177,7 @@ export const VALUES: readonly ValueRow[] = [
     },
     field: 'hair',
     count: HAIR.length,
-    name: (v) => HAIR[v].name,
+    name: (v) => (HAIR[v].name === 'default' ? tx('look.default') : HAIR[v].name),
   },
   {
     get label() {

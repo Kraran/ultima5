@@ -451,6 +451,8 @@ export const en = {
   'steam.yes': 'yes',
   'steam.no': 'no',
   'steam.unknownState': 'Unknown',
+  'dialog.ok': 'OK',
+  'dialog.cancel': 'Cancel',
 } as const;
 
 export type Key = keyof typeof en;

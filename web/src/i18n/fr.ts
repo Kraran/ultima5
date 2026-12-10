@@ -463,4 +463,6 @@ export const fr: Partial<Record<Key, string>> = {
   'steam.yes': 'oui',
   'steam.no': 'non',
   'steam.unknownState': 'Inconnu',
+  'dialog.ok': 'OK',
+  'dialog.cancel': 'Annuler',
 };
