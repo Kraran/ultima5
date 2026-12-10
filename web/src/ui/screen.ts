@@ -125,6 +125,12 @@ export function letterFace(font: FontChoice): { family: string; weight: number; 
   return { family, weight: spec.weight ?? 400, share: spec.share };
 }
 
+/**
+ * Letters with a circumflex or a diaeresis (French), which SixtyFour draws with the mark on the letter's body (its û
+ * reads as Û): set in Legible's face instead, SixtyFour's other letters left as they are.
+ */
+const HATTED = /^[âêîôûëïüÂÊÎÔÛËÏÜ]$/;
+
 /** The dark box the gypsy's question stands on over the smoke (storyText.ts setChoice): the smoke still seen through. */
 const PANEL = 'rgba(0, 0, 0, 0.72)';
 
@@ -764,7 +770,8 @@ export class Screen implements Platform {
   }
 
   /** A face as it is set: the lettering's ('mono') in the font chosen - SixtyFour's for DOS, which a font cannot draw. */
-  private spec(face: Face): FaceSpec {
+  private spec(face: Face, text = ''): FaceSpec {
+    if (face === 'mono' && !this.reading() && this.letterFonts && HATTED.test(text)) return READING.legible;
     return face === 'mono' ? (this.reading() ?? FACES.mono) : FACES[face];
   }
 
@@ -840,8 +847,8 @@ export class Screen implements Platform {
   }
 
   /** How a face sits in a cell `cell` pixels square. */
-  private fit(face: Face, cell: number): Fit {
-    const f = this.spec(face);
+  private fit(face: Face, cell: number, text = ''): Fit {
+    const f = this.spec(face, text);
     const m = this.metrics.get(f.family) ?? { advance: 0.6, cap: 0.7 };
     const share = f.share;
     const size = Math.min((cell * share) / m.advance, (cell * share * 0.78) / m.cap);
@@ -859,7 +866,7 @@ export class Screen implements Platform {
   private readonly masks = new Map<string, Uint8Array>();
 
   private letterMask(face: Face, text: string, side = GLYPH_SIDE): Uint8Array | null {
-    const key = `${this.spec(face).family}:${face}:${text}:${side}`;
+    const key = `${this.spec(face, text).family}:${face}:${text}:${side}`;
     const kept = this.masks.get(key);
     if (kept) return kept;
     if (typeof OffscreenCanvas === 'undefined') return null;
@@ -920,8 +927,8 @@ export class Screen implements Platform {
       ctx.restore();
       return;
     }
-    const { size, baseline } = this.fit(face, cell);
-    const f = this.spec(face);
+    const { size, baseline } = this.fit(face, cell, text);
+    const f = this.spec(face, text);
     ctx.font = this.faceFont(f, size);
     ctx.fillStyle = css;
     const width = ctx.measureText(text).width;
