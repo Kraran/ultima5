@@ -13,6 +13,7 @@
  * 0x20 grazed.
  */
 
+import { datString } from '../i18n/game/index.ts';
 import { t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { actor, canEnter, copyActorTable, freeActor, party, restoreActorTable, setActor } from './actors.ts';
@@ -3816,7 +3817,7 @@ async function blessings(
   const at = band < 4 ? g.data.words(0x1a74, 5)[band] : 0x29f;
   let text = '';
   for (let i = at; i < karma.length && karma[i] !== 0 && i < at + 2000; i++) text += String.fromCharCode(karma[i]);
-  g.print(text);
+  g.print(datString('KARMA.DAT', at, text));
   g.printChar('"');
   if (!(await pause(g))) await getChar(g);
 }

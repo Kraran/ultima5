@@ -1112,6 +1112,7 @@ export const en = {
   'cmds.waiting': 'Waiting...\n',
   'cmds.interrupted': 'Interrupted!\n',
   'items.here': 'Here\n',
+  'items.potionFound': 'potion: {a}!\n',
   'input.pressA': 'Press A\n',
   'input.pressEnter': 'Press Enter\n',
   'input.choose': 'Choose',

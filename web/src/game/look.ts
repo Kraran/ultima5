@@ -7,6 +7,7 @@
  * the gem's map of the surroundings.
  */
 
+import { datString } from '../i18n/game/index.ts';
 import { actorSlots, actorTileAt } from './actors.ts';
 import { drawVitals, updateFrame } from './frame.ts';
 import { Game } from './game.ts';
@@ -35,13 +36,13 @@ function fileString(data: Uint8Array, at: number): string {
 /** LOOKOBJ_0000: a map tile's description. */
 function describeTile(g: Game, tile: number): void {
   const look = g.data.files.get('LOOK2.DAT');
-  g.print(fileString(look, u16(look, tile * 2)));
+  g.print(datString('LOOK2.DAT', u16(look, tile * 2), fileString(look, u16(look, tile * 2))));
 }
 
 /** LOOKOBJ_06a4: an actor's description. */
 function describeActor(g: Game, tile: number): void {
   const look = g.data.files.get('LOOK2.DAT');
-  g.print(fileString(look, u16(look, tile * 2 + 0x200)));
+  g.print(datString('LOOK2.DAT', u16(look, tile * 2 + 0x200), fileString(look, u16(look, tile * 2 + 0x200))));
   if (g.text.win.x !== 0) g.printChar('\n');
 }
 

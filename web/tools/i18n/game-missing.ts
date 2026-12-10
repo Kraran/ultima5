@@ -11,6 +11,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DataOvl } from '../../src/data/dataOvl.ts';
 import { DATA_OVL_FR } from '../../src/i18n/game/dataOvl.fr.ts';
+import { DAT_FR } from '../../src/i18n/game/dat.fr.ts';
 
 const dir = process.argv[2] ?? join(import.meta.dirname, '../../../gamedata/ultima5');
 const ovl = new DataOvl(new Uint8Array(readFileSync(join(dir, 'DATA.OVL'))));
@@ -53,3 +54,17 @@ for (const [file, addrs] of [...bySource].sort()) {
   for (const a of missing) console.log(`  missing 0x${a.toString(16)}  ${JSON.stringify(ovl.string(a))}`);
 }
 console.log(`DATA.OVL: ${done} of ${total} strings in French`);
+
+// The .DAT files' text: LOOK2.DAT's strings by its table of offsets, the others' NUL-ended strings one after another.
+const VERBATIM = /^[^a-z]*$|@|\[E/; // runes, the Codex's pages and the like: shown as the game's
+for (const name of ['LOOK2.DAT', 'KARMA.DAT', 'MISCMSG.DAT', 'STORY.DAT', 'QUESTION.DAT', 'END.DAT', 'ENDMSG.DAT']) {
+  const f = new Uint8Array(readFileSync(join(dir, name)));
+  const read = (at: number): string => String.fromCharCode(...f.subarray(at, f.indexOf(0, at) < 0 ? f.length : f.indexOf(0, at)));
+  const starts = new Set<number>();
+  if (name === 'LOOK2.DAT') for (let i = 0; i < 0x200; i++) starts.add(f[i * 2] | (f[i * 2 + 1] << 8));
+  else for (let at = 0; at < f.length; at = (f.indexOf(0, at) < 0 ? f.length : f.indexOf(0, at)) + 1) if (f[at] !== 0) starts.add(at);
+  const text = [...starts].filter((at) => at < f.length && /[A-Za-z]{2}/.test(read(at)) && !VERBATIM.test(read(at)));
+  const missing = text.filter((at) => DAT_FR[name]?.[at] === undefined);
+  console.log(`${name}: ${text.length - missing.length} of ${text.length} strings in French`);
+  for (const at of missing) console.log(`  missing ${at}  ${JSON.stringify(read(at).slice(0, 60))}`);
+}

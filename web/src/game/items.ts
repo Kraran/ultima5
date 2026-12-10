@@ -718,7 +718,7 @@ export function getObject(g: Game, tile: number, amount: number, actor: number):
     case 3:
       g.say(0x8cf8); // "A "
       // Named by what it does, as the Use list names it (the port's; the original prints its colour).
-      g.print(`potion: ${POTION_LONG[amount & 7]}!\n`);
+      g.print(tx('items.potionFound', { a: POTION_LONG[amount & 7] }));
       s.potions[amount & 7] = Math.min(s.potions[amount & 7] + 1, 99);
       break;
     case 5:

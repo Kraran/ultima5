@@ -33,6 +33,7 @@ import { groundAmong, isGround } from './world.ts';
 import { actor, actorSlots } from './actors.ts';
 import { freshObjects } from './objectMigration.ts';
 import { language } from '../i18n/index.ts';
+import { datString } from '../i18n/game/index.ts';
 
 /** The proportional text's layout (D_5146..D_5158): two column spans by height, the space's width, and the pen. */
 export interface Prose {
@@ -381,7 +382,7 @@ export class Intro {
     const f = this.g.data.files.get(name);
     let s = '';
     for (let i = offset; i < f.length && i < offset + max && f[i] !== 0; i++) s += String.fromCharCode(f[i]);
-    return s;
+    return datString(name, offset, s);
   }
 
   // --- The title ---------------------------------------------------------------------

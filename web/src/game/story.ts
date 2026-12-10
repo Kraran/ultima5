@@ -10,6 +10,7 @@
  * interrogation), ENDMSG.DAT and END.DAT (the end), KARMA.DAT.
  */
 
+import { datString } from '../i18n/game/index.ts';
 import * as modern from './modernKarma.ts';
 import { loadResource } from '../data/images.ts';
 import { actor, actorSlots, party, setActor } from './actors.ts';
@@ -31,7 +32,7 @@ export function fileText(g: Game, name: string, offset: number, max = 2000): str
   const f = g.data.files.get(name);
   let s = '';
   for (let i = offset; i < f.length && i < offset + max && f[i] !== 0; i++) s += String.fromCharCode(f[i]);
-  return s;
+  return datString(name, offset, s);
 }
 
 /** An 11x11 map from MISCMAPS.DAT (rows of 16) into the combat map. */
