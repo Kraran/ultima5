@@ -11,6 +11,7 @@
  * an item, and labelled questions and their answers.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import { POTION_LONG, scrollEffect } from './magic.ts';
 import { drawVitals, updateFrame } from './frame.ts';
 import { Game } from './game.ts';
@@ -1154,7 +1155,7 @@ export async function pickpocket(g: Game): Promise<void> {
   if (s.townAir !== 0) return;
   g.say(0x94dc); // "\nSomething was stolen!\n"
   if (!g.soundOff) await g.sound.sweep(800, 2000, 1, 0x32);
-  g.print(`Missing: ${steal(g)}.\n`);
+  g.print(tx('talk.missing', { a: steal(g) }));
   drawVitals(g);
 }
 
@@ -1167,19 +1168,19 @@ function steal(g: Game): string {
         case 0:
           if (s.keys !== 0) {
             s.keys--;
-            return 'a key';
+            return tx('talk.aKey');
           }
           break;
         case 1:
           if (s.gems !== 0) {
             s.gems--;
-            return 'a gem';
+            return tx('talk.aGem');
           }
           break;
         case 2:
           if (s.torches !== 0) {
             s.torches--;
-            return 'a torch';
+            return tx('talk.aTorch');
           }
           break;
       }
@@ -1190,8 +1191,8 @@ function steal(g: Game): string {
       if (isAmmo(i))
         spendOne(g, i); // from above the save's 99 first (ammo.ts)
       else s.equipment[i]--;
-      if (i === 0x1b) return 'an arrow';
-      if (i === 0x1d) return 'a quarrel';
+      if (i === 0x1b) return tx('talk.anArrow');
+      if (i === 0x1d) return tx('talk.aQuarrel');
       const name = (g.data.table(0x17f6, 0x30)[i] ?? '').trim();
       return `${/^[AEIOU]/i.test(name) ? 'an' : 'a'} ${name}`;
     }
@@ -1199,13 +1200,13 @@ function steal(g: Game): string {
   for (let i = 7; i >= 0; i--) {
     if (s.potions[i] !== 0) {
       s.potions[i]--;
-      return `a potion (${POTION_LONG[i]})`;
+      return tx('talk.aPotion', { a: POTION_LONG[i] });
     }
   }
   for (let i = 7; i >= 0; i--) {
     if (s.scrolls[i] !== 0) {
       s.scrolls[i]--;
-      return `a scroll (${scrollEffect(g, i)})`;
+      return tx('talk.aScroll', { a: scrollEffect(g, i) });
     }
   }
   const was = s.gold;
@@ -1323,7 +1324,7 @@ async function guardDemands(g: Game): Promise<number> {
     g.printChar('"');
     g.say(0x9128); // "\n\nYour response?\n"
     const { askWord } = await import('./talkMenus.ts');
-    const word = (await askWord(g, 0xe, 'Password', [g.t(0x4a9a)], true)).toUpperCase().slice(0, 4);
+    const word = (await askWord(g, 0xe, tx('talk.password'), [g.t(0x4a9a)], true)).toUpperCase().slice(0, 4);
     g.printChar('\n');
     if (word === g.t(0x4a9a).toUpperCase()) {
       g.printChar('\n');
@@ -1355,7 +1356,7 @@ export async function talkToNpc(g: Game, npc: number): Promise<number> {
   const { withSpeaker } = await import('./merchantSpeech.ts');
   if (talk === 0) {
     // A prisoner the party freed (items.ts jimmyCommand), who has no conversation since, as in 1988: their thanks.
-    if (g.fog.named.has(freedKey(s.mapId, npc))) await withSpeaker(g, null, async () => g.print('"Thank ye!"\n'));
+    if (g.fog.named.has(freedKey(s.mapId, npc))) await withSpeaker(g, null, async () => g.print(tx('talk.thankYe')));
     else g.say(0x9168); // "No response!\n"
     return 0;
   }
@@ -1449,7 +1450,7 @@ export async function talkCommand(g: Game): Promise<number> {
         const h = (s.hour + d) % 24;
         const k = scheduleSlot(g, npc, h);
         if (sch.x(k) === x && sch.y(k) === y && sch.z(k) === s.level) continue;
-        g.print(d === 0 ? 'The sleeper stirs.\n' : `The sleeper awakens at ${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}.\n`);
+        g.print(d === 0 ? tx('talk.theSleeperStirs') : tx('talk.theSleeperAwakensAt', { a: h % 12 || 12, b: h < 12 ? 'AM' : 'PM' }));
         break;
       }
       return 0;

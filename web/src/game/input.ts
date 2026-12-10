@@ -7,6 +7,7 @@
  * line of text (ULTIMA_3b1c) and a number (ULTIMA_3b9e).
  */
 
+import { t as tx } from '../i18n/index.ts';
 import type { GameCore } from './gameCore.ts';
 import { treasureLies } from './actors.ts';
 import { fieldWon } from './turn.ts';
@@ -142,7 +143,7 @@ export async function menuKey(g: GameCore, keep: number[] = [], idle?: () => voi
  * until A or Enter - the Sceptre reclaimed, the party fallen, a whirlpool's plunge (#90).
  */
 export async function keyToGoOn(g: Game): Promise<void> {
-  g.print(g.options.input === 'controller' ? 'Press A\n' : 'Press Enter\n');
+  g.print(g.options.input === 'controller' ? tx('input.pressA') : tx('input.pressEnter'));
   while ((await getChar(g)) !== K.Enter);
 }
 
@@ -327,7 +328,7 @@ export async function getLetter(g: Game, letters: number[], labels?: string[]): 
   if (g.options.input !== 'controller') return getChar(g);
   if (labels) {
     const { ask } = await import('./menu.ts');
-    const at = await ask(g, 'Choose', labels);
+    const at = await ask(g, tx('input.choose'), labels);
     if (at >= 0) g.lastPick = { letter: letters[at], label: labels[at] };
     return at < 0 ? K.Space : letters[at];
   }
@@ -344,7 +345,7 @@ export async function getLetter(g: Game, letters: number[], labels?: string[]): 
   const { ask } = await import('./menu.ts');
   const at = await ask(
     g,
-    'Choose',
+    tx('input.choose'),
     items.map((it) => it.label),
   );
   if (at >= 0) g.lastPick = { letter: letters[at], label: items[at].label };
@@ -377,7 +378,7 @@ export async function getChar(g: Game, idle?: () => void, literal = false, lette
     const { ask } = await import('./menu.ts');
     const at = await ask(
       g,
-      'Choose',
+      tx('input.choose'),
       list.map((c) => c.label),
     );
     if (at >= 0) g.lastPick = { letter: list[at].letter, label: list[at].label };
@@ -418,7 +419,7 @@ export async function getChar(g: Game, idle?: () => void, literal = false, lette
 export async function upOrDown(g: Game): Promise<number> {
   if (g.options.input !== 'controller' || typed.length !== 0) return getChar(g);
   const { ask } = await import('./menu.ts');
-  const at = await ask(g, g.options.input === 'controller' ? 'Climb' : 'Klimb', ['Up', 'Down']);
+  const at = await ask(g, g.options.input === 'controller' ? tx('input.climb') : tx('input.klimb'), [tx('input.up'), tx('input.down')]);
   return at === 0 ? K.Up : at === 1 ? K.Down : K.Space;
 }
 
@@ -471,9 +472,7 @@ export async function getCommandKey(g: Game, where: Game['commandPrompt'], idle?
     update.told();
     const { commandPrompt } = await import('./frame.ts');
     g.print(
-      offer.installed
-        ? `Ultima V ${offer.version} is installed: it starts the next time you play.\n`
-        : `Ultima V ${offer.version} has downloaded: it is installed when you quit.\n`,
+      offer.installed ? tx('input.ultimaVIsInstalled', { a: offer.version }) : tx('input.ultimaVHasDownloaded', { a: offer.version }),
     );
     commandPrompt(g);
   }
@@ -629,7 +628,7 @@ export async function selectDirection(g: Game, here = false): Promise<boolean> {
   if (k === 0) {
     // Which way is asked where Select: is, on the border, for a player who was not told the d-pad answers it.
     const hint = g.options.input === 'controller' && typed.length === 0;
-    if (hint) borderTitle(g, hereToo ? 'Way, or here?' : 'Which way?');
+    if (hint) borderTitle(g, hereToo ? tx('input.wayOrHere') : tx('input.whichWay'));
     await directing(g, async () => {
       do k = await getChar(g);
       while (k !== K.Space && k !== K.Escape && k !== K.Up && k !== K.Down && k !== K.Left && k !== K.Right && !(hereToo && k === K.Enter));
@@ -638,7 +637,7 @@ export async function selectDirection(g: Game, here = false): Promise<boolean> {
   }
   switch (k) {
     case K.Enter:
-      g.print('Here\n');
+      g.print(tx('input.here'));
       return true;
     case K.Up:
       g.say(0xa2a6); // "North\n"
@@ -736,7 +735,7 @@ export async function getHours(g: Game, outcome: (hours: number) => string): Pro
     const { amount } = await import('./menu.ts');
     // What the hours will be (Rest, Wait), and the hour they end at.
     const { untilLine } = await import('./rest.ts');
-    return Math.max(0, await amount(g, 1, 23, 9, { title: 'Hours', caption: (h) => `${outcome(h)}\n${untilLine(g, h)}` }));
+    return Math.max(0, await amount(g, 1, 23, 9, { title: tx('input.hours'), caption: (h) => `${outcome(h)}\n${untilLine(g, h)}` }));
   }
   let k: number;
   while ((k = await getChar(g)) !== K.Space && (k < 0x30 || k > 0x39));

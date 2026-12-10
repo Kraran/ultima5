@@ -7,6 +7,7 @@
  * the party can pick up.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { eased } from './settings.ts';
 import { actor, actorTileAt, type Lying, lyingAt, regaliaAmount, setActor, thingsAt } from './actors.ts';
@@ -284,7 +285,7 @@ export async function searchCommand(g: Game): Promise<number> {
   // something lies hidden underfoot and nothing beside, which is searched at once. A bump's way is the way searched.
   if (g.bumpDir === 0 && somethingAt(g, s.x, s.y) && !somethingBeside(g)) {
     s.dx = s.dy = 0;
-    g.print('Here\n');
+    g.print(tx('items.here'));
   } else if (!(await selectDirection(g, true))) return 1;
   const x = s.x + s.dx;
   const y = s.y + s.dy;

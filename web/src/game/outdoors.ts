@@ -7,6 +7,7 @@
  * under bridges, waterfalls, and the entrances to everything.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { actor, actorTileAt, actorTileAtRev, canEnter, copyActorTable, freeActor, party, restoreActorTable, setActor } from './actors.ts';
 import { attackCombat, shoot } from './combat.ts';
@@ -147,8 +148,8 @@ function grappleBlocked(g: Game, ahead: number): string {
   const s = g.s;
   if (ahead !== 0x0c || s.grapple === 0 || s.partyTile === 0x1c) return '';
   if ((s.partyTile & 0xfe) === 0x12) return 'dismount';
-  if ((s.partyTile & 0xfe) === 0x14) return 'off the carpet';
-  if (s.partyTile >= 0x20 && s.partyTile < 0x2c) return 'go ashore';
+  if ((s.partyTile & 0xfe) === 0x14) return tx('outdoors.offTheCarpet');
+  if (s.partyTile >= 0x20 && s.partyTile < 0x2c) return tx('outdoors.goAshore');
   return '';
 }
 
@@ -201,7 +202,7 @@ async function mayMove(g: Game, dx: number, dy: number): Promise<boolean> {
       // Bump to act (the port's): anything else there is to do with it, off the water (bumpAct.ts).
     } else if (s.partyTile < 0x20 || (other & 0xfc) !== 0xec) {
       const why = grappleBlocked(g, ahead);
-      if (why) g.print(`Blocked - ${why}!\n`);
+      if (why) g.print(tx('outdoors.blocked', { a: why }));
       else g.say(0x29ae); // "Blocked!\n"
       if (ahead === T.T2F) {
         g.say(0x29b8); // "OUCH!\n"

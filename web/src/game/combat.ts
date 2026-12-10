@@ -13,6 +13,7 @@
  * 0x20 grazed.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { actor, canEnter, copyActorTable, freeActor, party, restoreActorTable, setActor } from './actors.ts';
 import { reveal, sleepTicks } from './effects.ts';
@@ -548,7 +549,7 @@ export async function shakeCharm(g: Game, i: number): Promise<void> {
   g.charmedBy.delete(i);
   g.printChar('\n');
   sayName(g, i);
-  g.print(' shakes off the charm!\n');
+  g.print(tx('combat.shakesOffTheCharm'));
   drawVitals(g);
   released(g, i);
 }
@@ -594,7 +595,7 @@ export async function castOut(g: Game): Promise<void> {
     g.combat[d].hp = g.options.rules === 'story' && inside.summoned ? 1 : Math.max(1, inside.hp - lost);
     if (inside.summoned) g.summoned.add(d);
     g.printChar('\n');
-    g.print(`The daemon is cast out of ${s.members[c.who].name}!\n`);
+    g.print(tx('combat.theDaemonIsCast', { a: s.members[c.who].name }));
     if (!g.soundOff) void g.sound.pulse(0xac8, 1, 5000, 1000, 0xf);
     const a = actor(g, g.combat[d].actor);
     a.tile = a.anim = 0x16;
@@ -1481,17 +1482,17 @@ export function spendAmmo(g: Game, weapon: number, range: number): string | null
     case 0x24:
       spendOne(g, 0x1b);
       if (s.equipment[0x1b] === 0) {
-        if (easedRules(g)) return 'Last arrow!';
+        if (easedRules(g)) return tx('combat.lastArrow');
         const n = refill(0x1a, 0x24);
-        if (n) return `Last arrow! ${n > 1 ? 'Bows' : 'Bow'} put away.`;
+        if (n) return n > 1 ? tx('combat.lastArrowBowsPut') : tx('combat.lastArrowBowPut');
       }
       break;
     case 0x1c:
       spendOne(g, 0x1d);
       if (s.equipment[0x1d] === 0) {
-        if (easedRules(g)) return 'Last quarrel!';
+        if (easedRules(g)) return tx('combat.lastQuarrel');
         const n = refill(0x1c);
-        if (n) return `Last quarrel! ${n > 1 ? 'Crossbows' : 'Crossbow'} put away.`;
+        if (n) return n > 1 ? tx('combat.lastQuarrelCrossbowsPut') : tx('combat.lastQuarrelCrossbowPut');
       }
       break;
     case 0x10:
@@ -1608,7 +1609,7 @@ export async function aim(g: Game, i: number, range: number, friend = false): Pr
   // The crosshair is moved by the d-pad and A strikes, as A chooses everywhere (and X, which attacks, or Y a spell's
   // aim, which casts): the border says only what is asked.
   const hint = g.options.input === 'controller' && !autoPlaysTurn(g);
-  if (hint) borderTitle(g, 'Aim');
+  if (hint) borderTitle(g, tx('combat.aim'));
   while (!fire && !cancel) {
     let dx = 0;
     let dy = 0;
@@ -1745,7 +1746,7 @@ async function rangedAttack(g: Game, i: number, weapon: number, missile: number,
   a.b7 = 0xff;
   const target = combatantAt(g, s.crossX, s.crossY);
   let victim: number;
-  let spent: string | null = lastFlask ? 'Last flask!' : null;
+  let spent: string | null = lastFlask ? tx('combat.lastFlask') : null;
   if (target > -1) {
     a.b7 = target;
     spent = spendAmmo(g, weapon, d) ?? spent;
@@ -1817,7 +1818,7 @@ export async function attackWith(g: Game, i: number, weapon: number): Promise<vo
     if (range > 0 && keepsLastThrown(g, weapon)) {
       // The last one is not thrown: it strikes at arm's length instead, and the player is told why.
       range = 0;
-      g.print(`Last ${(shortArmNames(g)[weapon] ?? '').trim()} kept\n`);
+      g.print(tx('combat.lastKept', { a: (shortArmNames(g)[weapon] ?? '').trim() }));
     }
   }
   if (range === 0) {
@@ -2059,7 +2060,7 @@ export async function attackCommand(g: Game, i: number, weapons: number): Promis
  */
 function nothingInReach(g: Game): void {
   if (g.text.win.x > 1) g.printChar('\n');
-  g.print('Out of reach!\n'); // a line of the log's fifteen
+  g.print(tx('combat.outOfReach')); // a line of the log's fifteen
   g.cancelled = true;
 }
 
@@ -2085,7 +2086,7 @@ async function attackEach(g: Game, i: number, weapons: number): Promise<void> {
     // (attackWith, by its kind) - only as an attack.
     const hands = g.t(0x6db2); // "bare hands"
     if (g.text.win.x > 1) g.printChar('\n');
-    g.print(g.combat[i].flags & CF.Player ? `${hands.charAt(0).toUpperCase()}${hands.slice(1)}:` : 'Attack:');
+    g.print(g.combat[i].flags & CF.Player ? `${hands.charAt(0).toUpperCase()}${hands.slice(1)}:` : tx('combat.attack'));
     await attackWith(g, i, 0xff);
     if (!g.cancelled) rememberFoe(g, i, at);
     return;
@@ -3193,7 +3194,7 @@ async function playerTurn(g: Game): Promise<void> {
                 break;
               }
               const { switchWeapon } = await import('./switchWeapon.ts');
-              g.print('\nSwitch Weapon-');
+              g.print(tx('combat.switchWeapon'));
               const { said, done } = switchWeapon(g, c.who);
               g.print(`\n${said}\n`);
               // Nothing taken up: no turn spent.
@@ -3487,7 +3488,7 @@ export async function reclaimSceptre(g: Game): Promise<void> {
  */
 export async function ringVanishes(g: Game, m: number, ring: number): Promise<void> {
   const name = (g.data.table(0x17f6, 0x30)[ring] ?? '').trim();
-  g.print(`${g.s.members[m].name}'s ${name} has vanished!\n`);
+  g.print(tx('combat.sHasVanished', { a: g.s.members[m].name, b: name }));
   await cue(g, 'Dissolve', () => g.sound.sweep(0x4b0, 2000, 1, 0x28));
   unequip(g, m, ring);
 }
@@ -3803,7 +3804,7 @@ async function blessings(
       if (!(await pause(g))) await getChar(g);
       g.printChar('\n');
       // The Avatar risen a level, and Quick fights Off (its default): where it is, each time (the port's).
-      if (m === 0 && !g.options.quickFights) g.print('Tip: Turn on Quick fights in Gameplay to defeat weak monsters at once!\n');
+      if (m === 0 && !g.options.quickFights) g.print(tx('combat.tipTurnOnQuick'));
     }
     if (p.cls === 0x41 || p.cls === 0x4d) p.mp = p.int;
     else if (p.cls === 0x42) p.mp = p.int >> 1;
@@ -4010,9 +4011,9 @@ export async function holeUpCommand(g: Game): Promise<number> {
     // Each line its hours, and at the list's foot what the camp will be, in the hours dial's words (input.ts getHours).
     const items = [
       ...shortcuts.map((c) => ({ label: `${c.label.padEnd(16)}${String(c.hours).padStart(2)}h`, note: restOutcome(g, c.hours) })),
-      { label: 'Hours...', note: 'As many hours as asked.' },
+      { label: tx('combat.hours'), note: tx('combat.asManyHoursAs') },
     ];
-    const i = await choose(g, 'Camp', items);
+    const i = await choose(g, tx('combat.camp'), items);
     await restoreView(g);
     if (i < 0) {
       g.cancelled = true; // backed out of (B): no camp made, and no turn spent

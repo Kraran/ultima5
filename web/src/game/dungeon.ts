@@ -17,6 +17,7 @@
  * passages, 3 skeletons).
  */
 
+import { t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { loadResource } from '../data/images.ts';
 import { combatLoop, freshFight, newSpawns, placeCombatant, placeParty, specialMap } from './combat.ts';
@@ -1518,7 +1519,7 @@ async function lookDirection(g: Game, given: 'here' | 'ahead' | null = null): Pr
   // With the whole-level map up the d-pad points by the compass, as it walks, and A is Here.
   const compass = byCompass(g);
   const hint = g.options.input === 'controller';
-  if (hint) borderTitle(g, 'Which way?');
+  if (hint) borderTitle(g, tx('dungeon.whichWay'));
   let k: number;
   const ways: number[] = [K.Space, K.Escape, K.Up, K.Down, K.Right, K.Left, ...(compass ? [K.Enter] : [])];
   while (!ways.includes((k = await getChar(g))));

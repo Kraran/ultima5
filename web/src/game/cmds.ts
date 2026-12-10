@@ -8,6 +8,7 @@
  * Push and pull furniture, Klimb with a grapple, and Hole up in a bed.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { actor, actorSlots, actorTileAt, actorTileAtRev, canEnter, creatureTileAt, freeActor, party, setActor } from './actors.ts';
 import { leaveVehicle, takeVehicle, vehicleAt } from './objectStores.ts';
@@ -96,7 +97,7 @@ function horseAshore(g: Game, tile: number | null): void {
     leaveVehicle(g, { kind: 'horse', tile, x, y, z: s.level, hull: 0, skiffs: 0 });
     return;
   }
-  g.print('The horse runs off!\n');
+  g.print(tx('cmds.theHorseRunsOff'));
 }
 
 /** CMDS_0788: can one land at viewport cell (col, row). */
@@ -565,12 +566,12 @@ async function meditate(g: Game, i: number, x: number, y: number): Promise<void>
   g.say(0x4450); // "\nUpon what virtue\ndost thou\nmeditate?\n\n:"
   // Nothing said (B out of the box): the meditation is left there, as at a shrine that stands (shrine.ts) - where the
   // three mantras were asked all the same, each to be backed out of in turn.
-  const virtue = await askWord(g, 0xf, 'Virtue', g.data.table(0x1f4e, 8), false, true);
+  const virtue = await askWord(g, 0xf, tx('cmds.virtue'), g.data.table(0x1f4e, 8), false, true);
   if (virtue === '') return void g.printChar('\n');
   if (!saysWord(g.data.table(0x1f4e, 8)[i], virtue)) right = false;
   for (let k = 0; k < 3; k++) {
     g.say(0x4479); // "\nMantra:"
-    const mantra = await askWord(g, 0xf, 'Mantra', g.data.table(0x1f5e, 8));
+    const mantra = await askWord(g, 0xf, tx('cmds.mantra'), g.data.table(0x1f5e, 8));
     if (mantra === '') return void g.printChar('\n');
     if (!saysWord(g.data.table(0x1f5e, 8)[i], mantra)) right = false;
   }
@@ -650,7 +651,7 @@ export async function yellCommand(g: Game): Promise<number> {
   // answered, so what the yell does - the earth shaking at a word of power - is seen, not the list (a dungeon's view
   // is not drawn again by itself).
   const words = [...g.data.table(0x4502, 8), ...g.data.table(0x444a, 3)];
-  const word = await askWord(g, 0x1e, 'Yell', words, false, false, false, '', playRows(g));
+  const word = await askWord(g, 0x1e, tx('cmds.yell'), words, false, false, false, '', playRows(g));
   if (g.options.input === 'controller') await restoreView(g);
   if (word.length === 0) {
     g.say(0x4531); // "Nothing\n"
@@ -831,9 +832,9 @@ export async function klimbOutdoors(g: Game): Promise<number> {
  */
 export async function waitInTown(g: Game): Promise<void> {
   const s = g.s;
-  g.print('Wait- ');
+  g.print(tx('cmds.wait'));
   g.say(0x4209); // "For how many hours? "
-  const hours = await getHours(g, () => 'Wait');
+  const hours = await getHours(g, () => tx('cmds.wait2'));
   if (hours === 0) {
     g.print(' \n');
     return;
@@ -845,11 +846,11 @@ export async function waitInTown(g: Game): Promise<void> {
     moveNpcs(g, s.hour);
     updateFrame(g);
     if (s.d65be === 0x61) {
-      g.print('Not now!\n');
+      g.print(tx('cmds.notNow'));
       return;
     }
   }
-  g.print('Waiting...\n');
+  g.print(tx('cmds.waiting'));
   let hour = s.hour;
   while (until !== s.hour) {
     passTime(g, 10);
@@ -863,7 +864,7 @@ export async function waitInTown(g: Game): Promise<void> {
     g.viewDirty = 1;
     updateFrame(g);
     if (actorTileAt(g, s.x, s.y, s.level) !== 0 || s.d65be === 0x61) {
-      g.print('Interrupted!\n');
+      g.print(tx('cmds.interrupted'));
       break;
     }
     await g.p.sleep(1000 / 18.2);

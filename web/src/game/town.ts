@@ -7,6 +7,7 @@
  * loop that reads a command and gives the people their turn.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import { actor, actorSlots, actorTileAt, actorTileAtRev, canEnter, clearActors, freeActor, party } from './actors.ts';
 import { attackCombat } from './combat.ts';
 import { processCommand, setActivePlayer } from './commands.ts';
@@ -817,11 +818,7 @@ async function arrest(g: Game): Promise<boolean> {
     await enterTown(g, true);
     // The port's (issue #43): where the party has woken, said - for one who never read "awaken to..." as the jail
     // across the sea, its ship left behind.
-    g.print(
-      g.fog.named.has(JAILED)
-        ? 'You find yourself in the Yew jail again...\n'
-        : 'You are knocked out and awaken in an unknown location...\n',
-    );
+    g.print(g.fog.named.has(JAILED) ? tx('town.youFindYourselfIn') : tx('town.youAreKnockedOut'));
     g.fog.named.add(JAILED);
     return false;
   }

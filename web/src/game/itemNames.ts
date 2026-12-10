@@ -33,7 +33,7 @@ const NAMES: Record<string, string> = lazy(() => ({
   Ankh: t('item.ankh'),
   Moongates: t('item.moongates'),
   Moonstones: t('item.moonstones'),
-  'Pocket Watch': t('item.pocketWatch'),
+  'Pocket Watch': t('item.pocketWatchCap'),
 }));
 
 /** A thing's name as shown: its English name (an id) in the language in use, or as it is where none is kept. */
