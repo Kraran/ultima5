@@ -216,4 +216,50 @@ export const fr: Partial<Record<Key, string>> = {
   'tips.combat.cast': 'Astuce : Y pour lancer un sort !',
   'tips.combat.cyclePad': 'Astuce : LB/RB pour changer de cible !',
   'tips.combat.cycleKeys': 'Astuce : [ ou ] pour changer de cible !',
+  'help.controller.lines':
+    "Croix : bouger, menu\nA : menu, choisir\nB : passer le tour\n  ou revenir\nX : attaquer - tirer,\n  à bord d'un navire\nY : lancer un sort\nStart ou Select :\n  pause, partout",
+  'help.controller.title': 'Manette',
+  'help.yMore.lines':
+    'Dans le Journal : un\n  indice pour la\n  ligne choisie - où\n  aller, qui\n  interroger\nSur une carte :\n  retour au groupe',
+  'help.yMore.title': 'Y fait plus',
+  'help.fight.lines':
+    "Marchez sur un ennemi\n  pour le frapper\nX : attaque éclair -\n  l'ennemi marqué,\n  Attaque éclair Oui\nLB, RB : l'ennemi\n  suivant, ou la\n  cible suivante\nY : lancer un sort\nB : passer le tour\nA : le menu des\n  commandes, le reste",
+  'help.fight.title': 'En combat',
+  'help.keys1.lines':
+    'A : attaquer (Attack)\nB : monter (Board)\nC : lancer (Cast)\nE : entrer (Enter)\nF : tirer au canon\nG : prendre (Get)\nH : camper (Hole up)\n  dormir, réparer\nI : allumer torche\nJ : crocheter (Jimmy)\nK : grimper (Klimb)\nL : regarder (Look)\nM : préparer (Mix)',
+  'help.keys1.title': 'Touches',
+  'help.keys2.lines':
+    'N : nouvel ordre\nO : ouvrir (Open)\nP : pousser (Push)\nQ : sauver, quitter\nR : équiper (Ready)\nS : fouiller\nT : parler (Talk)\nU : utiliser (Use)\nV : voir une gemme\nX : descendre de\n  cheval ou navire\nY : crier (Yell)\nZ : stats (Ztats)',
+  'help.keys2.title': 'Touches',
+  'help.keys3.lines':
+    "Flèches : marcher\nEspace : passer\nTab : menu commandes\nÉchap : pause\n1-6 : choisir le\n  joueur actif, seul\n  à agir en combat ;\n  0 : aucun\nW, en combat :\n  changer d'arme\n[, ] : la cible\n  suivante, pour\n  viser en combat",
+  'help.keys3.title': 'Autres touches',
+  'help.pic.title': 'La manette',
+  'help.pic.dpad': 'Croix : Bouger/Menus',
+  'help.pic.start': 'Start/Select : Pause',
+  'help.pic.y': ' : Sort / Indice /',
+  'help.pic.x': ' : Attaquer',
+  'help.pic.b': ' : Retour / Passer',
+  'help.pic.a': ' : Ouvrir / Activer',
+  'help.pic.center': 'Centrer carte',
+  'help.pic.cancel': 'x2 Annuler auto',
+  'help.kb.title': 'Le clavier',
+  'help.kb.dpad': '{k}, flèches : croix',
+  'help.kb.a': 'Entrée, {k} : A',
+  'help.kb.b': 'Esp., Échap, {k} : B',
+  'help.kb.esc': "Échap à l'invite :\n  pause",
+  'help.dng.view': 'Changer de vue, dans\n le menu : tout le\n niveau, la croix\n marchant au compas.\n Carte : regarder.',
+  'help.dng.map': 'La carte sur la vue :\nRéglages, Carte\ndonjon.',
+  'help.dng.walk': 'Haut : avancer\nBas : reculer\nGauche, droite :\n tourner\nEntrée : demi-tour\nI : allumer torche',
+  'help.dng.stick': 'Stick droit : tourner',
+  'help.dng.title': 'Donjons',
+  'help.party.letters': 'Lettres : P S D C',
+  'help.party.retro':
+    "Lettre après les PV\n G bien (good)\n P empoisonné\n S endormi\n D mort\n C charmé\nFlèche : joueur actif\n s'il y en a un",
+  'help.party.names':
+    'Noms en couleur :\n vert : empoisonné\n lavande : endormi\n rose : charmé\n gris : mort\n bleu : niveau dû -\n  campez pour lui',
+  'help.party.hpPad': 'Points de vie :\n jaune : bas\n rouge : presque mort',
+  'help.party.hpKeys': 'PV : actuels/max,\n jaune bas, rouge\n presque à zéro\nFlèche : joueur actif',
+  'help.party.saves': "Sauvegarde : entrée\nou sortie d'un lieu ;\nSauvegarder : menu\nPause.",
+  'help.party.title': 'Le groupe',
 };

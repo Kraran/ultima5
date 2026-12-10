@@ -207,6 +207,51 @@ export const en = {
   'tips.combat.cast': 'Tip: Press Y to cast a spell!',
   'tips.combat.cyclePad': 'Tip: Press LB/RB to cycle snap targets!',
   'tips.combat.cycleKeys': 'Tip: Press [ or ] to cycle snap targets!',
+  'help.controller.lines':
+    'D-pad: move, menu\nA: open menu, choose\nB: pass turn or\n  back out\nX: attack - fire,\n  aboard a ship\nY: cast\nStart or Select:\n  pause, anywhere',
+  'help.controller.title': 'Controller',
+  'help.yMore.lines':
+    'In the Journal: a\n  hint for the line\n  the bar is on -\n  where to go, who\n  to ask\nOn a world map:\n  back to the party',
+  'help.yMore.title': 'Y does more',
+  'help.fight.lines':
+    'Walk into a foe to\n  strike it\nX: snap attack - the\n  foe marked, with\n  Snap attacks on\nLB, RB: the next\n  foe, or the next\n  target to aim at\nY: cast a spell\nB: pass the turn\nA: the command menu\n  for the rest',
+  'help.fight.title': 'In a fight',
+  'help.keys1.lines':
+    'A: attack\nB: board horse/ship\nC: cast\nE: enter a place\nF: fire ship cannon\nG: get\nH: hole up - camp,\n  sleep, repair\nI: ignite a torch\nJ: jimmy a lock\nK: klimb\nL: look\nM: mix reagents',
+  'help.keys1.title': 'Keys',
+  'help.keys2.lines':
+    'N: new order\nO: open\nP: push\nQ: save and quit\nR: ready arms\nS: search\nT: talk\nU: use\nV: view a gem\nX: x-it horse or\n  ship\nY: yell\nZ: ztats',
+  'help.keys2.title': 'Keys',
+  'help.keys3.lines':
+    "Arrows: walk\nSpace: pass turn\nTab: command menu\nEscape: pause\n1-6: set active\n  player, who alone\n  acts in a fight;\n  0: none\nW, in a fight:\n  switch arms\n[, ]: the next\n  target, at a\n  fight's aim",
+  'help.keys3.title': 'More keys',
+  'help.pic.title': 'The controller',
+  'help.pic.dpad': 'D-pad: Move / Menus',
+  'help.pic.start': 'Start / Select: Pause',
+  'help.pic.y': ': Cast / Hint /',
+  'help.pic.x': ': Attack',
+  'help.pic.b': ': Back / Pass Turn',
+  'help.pic.a': ': Open / Activate',
+  'help.pic.center': 'Center Map',
+  'help.pic.cancel': 'x2 Cancel Auto Mode',
+  'help.kb.title': 'The keyboard',
+  'help.kb.dpad': '{k}, arrows: d-pad',
+  'help.kb.a': 'Enter, {k}: A',
+  'help.kb.b': 'Space, Esc, {k}: B',
+  'help.kb.esc': 'Esc at the prompt:\n  pause',
+  'help.dng.view': 'Change View, in the\n menu: the whole\n level, the d-pad\n walking by the\n compass. Map: look.',
+  'help.dng.map': 'The map over the\nview: Settings,\nDungeon map.',
+  'help.dng.walk': 'Up: step ahead\nDown: step back\nLeft, right: turn\nEnter: turn about\nI: light a torch',
+  'help.dng.stick': 'Right stick: turn',
+  'help.dng.title': 'Dungeons',
+  'help.party.letters': 'Letters: P S D C',
+  'help.party.retro': 'Letter after HP\n G good\n P poisoned\n S asleep\n D dead\n C charmed\nArrow: active player,\n when one is set',
+  'help.party.names':
+    'Names by colour:\n green: poisoned\n lavender: asleep\n pink: charmed\n grey: dead\n blue: level due -\n  camp for it',
+  'help.party.hpPad': 'Hit points:\n yellow low\n red nearly dead',
+  'help.party.hpKeys': 'Hit points: now/most,\n yellow low, red\n nearly gone\nArrow: active player',
+  'help.party.saves': 'Saves going in or out\nof a place; Save game\nin the pause menu.',
+  'help.party.title': 'The party',
 } as const;
 
 export type Key = keyof typeof en;

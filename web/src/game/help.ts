@@ -6,6 +6,7 @@
  * the party. What the settings do is said in Settings itself, at the foot of the list.
  */
 
+import { lazy, t, tl } from '../i18n/index.ts';
 import type { GameCore } from './gameCore.ts';
 import type { Page } from './menu.ts';
 import { Colour } from '../ui/colours.ts';
@@ -49,7 +50,9 @@ const FACE: [string, number, number, number][] = [
  * do; under it the face buttons, as the eye reads them - Y, X, B, A - each its letter in the button's colour.
  */
 const PICTURE: Page = {
-  title: 'The controller',
+  get title() {
+    return t('help.pic.title');
+  },
   lines: [],
   picture: (g, { x0, y0, put }) => {
     const d = g.draw;
@@ -102,21 +105,21 @@ const PICTURE: Page = {
     }
     // What each does: the d-pad and Start and Select over the picture, the face buttons under it.
     // The whole in the middle of the page, top to bottom: three rows clear above and below.
-    put(0, 4, 'D-pad: Move / Menus');
-    put(0, 5, 'Start / Select: Pause');
+    put(0, 4, t('help.pic.dpad'));
+    put(0, 5, t('help.pic.start'));
     const colourOf = (letter: string): number => FACE.find(([l]) => l === letter)![1];
     for (const [y, letter, does] of [
-      [14, 'Y', ': Cast / Hint /'],
-      [16, 'X', ': Attack'],
-      [17, 'B', ': Back / Pass Turn'],
-      [19, 'A', ': Open / Activate'],
+      [14, 'Y', t('help.pic.y')],
+      [16, 'X', t('help.pic.x')],
+      [17, 'B', t('help.pic.b')],
+      [19, 'A', t('help.pic.a')],
     ] as const) {
       put(0, y, letter, colourOf(letter));
       put(1, y, does);
     }
-    put(3, 15, 'Center Map');
+    put(3, 15, t('help.pic.center'));
     // B twice, while auto combat plays a turn, turns it off (autocombat.ts): a column in from Center Map, to fit.
-    put(2, 18, 'x2 Cancel Auto Mode');
+    put(2, 18, t('help.pic.cancel'));
   },
 };
 
@@ -127,123 +130,49 @@ const PICTURE: Page = {
 function keyboardPage(g: GameCore): Page {
   const at = (...codes: string[]): string[] => codes.map((c) => keyLabel(g.options.keyboard, c));
   return {
-    title: 'The keyboard',
+    title: t('help.kb.title'),
     lines: [
-      `${at('KeyW', 'KeyA', 'KeyS', 'KeyD').join('')}, arrows: d-pad`,
-      `Enter, ${at('KeyZ').join('')}: A`,
-      `Space, Esc, ${at('KeyX', 'KeyB').join(', ')}: B`,
+      t('help.kb.dpad', { k: at('KeyW', 'KeyA', 'KeyS', 'KeyD').join('') }),
+      t('help.kb.a', { k: at('KeyZ').join('') }),
+      t('help.kb.b', { k: at('KeyX', 'KeyB').join(', ') }),
       `${at('KeyQ', 'Slash', 'KeyC').join(', ')}: X`,
       `${at('KeyE', 'Period', 'KeyV', 'KeyY').join(', ')}: Y`,
       `${at('BracketLeft', 'BracketRight').join(', ')}: LB, RB`,
-      'Esc at the prompt:',
-      '  pause',
+      ...tl('help.kb.esc'),
     ],
   };
 }
 
-const CONTROLLER: Page[] = [
+const CONTROLLER: Page[] = lazy(() => [
   PICTURE,
   {
-    title: 'Controller',
-    lines: [
-      'D-pad: move, menu',
-      'A: open menu, choose',
-      'B: pass turn or',
-      '  back out',
-      'X: attack - fire,',
-      '  aboard a ship',
-      'Y: cast',
-      'Start or Select:',
-      '  pause, anywhere',
-    ],
+    title: t('help.controller.title'),
+    lines: tl('help.controller.lines'),
   },
   {
-    title: 'Y does more',
-    lines: [
-      'In the Journal: a',
-      '  hint for the line',
-      '  the bar is on -',
-      '  where to go, who',
-      '  to ask',
-      'On a world map:',
-      '  back to the party',
-    ],
+    title: t('help.yMore.title'),
+    lines: tl('help.yMore.lines'),
   },
   {
-    title: 'In a fight',
-    lines: [
-      'Walk into a foe to',
-      '  strike it',
-      'X: snap attack - the',
-      '  foe marked, with',
-      '  Snap attacks on',
-      'LB, RB: the next',
-      '  foe, or the next',
-      '  target to aim at',
-      'Y: cast a spell',
-      'B: pass the turn',
-      'A: the command menu',
-      '  for the rest',
-    ],
+    title: t('help.fight.title'),
+    lines: tl('help.fight.lines'),
   },
-];
+]);
 
-const LETTERS: Page[] = [
+const LETTERS: Page[] = lazy(() => [
   {
-    title: 'Keys',
-    lines: [
-      'A: attack',
-      'B: board horse/ship',
-      'C: cast',
-      'E: enter a place',
-      'F: fire ship cannon',
-      'G: get',
-      'H: hole up - camp,',
-      '  sleep, repair',
-      'I: ignite a torch',
-      'J: jimmy a lock',
-      'K: klimb',
-      'L: look',
-      'M: mix reagents',
-    ],
+    title: t('help.keys1.title'),
+    lines: tl('help.keys1.lines'),
   },
   {
-    title: 'Keys',
-    lines: [
-      'N: new order',
-      'O: open',
-      'P: push',
-      'Q: save and quit',
-      'R: ready arms',
-      'S: search',
-      'T: talk',
-      'U: use',
-      'V: view a gem',
-      'X: x-it horse or',
-      '  ship',
-      'Y: yell',
-      'Z: ztats',
-    ],
+    title: t('help.keys2.title'),
+    lines: tl('help.keys2.lines'),
   },
   {
-    title: 'More keys',
-    lines: [
-      'Arrows: walk',
-      'Space: pass turn',
-      'Tab: command menu',
-      'Escape: pause',
-      '1-6: set active',
-      '  player, who alone',
-      '  acts in a fight;',
-      '  0: none',
-      'W, in a fight:',
-      '  switch arms',
-      '[, ]: the next',
-      '  target, at a',
-      "  fight's aim",
-    ],
+    title: t('help.keys3.title'),
+    lines: tl('help.keys3.lines'),
   },
-];
+]);
 
 /**
  * A dungeon, for the input set and the look in use: a controller's player is told of the Enhanced dungeon's Change View (the
@@ -252,56 +181,25 @@ const LETTERS: Page[] = [
 function dungeonPage(g: GameCore): Page {
   const pad = g.options.input === 'controller';
   const standard = g.options.tileSet === 'standard';
-  const map = standard
-    ? ['Change View, in the', ' menu: the whole', ' level, the d-pad', ' walking by the', ' compass. Map: look.']
-    : ['The map over the', 'view: Settings,', 'Dungeon map.'];
-  const walk = ['Up: step ahead', 'Down: step back', 'Left, right: turn', 'Enter: turn about', 'I: light a torch'];
+  const map = standard ? tl('help.dng.view') : tl('help.dng.map');
+  const walk = tl('help.dng.walk');
   // The right stick turns where the party stands, in either view (ui/gamepad.ts).
-  return { title: 'Dungeons', lines: pad ? [...map, '', 'Right stick: turn'] : standard ? walk : [...walk, '', ...map] };
+  return { title: t('help.dng.title'), lines: pad ? [...map, '', t('help.dng.stick')] : standard ? walk : [...walk, '', ...map] };
 }
 
 /** How the look in use shows the party (and, for the keyboard's player, the active player and saving). */
 function partyPage(g: GameCore): Page {
-  const letters = g.options.statusLetters ? ['Letters: P S D C'] : [];
+  const letters = g.options.statusLetters ? [t('help.party.letters')] : [];
   if (g.options.tileSet !== 'standard')
     return {
-      title: 'The party',
-      lines: [
-        'Letter after HP',
-        ' G good',
-        ' P poisoned',
-        ' S asleep',
-        ' D dead',
-        ' C charmed',
-        'Arrow: active player,',
-        ' when one is set',
-      ],
+      title: t('help.party.title'),
+      lines: [...tl('help.party.retro')],
     };
-  const names = [
-    'Names by colour:',
-    ' green: poisoned',
-    ' lavender: asleep',
-    ' pink: charmed',
-    ' grey: dead',
-    ' blue: level due -',
-    '  camp for it',
-  ];
-  if (g.options.input === 'controller')
-    return { title: 'The party', lines: [...names, 'Hit points:', ' yellow low', ' red nearly dead', ...letters] };
+  const names = [...tl('help.party.names')];
+  if (g.options.input === 'controller') return { title: t('help.party.title'), lines: [...names, ...tl('help.party.hpPad'), ...letters] };
   return {
-    title: 'The party',
-    lines: [
-      ...names,
-      'Hit points: now/most,',
-      ' yellow low, red',
-      ' nearly gone',
-      'Arrow: active player',
-      ...letters,
-      '',
-      'Saves going in or out',
-      'of a place; Save game',
-      'in the pause menu.',
-    ],
+    title: t('help.party.title'),
+    lines: [...names, ...tl('help.party.hpKeys'), ...letters, '', ...tl('help.party.saves')],
   };
 }
 
@@ -309,6 +207,6 @@ function partyPage(g: GameCore): Page {
 export function helpPages(g: GameCore): Page[] {
   if (g.options.input !== 'controller') return [...LETTERS, dungeonPage(g), partyPage(g)];
   // The keyboard's page after the buttons', where it always stood.
-  const keys = CONTROLLER.findIndex((p) => p.title === 'In a fight');
+  const keys = CONTROLLER.findIndex((p) => p.title === t('help.fight.title'));
   return [...CONTROLLER.slice(0, keys), keyboardPage(g), ...CONTROLLER.slice(keys), dungeonPage(g), partyPage(g)];
 }
