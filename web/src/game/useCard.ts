@@ -7,6 +7,7 @@
  * for what the code does with it (magic.ts useCommand), never more than the game itself tells.
  */
 
+import { itemName } from './itemNames.ts';
 import { t as tx, lazy } from '../i18n/index.ts';
 import type { Game } from './game.ts';
 import { drawVitals, Win } from './frame.ts';
@@ -24,14 +25,14 @@ const FOOT = [7, 8];
 
 /** What each scroll does, by its spell's effect (magic.ts scrollEffect). */
 const SCROLLS: Record<string, string> = lazy(() => ({
-  'Great light': tx('usecard.lightsTheWayFor'),
-  'Wind change': tx('usecard.turnsTheWindThe'),
-  Protection: tx('usecard.wardsThePartyIn'),
-  'Negate magic': tx('usecard.stillsAllMagicFor'),
-  View: tx('usecard.aMapOfThe'),
-  'Summon daemon': tx('usecard.callsADaemonTo'),
-  Resurrect: tx('usecard.raisesOneOfThe'),
-  'Time stop': tx('usecard.foesStandStillA'),
+  [tx('magic.greatLight')]: tx('usecard.lightsTheWayFor'),
+  [tx('magic.windChange')]: tx('usecard.turnsTheWindThe'),
+  [tx('magic.protection')]: tx('usecard.wardsThePartyIn'),
+  [tx('magic.negateMagic')]: tx('usecard.stillsAllMagicFor'),
+  [tx('magic.view')]: tx('usecard.aMapOfThe'),
+  [tx('magic.summonDaemon')]: tx('usecard.callsADaemonTo'),
+  [tx('magic.resurrect')]: tx('usecard.raisesOneOfThe'),
+  [tx('magic.timeStop')]: tx('usecard.foesStandStillA'),
 }));
 
 /** Each potion's colour, by its number, and what it does (magic.ts usePotion). */
@@ -104,6 +105,7 @@ export function useCardLines(g: Game, item: number): { top: string[]; foot: stri
     name = `Moonstone ${item - 0x15}`;
     does = tx('usecard.buriedInOpenGround');
   } else [name, does] = THINGS[item] ?? [g.data.table(0x1916, 0x26)[item]?.trim() ?? '', ''];
+  name = itemName(name);
   // The plans a toggle (the port's, magic.ts): rigged, Use takes every ship back to regular speed.
   if (item === 0x21 && g.s.hmsCapePlans & 0x80) does = tx('usecard.shipsRiggedUseFor');
   const count = itemCounts(g)[item] ?? 0;

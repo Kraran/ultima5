@@ -7,6 +7,7 @@
  * rings and amulets by hand, strength and ammunition.
  */
 
+import { itemName } from './itemNames.ts';
 import { t as tx } from '../i18n/index.ts';
 import { withFullPanel } from './layout.ts';
 import { borderChar, borderTitle, clearBorderChar, clearBorderTitle, clearSpellBar, drawVitals } from './frame.ts';
@@ -922,7 +923,7 @@ export function itemLabel(g: Game, i: number, mode: number, m: number, count: nu
   if (i > 0x14 && i < 0x1d) return { label: `Moonstone ${i - 0x15}` };
   if (i === TORCHES) return { label: `Torches${many}${g.torchReady ? ' (readied)' : ''}` };
   const table = g.data.table(0x1916, 0x26)[i]?.trim() ?? '';
-  const name = LONG_ITEM_NAMES[table] ?? table;
+  const name = itemName(LONG_ITEM_NAMES[table] ?? table);
   // A count of 0xff is the file's mark for a thing simply had (a shard, the spyglass), not a number of them.
   return { label: `${name}${many}${i === 0x23 && g.watchWorn ? ' (worn)' : ''}` };
 }

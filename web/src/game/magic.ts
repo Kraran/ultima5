@@ -324,15 +324,15 @@ export function scrollEffect(g: Game, n: number): string {
 }
 
 /** The same, short enough for the Use list's row (seven letters beside the count, the icon and the dash). */
-const SCROLL_SHORT: Record<string, string> = {
-  'Great light': 'Light',
-  'Wind change': 'Wind',
-  Protection: 'Ward',
-  'Negate magic': 'Negate',
-  'Summon daemon': 'Daemon',
-  Resurrect: 'Raise',
-  'Time stop': 'Freeze',
-};
+const SCROLL_SHORT: Record<string, string> = lazy(() => ({
+  [tx('magic.greatLight')]: tx('magic.short.light'),
+  [tx('magic.windChange')]: tx('magic.short.wind'),
+  [tx('magic.protection')]: tx('magic.short.ward'),
+  [tx('magic.negateMagic')]: tx('magic.short.negate'),
+  [tx('magic.summonDaemon')]: tx('magic.short.daemon'),
+  [tx('magic.resurrect')]: tx('magic.short.raise'),
+  [tx('magic.timeStop')]: tx('magic.short.freeze'),
+}));
 export function scrollShort(g: Game, n: number): string {
   const effect = scrollEffect(g, n);
   return SCROLL_SHORT[effect] ?? effect;

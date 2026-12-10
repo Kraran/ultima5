@@ -10,6 +10,7 @@
  */
 
 import { t as tx, lazy } from '../i18n/index.ts';
+import { itemName } from './itemNames.ts';
 import * as modern from './modernKarma.ts';
 import { Game, type Note } from './game.ts';
 import { Save } from './save.ts';
@@ -342,7 +343,7 @@ function equipment(g: Game): JournalLine[] {
     const h = held[e.name];
     const right = !h ? '' : h.of ? `${h.n}/${h.of}` : h.counted ? `${h.n}` : h.n !== 0 ? tx('journal.heldTag') : '';
     return {
-      label: row(e.name, right),
+      label: row(itemName(e.name), right),
       about: e.use ?? tx('journal.rumorsOfTheAbound', { a: e.rumored ?? e.name.toLowerCase() }),
       hint: e.where,
     };
@@ -701,7 +702,7 @@ export function journalTop(g: Game): JournalLine[] {
     const n = t.finds.filter(taken).length;
     if (n === 0) return { label: row(tx('journal.mystery2'), ''), about: tx('journal.notYetFound'), hint: t.where };
     const line: JournalLine = {
-      label: row(t.name, t.finds.length > 1 ? `${n}/${t.finds.length}` : 'found'),
+      label: row(itemName(t.name), t.finds.length > 1 ? `${n}/${t.finds.length}` : tx('journal.foundTag')),
       about: (eased(g.options) && t.easedUse) || t.use,
       hint: t.where,
     };
@@ -794,9 +795,9 @@ function topicsOf(g: Game, notes: Note[]): string[][] {
     const told = secretsIn(g, n.text);
     return TOPICS.filter(
       (t) =>
-        [...t.words, ...(t.name === 'Shadowlords' ? lords : [])].some((w) => namesWord(u, w)) ||
-        (t.name === 'Mantras' && told.mantras.length > 0) ||
-        (t.name === 'Words of Power' && told.words.length > 0),
+        [...t.words, ...(t.name === tx('journal.shadowlords') ? lords : [])].some((w) => namesWord(u, w)) ||
+        (t.name === tx('journal.mantras') && told.mantras.length > 0) ||
+        (t.name === tx('journal.wordsOfPower') && told.words.length > 0),
     ).map((t) => t.name);
   });
   const same = (a: Note, b: Note | undefined): boolean => !!b && a.who === b.who && a.where === b.where && a.date === b.date;
@@ -864,7 +865,7 @@ function clueLines(g: Game): JournalLine[] {
   const out: JournalLine[] = [];
   for (const name of TOPICS.map((t) => t.name)) {
     const mine = notes
-      .map((n, i) => ({ n, i, done: clueDone(g, n.text, name === 'Mantras' || name === 'Words of Power') }))
+      .map((n, i) => ({ n, i, done: clueDone(g, n.text, name === tx('journal.mantras') || name === tx('journal.wordsOfPower')) }))
       .filter(({ i }) => topics[i].includes(name))
       .reverse();
     if (!mine.length) continue;
