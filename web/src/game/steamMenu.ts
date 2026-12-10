@@ -13,6 +13,7 @@
  * (desktop/steamOptions.cjs switchOption), and the menu is drawn again from what then stands.
  */
 
+import { lazy, t } from '../i18n/index.ts';
 import { GAME_ID, GAME_NAME, REPO } from '../brand.ts';
 import { switchCloud } from './cloudSwitch.ts';
 import type { GameCore, LineCheck, PlayOption, SteamChoices, SteamHook, SteamStatus } from './gameCore.ts';
@@ -25,37 +26,34 @@ export const ISSUES = `https://github.com/${REPO}/issues`;
 export const APPIMAGE_PAGE = `https://github.com/${REPO}/releases/latest`;
 
 const TITLE = 'Steam (beta)';
-const NO_STEAM = "Steam isn't here. Install Steam and start it once, then come back.";
-const PASTE = `In Steam: ${GAME_NAME} > Properties > General > Launch Options, and paste it.`;
-const MAC_WARNING =
-  `This closes Steam and changes Steam's own settings for ${GAME_NAME}. Steam may undo the change when EA updates the ` +
-  "game; then this app puts it back. Turning this off puts Steam's settings back as they were.";
+const NO_STEAM = (): string => t('steam.noSteam');
+const PASTE = (): string => t('steam.paste', { game: GAME_NAME });
+const MAC_WARNING = (): string => t('steam.macWarning', { game: GAME_NAME });
 // Turning a Mac's Play off quits Steam, which in a Steam launch would end this game and cut short its Cloud sync.
-const MAC_QUIT_FIRST = 'Quit the game, then turn this off from outside Steam.';
+const MAC_QUIT_FIRST = (): string => t('steam.macQuitFirst');
 // macOS Sync: Steam's cloud rules for the game given MacOS, so that saves uploaded from here reach a Mac (steamSetup.cjs).
-const LINUX_CLOUD_WARNING = `This closes Steam and opens it again, and changes Steam's settings for ${GAME_NAME} so that Cloud saves made here reach a Mac too.`;
+const LINUX_CLOUD_WARNING = (): string => t('steam.linuxCloudWarning', { game: GAME_NAME });
 /** A Linux launch line, kept from an earlier version: what to do instead. */
-const LINUX_LINE = 'Fails in Game Mode. Turn it off, clear Launch Options, and use Compat. tool.';
-const CLOUD_STAYS =
-  'Saves made from Steam stay with Steam until Cloud saves is turned off from a game Steam started. Turn this off anyway?';
+const LINUX_LINE = (): string => t('steam.linuxLine');
+const CLOUD_STAYS = (): string => t('steam.cloudStays');
 // Play from Steam's note on a Mac while it is on: Steam refreshing Ultima V's settings undoes it, until the app puts it back.
-const MAC_NOTE = "If Steam says 'Invalid platform', open this app with Steam closed.";
+const MAC_NOTE = (): string => t('steam.macNote');
 
 /** What Steam's saved launch line was found to be, and what to do about it: the launch line's note while it is on. */
-const LINE_SAYS: Record<LineCheck['state'], string> = {
-  correct: "Steam's launch line is right: Play starts this engine.",
-  missing: 'Steam has no launch line yet: copy it, and paste it into Launch Options.',
-  'not-seen': 'Steam saves the launch line when it closes: look again after.',
-  stale: "Steam's launch line is out of date: copy this one over it.",
-  twice: "Steam's launch line is pasted twice: clear it, paste it once.",
-};
+const LINE_SAYS: Record<LineCheck['state'], string> = lazy(() => ({
+  correct: t('steam.line.correct'),
+  missing: t('steam.line.missing'),
+  'not-seen': t('steam.line.notSeen'),
+  stale: t('steam.line.stale'),
+  twice: t('steam.line.twice'),
+}));
 
 /** A line of the menu, and what choosing it does. */
 type Line = Item & { act?: () => Promise<void> };
 
 const grey = (label: string): Line => ({ label, enabled: false });
 const said = (text: string): Line[] => wrap(text).map(grey);
-const onOff = (on: boolean): string => (on ? 'On' : 'Off');
+const onOff = (on: boolean): string => t(on ? 'menu.on' : 'menu.off');
 
 /**
  * An option's line: its short name and On or Off, its full name and what it does as its note. Where it can't be
@@ -63,7 +61,7 @@ const onOff = (on: boolean): string => (on ? 'On' : 'Off');
  */
 function option(label: string, on: boolean, note: string, why: string | null, act: () => Promise<void>): Line {
   const blocked = !on && why !== null;
-  return { label: `${label}: ${onOff(on)}`, note: blocked ? why : note, enabled: !blocked, rest: blocked, act };
+  return { label: t('steam.opt', { label, v: onOff(on) }), note: blocked ? why : note, enabled: !blocked, rest: blocked, act };
 }
 
 /** A menu's lines for what stands now, drawn again from fresh state after each choice. */
@@ -105,7 +103,7 @@ async function run(g: GameCore, steam: SteamHook, title: string, build: Build): 
 function menuLines(g: GameCore, steam: SteamHook, s: SteamStatus | null, o: SteamChoices, check: LineCheck | null): Line[] {
   const say = async (text: string): Promise<void> => void (await showText(g, TITLE, wrap(text)));
   return [
-    { label: 'Back', note: '' },
+    { label: t('steam.l.back'), note: '' },
     playLine(g, steam, s, o, check, say),
     cloudLine(g, steam, s, o, say),
     syncLine(steam, s, o, say),
@@ -113,28 +111,28 @@ function menuLines(g: GameCore, steam: SteamHook, s: SteamStatus | null, o: Stea
       ? [fixCloudLine(g, steam, s, say)]
       : []),
     {
-      label: 'Copy report',
-      note: 'A plain-text report of what was found, to paste into an issue.',
+      label: t('steam.l.copyReport'),
+      note: t('steam.reportNote'),
       act: async () => {
         try {
-          await say((await steam.copyReport()) ? 'Copied. Paste it into your issue on GitHub.' : 'The report could not be made here.');
+          await say((await steam.copyReport()) ? t('steam.reportCopied') : t('steam.noReport'));
         } catch {
-          await say('The clipboard is not available here.');
+          await say(t('steam.noClipboard'));
         }
       },
     },
     {
-      label: 'Report an issue',
-      note: "The game's issues page on GitHub, in your browser.",
+      label: t('steam.l.report'),
+      note: t('steam.issuesNote'),
       act: async () => {
         steam.open(ISSUES);
-        await say(`Opened in your browser: ${ISSUES}`);
+        await say(t('steam.opened', { url: ISSUES }));
       },
     },
     {
-      label: 'Paths',
-      note: `Where the app found Steam, ${GAME_NAME} and its Steam saves.`,
-      act: async () => void (await showText(g, 'Paths', paths(s))),
+      label: t('steam.l.paths'),
+      note: t('steam.pathsNote', { game: GAME_NAME }),
+      act: async () => void (await showText(g, t('steam.l.paths'), paths(s))),
     },
   ];
 }
@@ -144,21 +142,24 @@ const drawable = (text: string): string => text.replace(/[^\x20-\x7e]/g, '?');
 
 /** What Paths shows: Steam's folder, the game's, where its Steam saves go, and this copy's launch line. */
 function paths(s: SteamStatus | null): string[] {
-  if (s === null) return wrap('What Steam has could not be read here.');
+  if (s === null) return wrap(t('steam.unread'));
   const part = (head: string, text: string): string[] => [head, ...wrap(drawable(text)), ''];
   const out: string[] = [];
-  if (s.steam === null) out.push(...part('Steam:', 'not found.'));
+  if (s.steam === null) out.push(...part('Steam:', t('steam.notFound')));
   else out.push(...part('Steam:', s.steam));
-  if (s.game === 'ok') out.push(...part(`${GAME_NAME}:`, s.where), ...part('Steam saves:', `${s.where}/${GAME_ID}-sp/<account>`));
-  else if (s.game === 'missing') out.push(...part(`${GAME_NAME}:`, `listed in ${s.where}, but its folder is not there.`));
-  else out.push(...part(`${GAME_NAME}:`, 'not installed in Steam.'));
-  out.push(`Steam account: ${s.account ? 'known' : 'not known'}`, `Started by Steam: ${s.launch ? 'yes' : 'no'}`);
-  if (s.line !== null) out.push('', ...part('Launch line:', s.line));
+  if (s.game === 'ok') out.push(...part(`${GAME_NAME}:`, s.where), ...part(t('steam.savesHead'), `${s.where}/${GAME_ID}-sp/<account>`));
+  else if (s.game === 'missing') out.push(...part(`${GAME_NAME}:`, t('steam.listedNoFolder', { where: s.where })));
+  else out.push(...part(`${GAME_NAME}:`, t('steam.notInstalled')));
+  out.push(
+    t('steam.account', { v: t(s.account ? 'steam.known' : 'steam.unknown') }),
+    t('steam.startedBy', { v: t(s.launch ? 'steam.yes' : 'steam.no') }),
+  );
+  if (s.line !== null) out.push('', ...part(t('steam.launchLineHead'), s.line));
   return out;
 }
 
 /** What Steam has could not be read: the line grey, and its note says so. */
-const UNREAD = 'What Steam has could not be read here.';
+const UNREAD = (): string => t('steam.unread');
 
 /**
  * Play from Steam's line. On a Mac it is the option itself; on Windows and Linux it opens Play from Steam's own menu
@@ -173,50 +174,51 @@ function playLine(
   say: (text: string) => Promise<void>,
 ): Line {
   if (s === null)
-    return { label: `Play from Steam: ${onOff(o.playLine || o.compatTool || o.macPlay)}`, enabled: false, rest: true, note: UNREAD };
-  const noSteam = s.steam === null ? NO_STEAM : null;
+    return {
+      label: t('steam.opt', { label: t('steam.l.play'), v: onOff(o.playLine || o.compatTool || o.macPlay) }),
+      enabled: false,
+      rest: true,
+      note: UNREAD(),
+    };
+  const noSteam = s.steam === null ? NO_STEAM() : null;
   if (s.system === 'mac') {
     const play = option(
-      'Play from Steam',
+      t('steam.l.play'),
       o.macPlay,
-      o.macPlay ? MAC_NOTE : "Play from Steam (changes Steam's settings): Play starts this engine.",
+      o.macPlay ? MAC_NOTE() : t('steam.macPlayNote'),
       noSteam,
       toggler(g, steam, s, o, 'macPlay', say),
     );
-    const held = o.macPlay && s.launch ? { enabled: false, rest: true, note: MAC_QUIT_FIRST } : {};
+    const held = o.macPlay && s.launch ? { enabled: false, rest: true, note: MAC_QUIT_FIRST() } : {};
     return { ...play, ...held };
   }
   const on = o.playLine || o.compatTool;
   const note = !on
     ? s.system === 'windows'
-      ? "Steam's Play starts this engine, by a line you paste. Choose to set it up."
-      : "Steam's Play starts this engine, by a compat. tool. Choose to set it up."
+      ? t('steam.winNote')
+      : t('steam.linuxNote')
     : o.playLine
       ? s.system === 'linux'
-        ? LINUX_LINE
+        ? LINUX_LINE()
         : lineSays(s, check)
-      : `Compat. tool on: in Steam, choose ${GAME_NAME} Enhanced Edition under Compatibility.`;
+      : t('steam.compatOn', { game: GAME_NAME });
   // Without Steam there is nothing to set up, but what is on may be turned off, and the Flatpak's AppImage is offered.
   const blocked = !on && noSteam !== null && !s.flatpak;
   return {
-    label: `Play from Steam: ${onOff(on)}`,
+    label: t('steam.opt', { label: t('steam.l.play'), v: onOff(on) }),
     note: blocked ? noSteam : note,
     enabled: !blocked,
     rest: blocked,
     act: () =>
-      run(g, steam, 'Play from Steam', (s2, o2, c2) =>
-        s2 === null ? [{ label: 'Back', note: UNREAD }] : playMenu(g, steam, s2, o2, c2, say),
+      run(g, steam, t('steam.l.play'), (s2, o2, c2) =>
+        s2 === null ? [{ label: t('steam.l.back'), note: UNREAD() }] : playMenu(g, steam, s2, o2, c2, say),
       ),
   };
 }
 
 /** How the launch line stands while it is on: known to work in a Steam launch, else what Steam has saved of it. */
 const lineSays = (s: SteamStatus, check: LineCheck | null): string =>
-  s.launch
-    ? 'Steam started this game: Play from Steam works.'
-    : check === null
-      ? "Steam's launch line can't be read here."
-      : LINE_SAYS[check.state];
+  s.launch ? t('steam.launched') : check === null ? t('steam.lineUnread') : LINE_SAYS[check.state];
 
 /**
  * Play from Steam's own menu: on Windows the launch line and its Copy; on Linux the compatibility tool, and the launch
@@ -230,52 +232,46 @@ function playMenu(
   check: LineCheck | null,
   say: (text: string) => Promise<void>,
 ): Line[] {
-  const noSteam = s.steam === null ? NO_STEAM : null;
+  const noSteam = s.steam === null ? NO_STEAM() : null;
   const cannot =
-    s.line !== null
-      ? null
-      : s.system === 'windows'
-        ? `The portable ${GAME_NAME} can't be started by Steam. Use the installed one.`
-        : `Steam can't start this copy of ${GAME_NAME}. Use the Flatpak or the AppImage.`;
-  const out: Line[] = [{ label: 'Back', note: '' }];
+    s.line !== null ? null : s.system === 'windows' ? t('steam.portable', { game: GAME_NAME }) : t('steam.cantStart', { game: GAME_NAME });
+  const out: Line[] = [{ label: t('steam.l.back'), note: '' }];
   if (s.flatpak) {
     out.push({
-      label: 'Get the AppImage',
-      note: 'The AppImage works better with Steam: its download page.',
+      label: t('steam.l.appImage'),
+      note: t('steam.appImageNote'),
       act: async () => {
         steam.open(APPIMAGE_PAGE);
-        await say(`Opened in your browser: ${APPIMAGE_PAGE}`);
+        await say(t('steam.opened', { url: APPIMAGE_PAGE }));
       },
     });
   }
   if (s.system !== 'linux') {
     out.push(
       option(
-        'Launch line',
+        t('steam.l.launchLine'),
         o.playLine,
-        o.playLine ? lineSays(s, check) : 'Steam starts this engine by a line you paste into Launch Options.',
+        o.playLine ? lineSays(s, check) : t('steam.launchLineNote'),
         noSteam ?? cannot,
         toggler(g, steam, s, o, 'playLine', say),
       ),
       o.playLine
         ? {
-            label: 'Copy launch line',
-            note: `The line to paste into ${GAME_NAME}'s Launch Options in Steam.`,
+            label: t('steam.l.copyLine'),
+            note: t('steam.copyLineNote', { game: GAME_NAME }),
             act: () => copyLine(steam, say),
           }
-        : { label: 'Copy launch line', enabled: false, rest: true, note: 'Turn the launch line on first.' },
+        : { label: t('steam.l.copyLine'), enabled: false, rest: true, note: t('steam.lineFirst') },
     );
   } else if (o.playLine) {
-    out.push(option('Launch line', true, LINUX_LINE, null, toggler(g, steam, s, o, 'playLine', say)));
+    out.push(option(t('steam.l.launchLine'), true, LINUX_LINE(), null, toggler(g, steam, s, o, 'playLine', say)));
   }
   if (s.system === 'linux') {
     out.push(
       option(
-        'Compat. tool',
+        t('steam.l.compat'),
         o.compatTool,
-        o.compatTool && check?.bothLinux
-          ? 'Unused: the launch line is on too, and Steam runs that.'
-          : `A compatibility tool, ${GAME_NAME} Enhanced Edition, chosen in Steam.`,
+        o.compatTool && check?.bothLinux ? t('steam.compatUnused') : t('steam.compatNote', { game: GAME_NAME }),
         noSteam ?? cannot,
         toggler(g, steam, s, o, 'compatTool', say),
       ),
@@ -289,10 +285,16 @@ function playMenu(
  * elsewhere that can't reach it; elsewhere the option, its note how Cloud saves made here stand (macSync.ts).
  */
 function syncLine(steam: SteamHook, s: SteamStatus | null, o: SteamChoices, say: (text: string) => Promise<void>): Line {
-  if (s?.system === 'mac') return { label: 'macOS Sync: On', enabled: false, rest: true, note: syncNote(s.sync, true) };
-  return option('macOS Sync', o.macSync, syncNote(s?.sync, o.macSync), null, async () => {
+  if (s?.system === 'mac')
+    return {
+      label: t('steam.opt', { label: t('steam.l.macSync'), v: t('menu.on') }),
+      enabled: false,
+      rest: true,
+      note: syncNote(s.sync, true),
+    };
+  return option(t('steam.l.macSync'), o.macSync, syncNote(s?.sync, o.macSync), null, async () => {
     const r = await steam.setOption('macSync', !o.macSync).catch(() => null);
-    await say(r?.message ?? "That can't be changed here.");
+    await say(r?.message ?? t('steam.cantChange'));
   });
 }
 
@@ -303,14 +305,14 @@ function syncLine(steam: SteamHook, s: SteamStatus | null, o: SteamChoices, say:
  */
 function fixCloudLine(g: GameCore, steam: SteamHook, s: SteamStatus, say: (text: string) => Promise<void>): Line {
   const sync = s.sync!;
-  if (!syncFixable(sync)) return { label: 'Fix Cloud for Mac', enabled: false, rest: true, note: fixNote(sync) };
+  if (!syncFixable(sync)) return { label: t('steam.l.fixCloud'), enabled: false, rest: true, note: fixNote(sync) };
   const restarts = sync.rules === 'needed' && sync.steamRunning;
   return {
-    label: 'Fix Cloud for Mac',
+    label: t('steam.l.fixCloud'),
     note: fixNote(sync),
     act: async () => {
-      if (restarts && !(await confirm(g, LINUX_CLOUD_WARNING))) return;
-      await say((await steam.fixCloud()) ?? "That can't be changed here.");
+      if (restarts && !(await confirm(g, LINUX_CLOUD_WARNING()))) return;
+      await say((await steam.fixCloud()) ?? t('steam.cantChange'));
     },
   };
 }
@@ -330,21 +332,21 @@ function toggler(
 ): () => Promise<void> {
   return async () => {
     const on = !o[name];
-    if (!on && o.cloudAny && !(await confirm(g, CLOUD_STAYS))) return;
-    if (name === 'macPlay' && on && !(await confirm(g, MAC_WARNING))) return;
-    if (name === 'macPlay' && !on && s.steamRunning && !(await confirm(g, 'Steam must be closed for this. Quit Steam now?'))) return;
+    if (!on && o.cloudAny && !(await confirm(g, CLOUD_STAYS()))) return;
+    if (name === 'macPlay' && on && !(await confirm(g, MAC_WARNING()))) return;
+    if (name === 'macPlay' && !on && s.steamRunning && !(await confirm(g, t('steam.quitSteam')))) return;
     // Linux: the tool also gives Steam's cloud rules MacOS where it may, with macOS Sync on, which closes Steam.
     const sync = s.sync;
     const closesSteam = name === 'compatTool' && on && o.macSync && !!sync?.canFix && sync.rules === 'needed' && sync.steamRunning;
-    if (closesSteam && !(await confirm(g, LINUX_CLOUD_WARNING))) return;
+    if (closesSteam && !(await confirm(g, LINUX_CLOUD_WARNING()))) return;
     let r;
     try {
       r = await steam.setOption(name, on);
     } catch (e) {
-      await say(`That didn't work: ${e instanceof Error ? e.message : String(e)}`);
+      await say(t('steam.failed', { err: e instanceof Error ? e.message : String(e) }));
       return;
     }
-    if (r === null) await say("That can't be changed here.");
+    if (r === null) await say(t('steam.cantChange'));
     else if (r.line) await showLine(g, steam, r.message, r.line);
     else await say(r.message);
   };
@@ -357,29 +359,30 @@ function toggler(
  * it is on for one here can't use it, and says so rather than Off.
  */
 function cloudLine(g: GameCore, steam: SteamHook, s: SteamStatus | null, o: SteamChoices, say: (text: string) => Promise<void>): Line {
-  if (s === null) return { label: `Cloud Saves: ${onOff(o.cloudAny)}`, enabled: false, rest: true, note: UNREAD };
+  if (s === null)
+    return { label: t('steam.opt', { label: t('steam.l.cloud'), v: onOff(o.cloudAny) }), enabled: false, rest: true, note: UNREAD() };
   // Unlike Play, never switched outside a Steam launch, on or off: Steam's folder is only known in one.
   const cannot = !s.launch
-    ? `Start ${GAME_NAME} from Steam to change this.`
+    ? t('steam.startFromSteam', { game: GAME_NAME })
     : s.game !== 'ok'
-      ? `${GAME_NAME}'s folder in Steam isn't there, so this can't change now.`
+      ? t('steam.noFolder', { game: GAME_NAME })
       : !s.account
-        ? "Steam didn't say which account is playing, so this can't change now."
+        ? t('steam.noAccount')
         : null;
-  const notYet = s.system === 'mac' && !o.macPlay ? "Turn Play from Steam on first: a Mac's Steam keeps these saves only then." : null;
+  const notYet = s.system === 'mac' && !o.macPlay ? t('steam.macFirst') : null;
   const on = s.launch ? o.cloud : o.cloudAny;
-  const line = option('Cloud Saves', on, 'Steam Cloud saves: saves made in Steam launches stay with Steam.', cannot ?? notYet, async () =>
+  const line = option(t('steam.l.cloud'), on, t('steam.cloudNote'), cannot ?? notYet, async () =>
     say(await switchCloud(g, steam.cloud, !o.cloud)),
   );
   const unknown = s.launch && !s.account && o.cloudAny;
   return {
     ...line,
-    ...(unknown ? { label: 'Cloud Saves: Unknown' } : {}),
+    ...(unknown ? { label: t('steam.opt', { label: t('steam.l.cloud'), v: t('steam.unknownState') }) } : {}),
     ...(cannot !== null
       ? {
           enabled: false,
           rest: true,
-          note: unknown ? "Steam didn't say which account is playing, so its Cloud saves can't be used." : cannot,
+          note: unknown ? t('steam.noAccountCloud') : cannot,
         }
       : {}),
   };
@@ -388,16 +391,16 @@ function cloudLine(g: GameCore, steam: SteamHook, s: SteamStatus | null, o: Stea
 /** The launch line put on the clipboard, and where it goes said. */
 async function copyLine(steam: SteamHook, say: (text: string) => Promise<void>): Promise<void> {
   try {
-    await say((await steam.copyLine()) ? `Copied. ${PASTE}` : `This copy of ${GAME_NAME} has no launch line for Steam.`);
+    await say((await steam.copyLine()) ? t('steam.copied', { paste: PASTE() }) : t('steam.noLine', { game: GAME_NAME }));
   } catch {
-    await say('The clipboard is not available here.');
+    await say(t('steam.noClipboard'));
   }
 }
 
 /** A launch line just turned on: what to do with it, the line itself, and Copy. */
 async function showLine(g: GameCore, steam: SteamHook, message: string, line: string): Promise<void> {
-  const items: Item[] = [...said(message), grey(''), ...said(line), grey(''), { label: 'Copy launch line' }, { label: 'OK' }];
+  const items: Item[] = [...said(message), grey(''), ...said(line), grey(''), { label: t('steam.l.copyLine') }, { label: t('steam.l.ok') }];
   const copy = items.length - 2;
-  if ((await choose(g, 'Play from Steam', items, copy)) !== copy) return;
-  await copyLine(steam, async (text) => void (await showText(g, 'Play from Steam', wrap(text))));
+  if ((await choose(g, t('steam.l.play'), items, copy)) !== copy) return;
+  await copyLine(steam, async (text) => void (await showText(g, t('steam.l.play'), wrap(text))));
 }
