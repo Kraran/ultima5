@@ -10,6 +10,7 @@
  * `protection` (D_588e) its turns; `d58a6` is the light spell's turns.
  */
 
+import { t as tx, lazy } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { SETTLEMENTS } from '../data/maps.ts';
 import { actor, actorSlots, actorTileAt, lyingAt } from './actors.ts';
@@ -166,7 +167,7 @@ async function castDirection(g: Game): Promise<number> {
   // A bumped cast (An Sanct at a chest, bumpAct.ts) is aimed where the party walked.
   let bumped = g.bumpDir;
   g.bumpDir = 0;
-  if (g.options.input === 'controller' && !bumped) borderTitle(g, 'Which way?');
+  if (g.options.input === 'controller' && !bumped) borderTitle(g, tx('magic.whichWay'));
   for (;;) {
     let k = bumped;
     if (!k) await directing(g, async () => void (k = await getChar(g)));
@@ -260,56 +261,56 @@ export async function selectSpell(g: Game, casting = false, caster = -1, mixing 
 }
 
 /** What each spell does, in the port's words (the 1988 manual's names), by spell number. */
-export const SPELL_EFFECTS = [
-  'Light',
-  'Magic missile',
-  'Awaken',
-  'Cure poison',
-  'Heal',
-  'Negate matter',
-  'Unlock',
-  'Repel undead',
-  'Wind change',
-  'Locate',
-  'Summon animal',
-  'Create food',
-  'Great light',
-  'Fire bolt',
-  'Fire field',
-  'Poison field',
-  'Sleep field',
-  'Blink',
-  'Dispel field',
-  'Protection',
-  'Energy field',
-  'Up a level',
-  'Down a level',
-  'Reveal',
-  'Insect swarm',
-  'Magic lock',
-  'Magic unlock',
-  'Great heal',
-  'Sleep',
-  'Quickness',
-  'Tremor',
-  'Confusion',
-  'Negate magic',
-  'See all',
-  'Charm',
-  'Turn to rat',
-  'Invisibility',
-  'Death bolt',
-  'Clone',
-  'View',
-  'Poison wind',
-  'Fear',
-  'Resurrect',
-  'Summon daemon',
-  'Death wind',
-  'Fire storm',
-  'Gate travel',
-  'Time stop',
-];
+export const SPELL_EFFECTS = lazy(() => [
+  tx('magic.light'),
+  tx('magic.magicMissile'),
+  tx('magic.awaken'),
+  tx('magic.curePoison'),
+  tx('magic.heal'),
+  tx('magic.negateMatter'),
+  tx('magic.unlock'),
+  tx('magic.repelUndead'),
+  tx('magic.windChange'),
+  tx('magic.locate'),
+  tx('magic.summonAnimal'),
+  tx('magic.createFood'),
+  tx('magic.greatLight'),
+  tx('magic.fireBolt'),
+  tx('magic.fireField'),
+  tx('magic.poisonField'),
+  tx('magic.sleepField'),
+  tx('magic.blink'),
+  tx('magic.dispelField'),
+  tx('magic.protection'),
+  tx('magic.energyField'),
+  tx('magic.upALevel'),
+  tx('magic.downALevel'),
+  tx('magic.reveal'),
+  tx('magic.insectSwarm'),
+  tx('magic.magicLock'),
+  tx('magic.magicUnlock'),
+  tx('magic.greatHeal'),
+  tx('magic.sleep'),
+  tx('magic.quickness'),
+  tx('magic.tremor'),
+  tx('magic.confusion'),
+  tx('magic.negateMagic'),
+  tx('magic.seeAll'),
+  tx('magic.charm'),
+  tx('magic.turnToRat'),
+  tx('magic.invisibility'),
+  tx('magic.deathBolt'),
+  tx('magic.clone'),
+  tx('magic.view'),
+  tx('magic.poisonWind'),
+  tx('magic.fear'),
+  tx('magic.resurrect'),
+  tx('magic.summonDaemon'),
+  tx('magic.deathWind'),
+  tx('magic.fireStorm'),
+  tx('magic.gateTravel'),
+  tx('magic.timeStop'),
+]);
 
 /**
  * A scroll's spell, by the letters of its syllables in the scroll table
@@ -347,9 +348,27 @@ export function scrollWords(g: Game, n: number): string {
 }
 
 /** What each potion does, by its colour's number (the port's words for the Use list), and the colour to draw its flask. */
-export const POTION_EFFECTS = ['Awaken', 'Heal', 'Cure', 'Poison', 'Sleep', 'Rat', 'Vanish', 'Reveal'];
+export const POTION_EFFECTS = lazy(() => [
+  tx('magic.awaken'),
+  tx('magic.heal'),
+  tx('magic.cure'),
+  tx('magic.poison'),
+  tx('magic.sleep'),
+  tx('magic.rat'),
+  tx('magic.vanish'),
+  tx('magic.reveal'),
+]);
 /** The same at full length, for a menu with room for it. */
-export const POTION_LONG = ['Awaken', 'Heal', 'Cure poison', 'Poison', 'Sleep', 'Turn to rat', 'Invisibility', 'See all'];
+export const POTION_LONG = lazy(() => [
+  tx('magic.awaken'),
+  tx('magic.heal'),
+  tx('magic.curePoison'),
+  tx('magic.poison'),
+  tx('magic.sleep'),
+  tx('magic.turnToRat'),
+  tx('magic.invisibility'),
+  tx('magic.seeAll'),
+]);
 export const POTION_COLOURS = [9, 14, 12, 10, 6, 13, 8, 15]; // blue, yellow, red, green, orange, purple, black, white
 
 /**
@@ -404,7 +423,7 @@ async function pickSpell(g: Game, casting: boolean, caster: number, mixing = fal
     // Low in the view, as the command menu is (menu.ts playRows).
     i = await choose(
       g,
-      'Spells',
+      tx('magic.spells'),
       items,
       lastAt >= 0
         ? lastAt
@@ -1214,7 +1233,7 @@ export function shortcutCasts(g: Game): Shortcut[] {
   const members = Array.from({ length: s.partySize }, (_, i) => s.members[i]);
   const offer = (spell: number): Shortcut | null => {
     const caster = bestCaster(g, spell);
-    return caster < 0 ? null : { spell, caster, label: `Cast (${SPELL_EFFECTS[spell]})` };
+    return caster < 0 ? null : { spell, caster, label: tx('magic.cast', { a: SPELL_EFFECTS[spell] }) };
   };
   /** Who the spell is for: the one who needs it most. */
   const worst = (pick: (m: (typeof members)[number]) => boolean, by: (m: (typeof members)[number]) => number): number => {
@@ -1272,7 +1291,7 @@ export async function castCommand(g: Game): Promise<number> {
     const casters = [...Array(s.partySize).keys()].filter((m) => isCaster(g, m));
     if (casters.length && !casters.some((m) => ready(m) > 0)) {
       const mixedHere = EVERY_SPELL.some((sp) => s.mixtures[sp] !== 0 && worksHere(g, sp) !== false);
-      if (mixedHere) g.print('Not enough mana!\n');
+      if (mixedHere) g.print(tx('magic.notEnoughMana'));
       else g.say(0x463a); // "None mixed!\n"
       g.cancelled = true;
       return 0;
@@ -1666,7 +1685,7 @@ async function mixBySpell(g: Game): Promise<void> {
     }
     g.say(0x8f72); // "How much? "
     const { amount } = await import('./menu.ts');
-    const n = await amount(g, 1, most, 1, { title: 'How many?', caption: () => `Can make ${most}` });
+    const n = await amount(g, 1, most, 1, { title: tx('magic.howMany'), caption: () => tx('magic.canMake', { a: most }) });
     if (n <= 0) {
       // None (B): said, where "How much?" was left unanswered - and nothing mixed, back to the list.
       g.say(0x94fe); // "None!"
@@ -1850,7 +1869,7 @@ export async function usePotion(g: Game, n: number): Promise<number> {
     const r = g.random(0, 0xf);
     if (r === 0) n = 4;
     else if (r === 1) n = g.random(0, 7);
-    if (n !== drunk) g.print('The potion was not what it seemed!\n');
+    if (n !== drunk) g.print(tx('magic.thePotionWasNot'));
   }
   const p = s.members[m];
   const me = g.combat[s.combatTurn];
@@ -1968,7 +1987,7 @@ export async function useShard(g: Game, n: number): Promise<void> {
   // Its Shadowlord not yet before the flame: 1988 said the shard was cast in all the same, and did nothing - the shard
   // kept, though the player read that it was gone. The port says the Flame will not take it yet (a player's report).
   if (actorTileAt(g, s.x, s.y - 1, s.level) !== 0xfc || n !== s.d58cb) {
-    g.print('\n\n...but the Flame will not take it while its Shadowlord is away. The Shard is still thine.\n');
+    g.print(tx('magic.butTheFlameWill'));
     return;
   }
   g.say(0x47fe); // "\n\n...and cast it into the Flame of "
@@ -2158,7 +2177,7 @@ async function useItem(g: Game): Promise<number> {
         // and allowed this only aboard, where it changed nothing; it could never be undone.
         if (s.hmsCapePlans & 0x80) {
           s.hmsCapePlans &= 0x7f;
-          g.print('Ship rigged for regular speed.\n');
+          g.print(tx('magic.shipRiggedForRegular'));
         } else {
           s.hmsCapePlans |= 0x80;
           g.say(0x49c2); // "Ship rigged for double speed!\n"
@@ -2185,7 +2204,7 @@ async function useItem(g: Game): Promise<number> {
         // Worn, or taken off (the port's): worn, its time shows where the date is (frame.ts showsTime).
         if (g.watchWorn)
           g.say(0x4895); // "Removed!\n"
-        else g.print('Watch worn!\n');
+        else g.print(tx('magic.watchWorn'));
         g.watchWorn = !g.watchWorn;
         drawClock(g);
         break;
@@ -2203,7 +2222,7 @@ async function useItem(g: Game): Promise<number> {
       case TORCHES: {
         // Readied, or put away (the port's): readied, one is lit whenever the party is in the dark (cmds.ts autoTorch).
         g.torchReady = !g.torchReady;
-        g.print(g.torchReady ? 'Torches\n\nTorch readied!\n' : 'Torches\n\n');
+        g.print(g.torchReady ? tx('magic.torchesTorchReadied') : tx('magic.torches'));
         if (!g.torchReady)
           g.say(0x4895); // "Removed!\n"
         else {
