@@ -678,11 +678,11 @@ export function journalTop(g: Game): JournalLine[] {
   const shardLines = [0, 1, 2].map((i): JournalLine => {
     const used = s.shadowlords[i] === 0xff;
     const held = s.shards[i] !== 0;
-    if (!used && !held) return { label: row(tx('journal.mystery2'), ''), about: tx('journal.notYetFound'), hint: SHARD_HINT };
+    if (!used && !held) return { label: row(tx('journal.mystery2'), ''), about: tx('journal.notYetFound'), hint: SHARD_HINT() };
     return {
       label: row(aspects[i], used ? tx('journal.used') : tx('journal.heldTag')),
       about: tx('journal.theShardOf', { a: aspects[i], b: used ? tx('journal.usedOnItsShadowlord') : tx('journal.held') }),
-      hint: SHARD_HINT,
+      hint: SHARD_HINT(),
     };
   });
   const shards = shardLines.filter((l) => l.about !== 'Not yet found.').length;
@@ -731,7 +731,7 @@ export function journalTop(g: Game): JournalLine[] {
     },
     {
       label: row(tx('journal.shards'), `${shards}/3`),
-      hint: SHARD_HINT,
+      hint: SHARD_HINT(),
       open: { title: tx('journal.shards'), lines: shardLines },
     },
     {

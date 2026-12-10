@@ -587,4 +587,89 @@ export const fr: Partial<Record<Key, string>> = {
   'journal.heldTag': 'en main',
   'journal.seen': 'vu',
   'journal.used': 'utilisé',
+  'jhint.onAnIsleNorth':
+    "Sur une île au nord de Moonglow, près de l'entrée de Deceit. Malifora, la gitane de Moonglow, connaît son mantra.",
+  'jhint.justWestOfCove': "Juste à l'ouest de Cove, à l'est de Britain. Greyson, à Britain, connaît son mantra.",
+  'jhint.onAnIsletJust': 'Sur un îlot juste au sud de Jhelom. Thorne, à Jhelom, connaît son mantra.',
+  'jhint.northAndALittle': "Au nord, un peu à l'est de Yew. Chamfort, à Yew, connaît son mantra : nommez-lui Jeremy.",
+  'jhint.inTheEasternDesert': "Dans le désert de l'est, au sud-est de Minoc. Rew, à Minoc, donne son mantra en rime.",
+  'jhint.southwestOfTrinsicGruman': "Au sud-ouest de Trinsic. Gruman, à Trinsic, dit son mantra aux gens d'honneur.",
+  'jhint.beyondTheMoongatesEnter':
+    "Au-delà des moongates : entrez dans l'une à minuit. Lady Janell, au Lycaeum, dit comment ; Kindor, à Skara Brae, connaît son mantra.",
+  'jhint.onTheIsleOf': "Sur l'Isle of the Avatar, au nord de Hythloth : il faut un navire. Wartow, à New Magincia, connaît son mantra.",
+  'jhint.northOfMoonglowBy': "Au nord de Moonglow, près du sanctuaire de l'Honnêteté. Malifora, à Moonglow, connaît son Mot.",
+  'jhint.northOfBritainAnnon': "Au nord de Britain. Annon, à Britain, connaît son Mot, et ne le dit qu'à qui suit la Voie.",
+  'jhint.westOfTrinsicGoeth': "À l'ouest de Trinsic. Goeth, à Jhelom, connaît son Mot, mais le dit à l'envers.",
+  'jhint.westOfMinocFelespar':
+    "À l'ouest de Minoc. Felespar, à Yew, connaît son Mot, une fois qu'on lui a dit le mot de passe de la Résistance.",
+  'jhint.justSouthOfMinoc': 'Juste au sud de Minoc, sur Lost Hope Bay. Fiona, à Minoc, connaît son Mot.',
+  'jhint.westOfBritainSindar': "À l'ouest de Britain. Sindar, à Trinsic, connaît son Mot.",
+  'jhint.atTheSoutheastCorner': "Au coin sud-est de l'Isle of the Avatar. Hassad, au palais de Blackthorn, connaît son Mot.",
+  'jhint.onAnIsleAt':
+    "Sur une île au cœur de l'Underworld, après la sortie de Shame. Des pics l'isolent : Blink (In Por) les franchit, et l'on atterrit sur l'herbe la plus lointaine dans sa ligne. Tout autour règnent des ténèbres qu'aucun groupe ne traverse sans porter l'Amulet de Lord British. Son Mot, c'est au Codex de le donner, une fois la quête de chaque sanctuaire résolue ; sa porte résiste au groupe tant que les trois Shadowlords ne sont pas détruits",
+  'jhint.undoneByTheShard':
+    "Défait par l'éclat de Falsehood à la Flamme de Truth, au Lycaeum ; Lord Shalineth y connaît son nom. L'éclat gît sous Deceit, et les jumeaux de Cove savent le chemin.",
+  'jhint.undoneByTheShard2':
+    "Défait par l'éclat de Hatred à la Flamme de Love, à Empath Abbey. Sin'Vraal, dans sa hutte à l'est, connaît son nom et le chemin par Lost Hope Bay.",
+  'jhint.undoneByTheShard3':
+    "Défait par l'éclat de Cowardice à la Flamme de Courage, à Serpent's Hold ; Lord Malone y connaît son nom, et Gardner, gardien de la Flamme, le chemin.",
+  'jhint.resistance': 'Résistance',
+  'jhint.chamfortYewSBlacksmith':
+    "Chamfort, le forgeron de Yew, le donne à qui veut aider la Résistance, mais demande d'abord qui vous envoie : le fermier qui tient un verger à Britain envoie ceux en qui il a confiance. Ses membres le demandent : Landon, Felespar, Thentis, Thrud et d'autres.",
+  'jhint.blackthornS': 'Blackthorn',
+  'jhint.flainInSkaraBrae':
+    "Flain, à Skara Brae, le donne. Elistaria, à Windemere, donne le Black Badge en échange, et les gardes de Blackthorn le demandent à qui porte l'insigne.",
+  'jhint.theThreeShardsLie':
+    "Les trois éclats gisent au fond de l'Underworld, sous un donjon. On traverse ses eaux sur un tapis volant, et là où des pics isolent une salle, le sort Blink (In Por) les franchit. Sutek, dans sa hutte, parle des éclats.",
+  'jhint.climbsMountainsOnFoot': "Gravit les montagnes à pied, et remonte par un trou au plafond d'un donjon.",
+  'jhint.lordMichaelAtEmpath': "Lord Michael, à Empath Abbey, à l'ouest de Yew, en donne un : interrogez-le sur le grappin.",
+  'jhint.outdoorsAtNightTells': 'Dehors la nuit, indique où se trouve le groupe.',
+  'jhint.davidGreyhavenSLighthouse':
+    "David, le gardien du phare de Greyhaven, en donne un ; trouvez-le de nuit. Scally, le barde de Buccaneer's Den, connaît son nom.",
+  'jhint.viewAMapOf': "View : une carte des terres alentour, ou d'un niveau de donjon. Chacune s'épuise.",
+  'jhint.soldByTheGuilds': "Vendues par les guildes, à Paws, New Magincia et Buccaneer's Den ; quelques-unes sont cachées en ville.",
+  'jhint.igniteLightInA': 'Ignite : de la lumière dans un donjon ou la nuit. Chacune se consume.',
+  'jhint.jimmyALockedDoor': "Jimmy : force une porte ou un coffre verrouillé, ou les fers d'un prisonnier. Une clé peut casser.",
+  'jhint.soldByTheGuilds2': "Vendues par les guildes, à Paws, New Magincia et Buccaneer's Den. Jeremy, le cuisinier de Yew, en a.",
+  'jhint.openAMagicallyLocked': "Ouvre une porte scellée par magie. Chacune s'épuise.",
+  'jhint.kristiTheCookAt': "Kristi, la cuisinière de Serpent's Hold, en vend ; elle dit que l'armurier de Minoc les a faites.",
+  'jhint.fliesOverWaterAnd': "Vole au-dessus de l'eau, et sert de canot si le navire coule.",
+  'jhint.lordBritishKeptIt':
+    "Lord British le gardait dans sa chambre privée, en haut de son château, derrière un verrou magique. Son garde descend à une heure de l'après-midi et à onze heures du soir. Bandaii, à Paws, en parle.",
+  'jhint.outdoorsAtNightShows': 'Dehors la nuit, montre les lunes et les planètes.',
+  'jhint.lordSeggallionAtFarthing': 'Lord Seggallion, à Farthing, le fort du lointain sud, la donne à qui connaît les vertus.',
+  'jhint.tellsTheTime': "Donne l'heure.",
+  'jhint.thePartySetOut': 'Le groupe est parti avec.',
+  'jhint.elistariaAtWindemereThe':
+    'Elistaria, à Windemere, le fort du lointain nord-est, le donne contre le mot de passe de Blackthorn. Flain, à Skara Brae, connaît le mot.',
+  'jhint.inADreamA': 'En rêve, une boîte en santal, précieuse pour Lord British : il en aura besoin à la fin.',
+  'jhint.playTheHarpsichordIn': "Jouez du clavecin dans la chambre de Lord British. Apprenez l'air à Greyhaven.",
+  'jhint.riseByNightOver': 'Se lèvent la nuit au-dessus des moonstones enterrées ; leur destination tourne avec les lunes.',
+  'jhint.byNightOnOpen':
+    'La nuit, en terrain découvert là où la carte en tissu marque une moongate. Lady Janell, au Lycaeum, parle de celle de minuit.',
+  'jhint.eachLiesBuriedUnder':
+    "Chacune est enterrée sous sa moongate. Goeth, à Jhelom, dit comment : fouillez là où une porte s'est enfoncée, de jour.",
+  'jhint.wornItWardsOff': 'Portée, elle protège des sorts ennemis.',
+  'jhint.inBlackthornSPalace':
+    "Au palais de Blackthorn, derrière une porte scellée par magie au dernier étage, parmi des gargouilles qui se divisent quand on les frappe. Portez le Black Badge et donnez le mot de passe aux gardes, ou soyez mené devant Blackthorn ; aucun sort n'y fonctionne, alors apportez des skull keys. Portée, elle protège des sorts ennemis.",
+  'jhint.wornItKeepsA': 'Portée, elle garde une lumière dans les ténèbres de Doom.',
+  'jhint.inTheUnderworldAmong':
+    "Dans l'Underworld, parmi les tombes de guerriers tombés, sous Destard. Portée, elle garde une lumière dans les ténèbres de Doom.",
+  'jhint.usedItDissolvesForce': 'Utilisé, il dissout les champs de force.',
+  'jhint.inStonegateTheShadowlords':
+    'À Stonegate, la forteresse des Shadowlords au nord de Cove, parmi des montagnes que gravit un grappin. Utilisé, il dissout les champs de force.',
+  'jhint.theFinestArmourIn': 'La meilleure armure. Dans Doom, aucune autre ne protège.',
+  'jhint.inTheUnderworldA':
+    "Dans l'Underworld, à quelques pas au nord-ouest de la descente de Hythloth. Six armures et six épées gisent au même endroit : fouillez-le encore et encore.",
+  'jhint.theFinestBladeIt': 'La meilleure lame. Elle inflige tous ses dégâts aux morts-vivants.',
+  'jhint.usedTheyRigEvery': 'Utilisés, ils gréent chaque navire pour une vitesse double ; utilisés de nouveau, pour la vitesse normale.',
+  'jhint.inEastBritannyAt': 'À East Britanny, au bord nord de la ville.',
+  'jhint.itAlwaysHitsBut': 'Elle touche toujours, mais elle charme qui la manie.',
+  'jhint.onAnUpperFloor': 'À un étage du palais de Blackthorn, au nord-ouest.',
+  'jhint.itAlwaysHitsAnd': 'Elle touche toujours, et ne blesse personne.',
+  'jhint.itAlwaysHitsAnd2': 'Elle touche toujours, et ne blesse personne. Un marchand la paie bien.',
+  'jhint.onAnUpperFloor2': 'À un étage du palais de Blackthorn, au nord-est.',
+  'jhint.wornAsAnAmulet': "Se porte comme une amulette. Il n'a aucun pouvoir.",
+  'jhint.wornAsAnAmulet2': "Se porte comme une amulette. Il n'a aucun pouvoir, mais le trouver fut une bonne action.",
+  'jhint.inCoveAtThe': 'À Cove, au bord nord de la ville.',
 };

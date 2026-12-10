@@ -574,6 +574,88 @@ export const en = {
   'journal.heldTag': 'held',
   'journal.seen': 'seen',
   'journal.used': 'used',
+  'jhint.onAnIsleNorth': "On an isle north of Moonglow, by Deceit's mouth. Malifora, Moonglow's gypsy, knows its mantra.",
+  'jhint.justWestOfCove': 'Just west of Cove, east of Britain. Greyson in Britain knows its mantra.',
+  'jhint.onAnIsletJust': 'On an islet just south of Jhelom. Thorne in Jhelom knows its mantra.',
+  'jhint.northAndALittle': 'North and a little east of Yew. Chamfort in Yew knows its mantra: name Jeremy to him.',
+  'jhint.inTheEasternDesert': 'In the eastern desert, southeast of Minoc. Rew in Minoc gives its mantra in a rhyme.',
+  'jhint.southwestOfTrinsicGruman': 'Southwest of Trinsic. Gruman in Trinsic tells its mantra to the honourable.',
+  'jhint.beyondTheMoongatesEnter':
+    'Beyond the moongates: enter one at midnight. Lady Janell at the Lycaeum tells how; Kindor in Skara Brae knows its mantra.',
+  'jhint.onTheIsleOf': 'On the Isle of the Avatar, north of Hythloth: a ship is needed. Wartow in New Magincia knows its mantra.',
+  'jhint.northOfMoonglowBy': 'North of Moonglow, by the Shrine of Honesty. Malifora in Moonglow knows its Word.',
+  'jhint.northOfBritainAnnon': 'North of Britain. Annon in Britain knows its Word, and tells it only to one who walks the Path.',
+  'jhint.westOfTrinsicGoeth': 'West of Trinsic. Goeth in Jhelom knows its Word, though he says it backwards.',
+  'jhint.westOfMinocFelespar': "West of Minoc. Felespar in Yew knows its Word, once told the Resistance's password.",
+  'jhint.justSouthOfMinoc': 'Just south of Minoc, on Lost Hope Bay. Fiona in Minoc knows its Word.',
+  'jhint.westOfBritainSindar': 'West of Britain. Sindar in Trinsic knows its Word.',
+  'jhint.atTheSoutheastCorner': "At the southeast corner of the Isle of the Avatar. Hassad in Blackthorn's palace knows its Word.",
+  'jhint.onAnIsleAt':
+    "On an isle at the heart of the Underworld, beyond Shame's egress. Peaks wall it off: Blink (In Por) crosses them, landing on the farthest grass in its line. Round it lies a darkness no party can walk without Lord British's Amulet worn. Its Word is the Codex's to give, once every shrine's quest is answered; its gate holds against the party until all three Shadowlords are destroyed",
+  'jhint.undoneByTheShard':
+    'Undone by the Shard of Falsehood at the Flame of Truth, in the Lycaeum; Lord Shalineth there knows its name. The shard lies below Deceit, and the twins in Cove know the way.',
+  'jhint.undoneByTheShard2':
+    "Undone by the Shard of Hatred at the Flame of Love, in Empath Abbey. Sin'Vraal, in his hut in the east, knows its name and the way in by Lost Hope Bay.",
+  'jhint.undoneByTheShard3':
+    "Undone by the Shard of Cowardice at the Flame of Courage, in Serpent's Hold; Lord Malone there knows its name, and Gardner, keeper of the Flame, the way.",
+  'jhint.resistance': 'Resistance',
+  'jhint.chamfortYewSBlacksmith':
+    "Chamfort, Yew's blacksmith, gives it to one who would aid the Resistance, but first asks who sent thee: the farmer who keeps an orchard in Britain sends those he trusts. Its members ask it: Landon, Felespar, Thentis, Thrud and others.",
+  'jhint.blackthornS': "Blackthorn's",
+  'jhint.flainInSkaraBrae':
+    "Flain in Skara Brae gives it. Elistaria at Windemere gives the Black Badge for it, and Blackthorn's guards ask it of one who wears the badge.",
+  'jhint.theThreeShardsLie':
+    'The three shards lie deep in the Underworld, down from a dungeon. Its waters are crossed on a magic carpet, and where peaks wall a chamber off, the Blink spell (In Por) crosses them. Sutek, in his hut, tells of the shards.',
+  'jhint.climbsMountainsOnFoot': 'Climbs mountains on foot, and up through a hole in a dungeon ceiling.',
+  'jhint.lordMichaelAtEmpath': 'Lord Michael at Empath Abbey, west of Yew, gives one: ask him of the grapple.',
+  'jhint.outdoorsAtNightTells': 'Outdoors at night, tells where the party is.',
+  'jhint.davidGreyhavenSLighthouse':
+    "David, Greyhaven's lighthouse keeper, gives one; find him by night. Scally, the bard in Buccaneer's Den, knows its name.",
+  'jhint.viewAMapOf': 'View: a map of the land about, or of a dungeon level. Each is spent.',
+  'jhint.soldByTheGuilds': "Sold by the guilds, in Paws, New Magincia and Buccaneer's Den; a few lie hidden in towns.",
+  'jhint.igniteLightInA': 'Ignite: light in a dungeon or the night. Each burns out.',
+  'jhint.jimmyALockedDoor': "Jimmy a locked door or chest, or a prisoner's stocks. A key may break.",
+  'jhint.soldByTheGuilds2': "Sold by the guilds, in Paws, New Magincia and Buccaneer's Den. Jeremy, the chef in Yew, has some.",
+  'jhint.openAMagicallyLocked': 'Open a magically locked door. Each is spent.',
+  'jhint.kristiTheCookAt': "Kristi, the cook at Serpent's Hold, sells them; she says Minoc's armourer made them.",
+  'jhint.fliesOverWaterAnd': 'Flies over water, and serves as a lifeboat if the ship sinks.',
+  'jhint.lordBritishKeptIt':
+    'Lord British kept it in his private chamber, atop his castle, behind a magic lock. Its guard goes below at one in the afternoon and at eleven at night. Bandaii in Paws tells of it.',
+  'jhint.outdoorsAtNightShows': 'Outdoors at night, shows the moons and the planets.',
+  'jhint.lordSeggallionAtFarthing': 'Lord Seggallion at Farthing, the keep in the far south, gives it to one who knows the virtues.',
+  'jhint.tellsTheTime': 'Tells the time.',
+  'jhint.thePartySetOut': 'The party set out with it.',
+  'jhint.elistariaAtWindemereThe':
+    "Elistaria at Windemere, the keep in the far northeast, gives it for Blackthorn's password. Flain in Skara Brae knows the word.",
+  'jhint.inADreamA': 'In a dream, a sandalwood box, precious to Lord British: he will need it at the last.',
+  'jhint.playTheHarpsichordIn': "Play the harpsichord in Lord British's chamber. Learn the tune in Greyhaven.",
+  'jhint.riseByNightOver': 'Rise by night over buried moonstones; where each leads turns with the moons.',
+  'jhint.byNightOnOpen':
+    'By night, on open ground where the cloth map marks a moongate. Lady Janell at the Lycaeum tells of the one at midnight.',
+  'jhint.eachLiesBuriedUnder': 'Each lies buried under its moongate. Goeth in Jhelom tells how: search where a gate sank, by day.',
+  'jhint.wornItWardsOff': 'Worn, it wards off enemy spells.',
+  'jhint.inBlackthornSPalace':
+    "In Blackthorn's palace, behind a magically locked door on its top floor, among gargoyles that split when struck. Wear the Black Badge and give its guards the password, or be taken before Blackthorn; no spell works within, so bring skull keys. Worn, it wards off enemy spells.",
+  'jhint.wornItKeepsA': 'Worn, it keeps a light in the darkness of Doom.',
+  'jhint.inTheUnderworldAmong':
+    'In the Underworld, among the graves of fallen warriors below Destard. Worn, it keeps a light in the darkness of Doom.',
+  'jhint.usedItDissolvesForce': 'Used, it dissolves force fields.',
+  'jhint.inStonegateTheShadowlords':
+    "In Stonegate, the Shadowlords' fortress north of Cove, among mountains a grapple climbs. Used, it dissolves force fields.",
+  'jhint.theFinestArmourIn': 'The finest armour. In Doom, no other guards.',
+  'jhint.inTheUnderworldA':
+    "In the Underworld, a few steps northwest of Hythloth's way down. Six suits and six swords lie at one spot: search it again and again.",
+  'jhint.theFinestBladeIt': 'The finest blade. It does undead full harm.',
+  'jhint.usedTheyRigEvery': 'Used, they rig every ship for double speed; used again, for regular speed.',
+  'jhint.inEastBritannyAt': 'In East Britanny, at the northern edge of the town.',
+  'jhint.itAlwaysHitsBut': 'It always hits, but it charms its wielder.',
+  'jhint.onAnUpperFloor': "On an upper floor of Blackthorn's palace, in its northwest.",
+  'jhint.itAlwaysHitsAnd': 'It always hits, and harms no one.',
+  'jhint.itAlwaysHitsAnd2': 'It always hits, and harms no one. A dealer pays well for it.',
+  'jhint.onAnUpperFloor2': "On an upper floor of Blackthorn's palace, in its northeast.",
+  'jhint.wornAsAnAmulet': 'Worn as an amulet. It holds no power.',
+  'jhint.wornAsAnAmulet2': 'Worn as an amulet. It holds no power, but finding it was a good deed.',
+  'jhint.inCoveAtThe': 'In Cove, at the northern edge of the town.',
 } as const;
 
 export type Key = keyof typeof en;
