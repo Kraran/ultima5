@@ -6,6 +6,7 @@
  * workings, so that a game on this engine with other commands brings its own offers.
  */
 
+import { t as tx, lazy } from '../i18n/index.ts';
 import { landNearby, talkingHorseBeside } from './cmds.ts';
 import { actor, actorTileAt, party } from './actors.ts';
 import { foesAbout } from './bumpAct.ts';
@@ -155,7 +156,10 @@ function attackItem(g: Game): Item {
   const empty =
     s.mapId > 0x7f && s.combatTurn < 0x20 && g.combat[s.combatTurn].flags & CF.Player ? unloaded(g, g.combat[s.combatTurn].who) : null;
   const arm = readied(g);
-  return { label: empty ? `Attack (${empty.toLowerCase()})` : arm ? `Attack (${arm.name})` : 'Attack', key: c('A') };
+  return {
+    label: empty ? tx('offers.attack', { a: empty.toLowerCase() }) : arm ? tx('offers.attack', { a: arm.name }) : tx('offers.attack2'),
+    key: c('A'),
+  };
 }
 
 /** What the surroundings call for, first. */
@@ -164,7 +168,7 @@ export function contextual(g: Game): Item[] {
   const out: Item[] = [];
   const where = g.commandPrompt;
   // Beside a harpsichord, on any side: its keyboard (harpsichord.ts), the notes a controller has no number keys for.
-  if (where === 'town' && besideHarpsichord(g)) out.push({ label: 'Play', key: HARPSICHORD });
+  if (where === 'town' && besideHarpsichord(g)) out.push({ label: tx('offers.play'), key: HARPSICHORD });
   const near = around(g);
   const foeNear = (): boolean =>
     near
@@ -178,32 +182,33 @@ export function contextual(g: Game): Item[] {
         const t = actorTileAt(g, x, y, s.level);
         return (t >= 0x80 && t !== 0xfc) || (t & 0xfc) === 0x2c;
       });
-  if (where === 'outdoors' && ENTRANCES.includes(tileAt(g, s.x, s.y))) out.push({ label: 'Enter', key: c('E') });
+  if (where === 'outdoors' && ENTRANCES.includes(tileAt(g, s.x, s.y))) out.push({ label: tx('offers.enter'), key: c('E') });
   // A horse is boarded where it is bought, in a towne's stable, and left at a towne's door: Board and X-it
   // are for towne and country both.
   if (where === 'outdoors' || where === 'town') {
     const under = actorTileAt(g, s.x, s.y, s.level);
     // Board also beside Smith, who will not be ridden: "Nay!" (cmds.ts talkingHorseBeside).
-    if (canBoard(g, under) || (where === 'town' && talkingHorseBeside(g))) out.push({ label: 'Board', key: c('B') });
+    if (canBoard(g, under) || (where === 'town' && talkingHorseBeside(g))) out.push({ label: tx('offers.board'), key: c('B') });
     if (where === 'outdoors' && (s.partyTile & 0xf8) === 0x20) out.push(...shipLines(g));
     else if (s.partyTile !== A.Avatar) out.push({ label: 'X-it', key: c('X') });
   }
   if (where === 'outdoors') {
     if (foeNear()) out.push(attackItem(g));
-    if ((s.partyTile & 0xf8) === 0x20) out.push({ label: 'Fire cannons', key: c('F') });
-    if (s.grapple !== 0 && near.some(([x, y]) => tileAt(g, x, y) === 0xc)) out.push({ label: 'Klimb', key: c('K') });
+    if ((s.partyTile & 0xf8) === 0x20) out.push({ label: tx('offers.fireCannons'), key: c('F') });
+    if (s.grapple !== 0 && near.some(([x, y]) => tileAt(g, x, y) === 0xc)) out.push({ label: tx('offers.klimb'), key: c('K') });
   } else if (where === 'town') {
     // Whoever Talk would reach (targets.ts talkOffer): beside the party, or across a counter - as the list below has it.
-    if (talkOffer(g) === 'show') out.push({ label: 'Talk', key: c('T') });
+    if (talkOffer(g) === 'show') out.push({ label: tx('offers.talk'), key: c('T') });
     const doors = near.map(([x, y]) => tileAt(g, x, y));
-    if (doors.some((t) => t >= 0xb8 && t <= 0xbb)) out.push({ label: 'Open', key: c('O') });
-    if (doors.some((t) => t === 0xb9 || t === 0xbb)) out.push({ label: 'Jimmy', key: c('J'), enabled: s.keys !== 0 });
+    if (doors.some((t) => t >= 0xb8 && t <= 0xbb)) out.push({ label: tx('offers.open'), key: c('O') });
+    if (doors.some((t) => t === 0xb9 || t === 0xbb)) out.push({ label: tx('offers.jimmy'), key: c('J'), enabled: s.keys !== 0 });
     // Furniture beside the party that moves (targets.ts pushOffer): Push, for what a bump does not reach - a chair, or
     // a barrel a bump only searches.
-    if (pushOffer(g) === 'show') out.push({ label: 'Push', key: c('P') });
+    if (pushOffer(g) === 'show') out.push({ label: tx('offers.push'), key: c('P') });
     const here = tileAt(g, s.x, s.y);
-    if (here === T.LadderUp || here === T.LadderDown || here === 0xc8 || here === 0xc9) out.push({ label: 'Klimb', key: c('K') });
-    if (here === T.Bed) out.push({ label: 'Sleep', key: c('H') });
+    if (here === T.LadderUp || here === T.LadderDown || here === 0xc8 || here === 0xc9)
+      out.push({ label: tx('offers.klimb'), key: c('K') });
+    if (here === T.Bed) out.push({ label: tx('offers.sleep'), key: c('H') });
   } else if (where === 'dungeon') {
     const cell = s.dungeon[s.level * 0x40 + s.y * 8 + s.x];
     const kind = cell & 0xf0;
@@ -212,33 +217,33 @@ export function contextual(g: Game): Item[] {
     if (actor(g, 1).x === ax && actor(g, 1).y === ay) out.push(attackItem(g));
     // Klimb: a ladder or a pit, or a hole above - grey without the grapple to go up it.
     const klimb = klimbOffer(g);
-    if (klimb !== 'hide') out.push({ label: 'Klimb', key: c('K'), enabled: klimb === 'show' });
+    if (klimb !== 'hide') out.push({ label: tx('offers.klimb'), key: c('K'), enabled: klimb === 'show' });
     // A sign on the wall ahead, read again in the log (the port's): its runes dissolve there as anywhere.
-    if (signAhead(g) >= 0) out.push({ label: 'Read sign', key: READ_SIGN });
+    if (signAhead(g) >= 0) out.push({ label: tx('offers.readSign'), key: READ_SIGN });
     if (kind === 0x40) {
-      out.push({ label: 'Open chest', key: c('O') });
-      out.push({ label: 'Jimmy chest', key: c('J'), enabled: s.keys !== 0 });
+      out.push({ label: tx('offers.openChest'), key: c('O') });
+      out.push({ label: tx('offers.jimmyChest'), key: c('J'), enabled: s.keys !== 0 });
     }
-    if (kind === 0x70) out.push({ label: 'Get', key: c('G') });
+    if (kind === 0x70) out.push({ label: tx('offers.get'), key: c('G') });
     // A fountain here or ahead (the port's): Look's drink, its way given - grey in the dark, where Look sees nothing.
     const ahead = s.dungeon[s.level * 0x40 + ay * 8 + ax] & 0xf0;
     const lit = s.d58a6 !== 0 || s.d58a7 !== 0;
-    if (kind === 0x50 || ahead === 0x50) out.push({ label: 'Drink', key: DRINK, enabled: lit });
+    if (kind === 0x50 || ahead === 0x50) out.push({ label: tx('offers.drink'), key: DRINK, enabled: lit });
     // In the dark, a torch to light comes first - after a foe ahead to strike - so that A twice is not Klimb and out of
     // the dungeon just entered (the port's); with none to light, grey at the foot.
     if (!lit) {
-      const torch = { label: 'Ignite torch', key: c('I'), enabled: s.torches !== 0 };
+      const torch = { label: tx('offers.igniteTorch'), key: c('I'), enabled: s.torches !== 0 };
       if (s.torches !== 0) out.splice(out[0]?.key === attackItem(g).key ? 1 : 0, 0, torch);
       else out.push(torch);
     }
   } else if (where === 'combat') {
     out.push(attackItem(g));
     // Switch Weapon (the port's): the member's melee arms and their ranged, one for the other (switchWeapon.ts).
-    if (g.combat[s.combatTurn]?.flags & CF.Player) out.push({ label: 'Switch Weapon', key: c('W') });
+    if (g.combat[s.combatTurn]?.flags & CF.Player) out.push({ label: tx('offers.switchWeapon'), key: c('W') });
     // A room's trigger square beside the member - a wall that opens a secret way - or furniture that moves: Push, at
     // the head of the menu once no foe stands, after the arms while one does (targets.ts pushOffer).
     if (g.combat[s.combatTurn]?.flags & CF.Player && pushOffer(g) === 'show') {
-      const push = { label: 'Push', key: c('P') };
+      const push = { label: tx('offers.push'), key: c('P') };
       if (foesAbout(g, 'combat')) out.push(push);
       else out.unshift(push);
     }
@@ -246,13 +251,13 @@ export function contextual(g: Game): Item[] {
     const who = turnMember(g);
     const last = g.lastSpell.get(who);
     if (last !== undefined && s.mixtures[last] !== 0 && !shortcutCasts(g).some((r) => r.spell === last))
-      out.push({ label: `Cast (${SPELL_EFFECTS[last]})`, key: 0x100 + 7 });
+      out.push({ label: tx('offers.cast', { a: SPELL_EFFECTS[last] }), key: 0x100 + 7 });
     // Solo Mode (solo.ts), a controller's: the member whose turn it is the only one to move; Cancel Solo once it is on.
     if (g.options.input === 'controller' && who >= 0)
-      out.push(s.activeMember === 0xff ? { label: 'Solo Mode', key: SOLO } : { label: 'Cancel Solo', key: SOLO_OFF });
+      out.push(s.activeMember === 0xff ? { label: tx('offers.soloMode'), key: SOLO } : { label: tx('offers.cancelSolo'), key: SOLO_OFF });
   }
   // A camp that would be a rest, with someone it would heal: it leads the rest of the menu (targets.ts campWanted).
-  if ((where === 'outdoors' || where === 'dungeon') && campWanted(g)) out.push({ label: 'Camp', key: c('H') });
+  if ((where === 'outdoors' || where === 'dungeon') && campWanted(g)) out.push({ label: tx('offers.camp'), key: c('H') });
   // The spells the moment calls for, cast without further asking: a heal, a cure, a light in the dark - each its own
   // line. After what the place itself offers - a towne underfoot is entered, a townsman at hand is spoken to -
   // since those are why the party came here, and the wound will keep.
@@ -266,15 +271,15 @@ export function contextual(g: Game): Item[] {
   // with a nick - puts Search at the head of the menu: a small hint (the port's), where 1988 left it to searching
   // everything.
   if ((where === 'town' || where === 'outdoors') && (somethingBeside(g) || somethingUnderfoot(g)))
-    out.unshift({ label: 'Search', key: c('S') });
+    out.unshift({ label: tx('offers.search'), key: c('S') });
   // A fight won is left from the head of the menu: the field stays the party's until then, for its chests.
   // Not where the field cannot be left (Doom's last room): there it would only say so.
   if (where === 'combat' && fieldWon(g) && !(s.combatFlags & 0x80)) {
     // Loot and Leave (loot.ts) above it, while there is something on the field to take and someone to take it: the
     // bar starts on what a won field is most often left by. Where no one can (all asleep), it waits greyed under it.
     const loot = lootOffer(g);
-    const leave = { label: 'Leave combat', key: K.Escape };
-    const take = { label: 'Loot and Leave', key: LOOT, enabled: loot === 'show' };
+    const leave = { label: tx('offers.leaveCombat'), key: K.Escape };
+    const take = { label: tx('offers.lootAndLeave'), key: LOOT, enabled: loot === 'show' };
     out.unshift(...(loot === 'show' ? [take, leave] : loot === 'grey' ? [leave, take] : [leave]));
   }
   return out;
@@ -290,11 +295,11 @@ export function contextual(g: Game): Item[] {
 function shipLines(g: Game): Item[] {
   const s = g.s;
   const up = (s.partyTile & 0xfc) === 0x20;
-  const out: Item[] = [{ label: up ? 'Furl sails' : 'Hoist sails', key: c('Y') }];
+  const out: Item[] = [{ label: up ? tx('offers.furlSails') : tx('offers.hoistSails'), key: c('Y') }];
   if (landNearby(g)) return [...out, { label: 'X-it', key: c('X'), enabled: !up }];
   const skiffs = party(g).b7;
-  out.push({ label: `Launch skiff (x${skiffs})`, key: c('X'), enabled: !up && skiffs !== 0 });
-  if (s.carpets !== 0) out.push({ label: 'Take carpet', key: XIT_CARPET, enabled: !up });
+  out.push({ label: tx('offers.launchSkiffX', { a: skiffs }), key: c('X'), enabled: !up && skiffs !== 0 });
+  if (s.carpets !== 0) out.push({ label: tx('offers.takeCarpet'), key: XIT_CARPET, enabled: !up });
   return out;
 }
 
@@ -318,45 +323,45 @@ function everything(g: Game): Item[] {
   const creature = combat && s.combatTurn < 0x20 && turnMember(g) < 0;
   const member = (o: Offer): Offer => (creature ? 'hide' : o);
   const list: Item[] = [
-    ...offered({ label: 'Look', key: c('L') }, only(!combat)),
+    ...offered({ label: tx('offers.look'), key: c('L') }, only(!combat)),
     // The Enhanced dungeon's two layouts, the first-person view large and the map beside it or the other way round.
-    ...offered({ label: 'Change View', key: DUNGEON_VIEW }, only(!combat && dungeonViews(g))),
-    ...offered({ label: 'Search', key: c('S') }, member(searchOffer(g))),
-    ...offered({ label: 'Get', key: c('G') }, member(getOffer(g))),
-    ...offered({ label: 'Steal', key: STEAL }, member(stealOffer(g))),
-    ...offered({ label: 'Cast', key: c('C') }, member(has(s.mixtures.some((n) => n !== 0)))),
-    ...offered({ label: 'Use item', key: c('U') }, member(only(nextHeld(g, -1, USE_ITEMS, useCounts(g), 0xff) !== -1))),
-    ...offered({ label: 'Ready', key: c('R') }, member('show')),
-    { label: 'Ztats', key: c('Z') },
-    ...offered({ label: 'Mix reagents', key: c('M') }, combat ? 'hide' : has(s.reagents.some((r) => r !== 0))),
-    ...offered({ label: 'Talk', key: c('T') }, talkOffer(g)),
-    ...offered({ label: 'Open', key: c('O') }, member(openOffer(g))),
-    ...offered({ label: 'Steal from chest', key: STEAL_CHEST }, member(stealChestOffer(g))),
-    ...offered({ label: 'Jimmy', key: c('J') }, member(jimmyOffer(g))),
-    ...offered({ label: 'Push', key: c('P') }, pushOffer(g)),
-    ...offered({ label: 'Klimb', key: c('K') }, klimbOffer(g)),
+    ...offered({ label: tx('offers.changeView'), key: DUNGEON_VIEW }, only(!combat && dungeonViews(g))),
+    ...offered({ label: tx('offers.search'), key: c('S') }, member(searchOffer(g))),
+    ...offered({ label: tx('offers.get'), key: c('G') }, member(getOffer(g))),
+    ...offered({ label: tx('offers.steal'), key: STEAL }, member(stealOffer(g))),
+    ...offered({ label: tx('offers.cast2'), key: c('C') }, member(has(s.mixtures.some((n) => n !== 0)))),
+    ...offered({ label: tx('offers.useItem'), key: c('U') }, member(only(nextHeld(g, -1, USE_ITEMS, useCounts(g), 0xff) !== -1))),
+    ...offered({ label: tx('offers.ready'), key: c('R') }, member('show')),
+    { label: tx('offers.ztats'), key: c('Z') },
+    ...offered({ label: tx('offers.mixReagents'), key: c('M') }, combat ? 'hide' : has(s.reagents.some((r) => r !== 0))),
+    ...offered({ label: tx('offers.talk'), key: c('T') }, talkOffer(g)),
+    ...offered({ label: tx('offers.open'), key: c('O') }, member(openOffer(g))),
+    ...offered({ label: tx('offers.stealFromChest'), key: STEAL_CHEST }, member(stealChestOffer(g))),
+    ...offered({ label: tx('offers.jimmy'), key: c('J') }, member(jimmyOffer(g))),
+    ...offered({ label: tx('offers.push'), key: c('P') }, pushOffer(g)),
+    ...offered({ label: tx('offers.klimb'), key: c('K') }, klimbOffer(g)),
     ...offered(attackItem(g), attackOffer(g)),
     ...offered({ label: holeUpLabel(g), key: c('H') }, holeUpOffer(g)),
     // Off a bed in a towne, the hours passed standing (the port's, cmds.ts waitInTown), where Hole up is "Only in bed!".
-    ...offered({ label: 'Wait', key: WAIT }, only(where === 'town' && tileAt(g, s.x, s.y) !== T.Bed)),
-    ...offered({ label: 'Ignite torch', key: c('I') }, combat ? 'hide' : has(s.torches !== 0)),
-    ...offered({ label: 'View a gem', key: c('V') }, combat ? 'hide' : has(s.gems !== 0)),
-    ...offered({ label: 'Yell', key: c('Y') }, yellOffer(g)),
-    ...offered({ label: 'Enter', key: c('E') }, only(outdoors && ENTRANCES.includes(tileAt(g, s.x, s.y)))),
+    ...offered({ label: tx('offers.wait'), key: WAIT }, only(where === 'town' && tileAt(g, s.x, s.y) !== T.Bed)),
+    ...offered({ label: tx('offers.igniteTorch'), key: c('I') }, combat ? 'hide' : has(s.torches !== 0)),
+    ...offered({ label: tx('offers.viewAGem'), key: c('V') }, combat ? 'hide' : has(s.gems !== 0)),
+    ...offered({ label: tx('offers.yell'), key: c('Y') }, yellOffer(g)),
+    ...offered({ label: tx('offers.enter'), key: c('E') }, only(outdoors && ENTRANCES.includes(tileAt(g, s.x, s.y)))),
     ...offered(
-      { label: 'Board', key: c('B') },
+      { label: tx('offers.board'), key: c('B') },
       only((outdoors || where === 'town') && (canBoard(g, under) || (where === 'town' && talkingHorseBeside(g)))),
     ),
     ...offered({ label: 'X-it', key: c('X') }, only((outdoors || where === 'town') && !onFoot)),
-    ...offered({ label: 'Fire', key: c('F') }, fireOffer(g)),
+    ...offered({ label: tx('offers.fire'), key: c('F') }, fireOffer(g)),
   ];
   // Only what the buttons and the Pause menu do not already do (the ultima3 port's): B passes, Start and Escape open
   // the Pause menu, and saving, quitting, Auto combat and the party's order (New order) are there. The journal and the
   // map are here alone.
-  list.push({ label: 'Journal', key: 0x100 + 2 });
+  list.push({ label: tx('offers.journal'), key: 0x100 + 2 });
   // Map: the maps' page; in the Enhanced dungeon a look at the whole level while the first-person view is the large
   // one - with the level's map large already, the maps' page, its levels to step through (issue #97's).
-  if (!combat) list.push({ label: 'Map', key: 0x100 + 3 });
+  if (!combat) list.push({ label: tx('offers.map'), key: 0x100 + 3 });
   return list;
 }
 
@@ -400,11 +405,11 @@ function switchDungeonView(g: Game): void {
 export function plainName(g: Game, label: string): string {
   const aboard = g.s.partyTile >= 0x20 && g.s.partyTile < 0x2c; // a frigate or a skiff, rather than a horse or a carpet
   const plain: Record<string, string> = {
-    Klimb: 'Climb',
-    Ztats: 'Stats',
-    Jimmy: 'Pick lock',
-    'Jimmy chest': 'Pick chest lock',
-    'X-it': aboard ? 'Disembark' : 'Dismount',
+    Klimb: tx('offers.climb'),
+    Ztats: tx('offers.stats'),
+    Jimmy: tx('offers.pickLock'),
+    'Jimmy chest': tx('offers.pickChestLock'),
+    'X-it': aboard ? tx('offers.disembark') : tx('offers.dismount'),
   };
   return plain[label] ?? label;
 }
@@ -418,9 +423,9 @@ export function playWidth(g: Game, lettered: boolean): number {
 }
 
 /** Shorter words for a command too long for its list (fitCommand), where its count and brackets are not enough. */
-const SHORTER: Record<string, string> = {
-  'Pick chest lock': 'Unlock chest',
-};
+const SHORTER: Record<string, string> = lazy(() => ({
+  'Pick chest lock': tx('offers.unlockChest'),
+}));
 
 /**
  * A command's line fitted to `width` (playWidth): as it is where it fits; else its count without brackets ("Ignite
@@ -516,7 +521,7 @@ export async function commandMenu(g: Game): Promise<number> {
   };
   let i: number;
   try {
-    i = await choose(g, 'Commands', items, 0, false, playRows(g));
+    i = await choose(g, tx('offers.commands'), items, 0, false, playRows(g));
   } finally {
     g.choiceWatch = watch;
     unCard();
