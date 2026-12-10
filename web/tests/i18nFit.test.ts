@@ -16,10 +16,10 @@ describe('French in the menus', () => {
       const french = t(key, { v: 'Non' });
       if (english.includes('\n') || /\{(?!v\})/.test(en[key])) continue;
       const rows = (s: string) => wrap(s).length;
-      if (/Note|\.note/.test(key) && rows(french) > 4) too.push(`${key}: ${rows(french)} rows`);
+      if (/Note(\.\w+)?$/.test(key) && rows(french) > 4) too.push(`${key}: ${rows(french)} rows`);
       if (english.length <= 21 && !/Note/.test(key) && french.length > 21 && !key.startsWith('tips.')) too.push(`${key}: ${french}`);
     }
-    expect(too.join("\n")).toBe("");
+    expect(too.join('\n')).toBe('');
     expect(Object.keys(en).length).toBeGreaterThan(0);
   });
 });

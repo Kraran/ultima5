@@ -9,6 +9,7 @@
  * view, the gypsy).
  */
 
+import { t as tx } from '../i18n/index.ts';
 import { GAME_NAME } from '../brand.ts';
 import { Colour } from '../ui/colours.ts';
 import { desktopModeWay } from '../ui/updates.ts';
@@ -23,7 +24,7 @@ import { characters, currentCharacter, localSave, roomForCharacter } from './sto
 import { saveCodec } from './saveCodec.ts';
 
 /** The title's line in Journey Onward's place where the game is played from Steam (TitleMenu steamOnly). */
-const FROM_STEAM = 'Launch From Steam';
+const FROM_STEAM = (): string => tx('title.fromSteam');
 /** The title menu's box: the lines it holds (more scroll). */
 const MENU_ROWS = 8;
 
@@ -89,18 +90,18 @@ export class TitleMenu {
       if (line) return line;
       const label =
         k === 'L'
-          ? FROM_STEAM
+          ? FROM_STEAM()
           : k === 'S'
-            ? 'Settings'
+            ? tx('menu.settings')
             : k === 'M'
-              ? 'Manage Saves'
+              ? tx('title.manageSaves')
               : k === 'T'
                 ? 'Steam (beta)'
                 : k === 'Q'
-                  ? 'Quit'
+                  ? tx('title.quit')
                   : version
-                    ? `Update (${version})`
-                    : 'Update';
+                    ? tx('menu.updateLine', { version })
+                    : tx('menu.update');
       return [(0x28 - label.length - 2) >> 1, label];
     });
     // The box holds eight lines: more, and they scroll with the bar, an arrow at the box's edge where there are more
@@ -235,19 +236,17 @@ export class TitleMenu {
     g.p.flushKeys();
     const { choose, showText, wrap } = await import('./menu.ts');
     const lines = [
-      ...wrap(`Updated to ${GAME_NAME} ${news.version}, from ${news.from}. Your saved game carries over.`).map((label) => ({
+      ...wrap(tx('title.updatedText', { name: GAME_NAME, version: news.version, from: news.from })).map((label) => ({
         label,
         enabled: false,
       })),
       { label: '', enabled: false },
     ];
-    const i = await choose(g, 'Updated', [...lines, { label: "What's new" }, { label: 'OK' }], lines.length, true);
+    const i = await choose(g, tx('title.updated'), [...lines, { label: tx('title.whatsNew') }, { label: 'OK' }], lines.length, true);
     if (i !== lines.length) return true;
     const notes = await update.notes?.(news.version);
-    const text = notes
-      ? notes.split('\n').flatMap((l) => (l.trim() === '' ? [''] : wrap(l)))
-      : wrap("The release's notes could not be fetched here. They are on the game's Releases page.");
-    await showText(g, `What's new in ${news.version}`, text);
+    const text = notes ? notes.split('\n').flatMap((l) => (l.trim() === '' ? [''] : wrap(l))) : wrap(tx('title.notesFailed'));
+    await showText(g, tx('title.whatsNewIn', { version: news.version }), text);
     return true;
   }
 
@@ -289,15 +288,15 @@ export class TitleMenu {
       ? offer.onQuit
         ? null
         : offer.quits
-          ? 'Quit now'
-          : 'Restart now'
+          ? tx('title.quitNow')
+          : tx('title.restartNow')
       : offer.page === false
         ? null
-        : 'Open release page';
+        : tx('title.openRelease');
     const i = await choose(
       g,
-      restart ? 'Update ready' : 'Update available',
-      [...lines, ...(go ? [{ label: go }, { label: 'Later' }] : [{ label: 'OK' }])],
+      restart ? tx('title.updateReady') : tx('title.updateAvailable'),
+      [...lines, ...(go ? [{ label: go }, { label: tx('title.later') }] : [{ label: 'OK' }])],
       lines.length,
       true,
     );
@@ -405,12 +404,12 @@ export class TitleMenu {
             const { choose } = await import('./menu.ts');
             const i = await choose(
               g,
-              'Journey Onward',
+              tx('title.journeyOnward'),
               [
-                { label: 'No game is saved yet.', enabled: false },
+                { label: tx('title.noGame'), enabled: false },
                 { label: '', enabled: false },
-                { label: 'Create a character' },
-                { label: 'Back' },
+                { label: tx('title.createCharacter') },
+                { label: tx('menu.back') },
               ],
               2,
               true,
@@ -445,15 +444,15 @@ export class TitleMenu {
           if (!roomForCharacter()) {
             const { choose, wrap } = await import('./menu.ts');
             // Wrapped to the box, as a question is (menu.ts confirm).
-            const said = wrap(`${MAX_CHARACTERS} characters are kept, all there is room for. Delete one to make another.`);
+            const said = wrap(tx('title.full', { n: MAX_CHARACTERS }));
             const i = await choose(
               g,
-              'Create New Character',
+              tx('title.createNew'),
               [
                 ...said.map((label) => ({ label, enabled: false })),
                 { label: '', enabled: false },
-                { label: 'Delete a character...' },
-                { label: 'Back' },
+                { label: tx('title.deleteCharacter') },
+                { label: tx('menu.back') },
               ],
               said.length + 1,
               true,
