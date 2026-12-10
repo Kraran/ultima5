@@ -11,6 +11,7 @@
  * (pageMenu.ts): a Steam Deck in Game Mode or an Android handheld has no mouse to get past it with.
  */
 
+import { tp } from '../i18n/index.ts';
 import { GAME_NAME, GAME_TITLE, STORE } from '../brand.ts';
 import { GameFiles } from '../data/files.ts';
 import { complete, identify, listed, type Candidate, type Identified } from './gameFiles.ts';
@@ -83,9 +84,9 @@ async function expand(files: { path: string; file: File }[]): Promise<Candidate[
 /** What is to be said of files that are not as any known copy has them; none if all are. */
 export function warnings(found: Identified): string[] {
   const lines: string[] = [];
-  if (found.damaged.length) lines.push(`Damaged in the .zip (its own check fails): ${listed(found.damaged)}.`);
-  if (found.changed.length) lines.push(`Not as in any known copy - edited, or damaged: ${listed(found.changed)}.`);
-  if (lines.length) lines.push('The game may not play as it should. A modded copy is fine to install.');
+  if (found.damaged.length) lines.push(tp('install.damaged', { files: listed(found.damaged) }));
+  if (found.changed.length) lines.push(tp('install.changed', { files: listed(found.changed) }));
+  if (lines.length) lines.push(tp('install.mayNotPlay'));
   return lines;
 }
 
@@ -103,18 +104,17 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
   root.innerHTML = `
     <div class="box" role="dialog" aria-labelledby="u5-title">
       <h1 id="u5-title">${GAME_TITLE}</h1>
-      <p>This is a new engine for ${GAME_NAME}. It plays your own copy of the MS-DOS game, which it does not include.</p>
-      <p data-intro>Scan for it where it is usually kept, or give it the game's folder, its files, or a .zip of them: from a GOG
-         installation, or the Internet Archive's copy. Everything is kept in this game's own storage.</p>
-      <p>No copy yet? GOG sells it in <a href="${GOG}" target="_blank" rel="noopener" data-gog>${STORE.title}</a>, ${STORE.after}</p>
-      <button type="button" data-scan>Scan for game files…</button>
-      <div class="drop" tabindex="-1">Drop the ${GAME_NAME} folder, files or .zip here</div>
-      <button type="button" data-pick="folder">Choose folder…</button>
-      <button type="button" data-pick="files">Choose files or .zip…</button>
+      <p>${tp('install.intro', { name: GAME_NAME })}</p>
+      <p data-intro>${tp('install.scanIntro')}</p>
+      <p>${tp('install.noCopy', { link: `<a href="${GOG}" target="_blank" rel="noopener" data-gog>${STORE.title}</a>`, after: STORE.after })}</p>
+      <button type="button" data-scan>${tp('install.scan')}</button>
+      <div class="drop" tabindex="-1">${tp('install.drop', { name: GAME_NAME })}</div>
+      <button type="button" data-pick="folder">${tp('install.chooseFolder')}</button>
+      <button type="button" data-pick="files">${tp('install.chooseFiles')}</button>
       <p class="status" aria-live="polite"></p>
       <div class="warn">
-        <button type="button" data-warn="install">Install anyway</button>
-        <button type="button" data-warn="again">Choose again</button>
+        <button type="button" data-warn="install">${tp('install.anyway')}</button>
+        <button type="button" data-warn="again">${tp('install.again')}</button>
       </div>
     </div>`;
   document.body.appendChild(root);
@@ -139,7 +139,7 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
 
   return new Promise((resolve) => {
     const install = async (found: Identified): Promise<void> => {
-      status.textContent = 'Installing…';
+      status.textContent = tp('install.installing');
       await saveInstalled(found.files);
       noteFilesFrom('installer');
       stopMenu();
@@ -148,17 +148,20 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
       resolve(found.files);
     };
     const tryInstall = async (get: () => Promise<Candidate[]>): Promise<void> => {
-      status.textContent = 'Reading…';
+      status.textContent = tp('install.reading');
       waiting = null;
       warn.classList.remove('on');
       try {
         const found = identify(await get());
         if (!complete(found)) {
           const lines: string[] = [];
-          if (found.wrong.length) lines.push(`Not the MS-DOS v1.16 version: ${found.wrong.join(', ')}`);
+          if (found.wrong.length) lines.push(tp('install.wrong', { files: found.wrong.join(', ') }));
           if (found.missing.length)
             lines.push(
-              `Missing ${found.missing.length} file(s): ${found.missing.slice(0, 8).join(', ')}${found.missing.length > 8 ? ', …' : ''}`,
+              tp('install.missing', {
+                n: found.missing.length,
+                files: found.missing.slice(0, 8).join(', ') + (found.missing.length > 8 ? ', …' : ''),
+              }),
             );
           status.textContent = lines.join('\n');
           return;
@@ -173,18 +176,16 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
         }
         await install(found);
       } catch (e) {
-        status.textContent = `Could not read that: ${e instanceof Error ? e.message : String(e)}`;
+        status.textContent = tp('install.couldNotRead', { why: e instanceof Error ? e.message : String(e) });
       }
     };
 
     // Scan for game files... (sources.ts): the disk in the desktop app, the site's gamedata/ on the web. A verified copy
     // is installed and the game goes on; anything else is said.
     const desktop = desktopScan();
-    const nothing = desktop
-      ? 'No game files found beside the app, at home, or where GOG and the game launchers install games.'
-      : 'This site serves no game files.';
+    const nothing = desktop ? tp('install.nothingDesktop') : tp('install.nothingWeb');
     const scan = async (): Promise<void> => {
-      status.textContent = desktop ? `Looking for ${GAME_NAME}…` : 'Looking for game files on this site…';
+      status.textContent = desktop ? tp('install.looking', { name: GAME_NAME }) : tp('install.lookingWeb');
       waiting = null;
       warn.classList.remove('on');
       try {
@@ -194,10 +195,10 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
           status.textContent = got.text;
           return;
         }
-        status.textContent = `Found ${GAME_NAME} in ${got.where}. Installing…`;
+        status.textContent = tp('install.found', { name: GAME_NAME, where: got.where });
         await install(got.found);
       } catch (e) {
-        status.textContent = `Could not scan: ${e instanceof Error ? e.message : String(e)}`;
+        status.textContent = tp('install.couldNotScan', { why: e instanceof Error ? e.message : String(e) });
       }
     };
     root.querySelector('[data-scan]')!.addEventListener('click', () => void scan());
@@ -214,8 +215,7 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
     const android = androidFolder();
     if (android) {
       (root.querySelector('[data-scan]') as HTMLElement).hidden = true;
-      (root.querySelector('[data-intro]') as HTMLElement).textContent =
-        "Choose the game's folder, or give it its files or a .zip of them: from a GOG installation, or the Internet Archive's copy. Everything is kept in this game's own storage.";
+      (root.querySelector('[data-intro]') as HTMLElement).textContent = tp('install.chooseIntro');
     }
     stopMenu = driveMenu(root, {
       buttons,
@@ -236,7 +236,7 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
           try {
             got = await android();
           } catch (e) {
-            status.textContent = `Could not read that: ${e instanceof Error ? e.message : String(e)}`;
+            status.textContent = tp('install.couldNotRead', { why: e instanceof Error ? e.message : String(e) });
             return;
           }
           if (!got) {
@@ -266,7 +266,7 @@ export function runInstaller(notice?: string): Promise<GameFiles> {
     root.querySelector('[data-warn="install"]')!.addEventListener('click', () => {
       if (waiting)
         void install(waiting).catch(
-          (e: unknown) => (status.textContent = `Could not install: ${e instanceof Error ? e.message : String(e)}`),
+          (e: unknown) => (status.textContent = tp('install.couldNotInstall', { why: e instanceof Error ? e.message : String(e) })),
         );
     });
     root.querySelector('[data-warn="again"]')!.addEventListener('click', chooseAgain);

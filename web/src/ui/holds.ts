@@ -14,6 +14,7 @@
  * own repeats say it is still down, and stops when they stop (losesKeyUps). Elsewhere the key-up comes, and a key held
  * repeats at the game's pace whatever the system's repeat is set to: slow, or off.
  */
+import { lazy, t } from '../i18n/index.ts';
 
 /**
  * Whether the browser may lose a key's key-up, so that a key held must be vouched for by the system's own repeats
@@ -27,7 +28,12 @@ export const INPUT_PACES = { verySlow: 250, slow: 200, medium: 150, fast: 130 } 
 export type InputPace = keyof typeof INPUT_PACES;
 export const INPUT_PACE_NAMES = Object.keys(INPUT_PACES) as InputPace[];
 /** How the Gameplay menu names each pace: "V slow" fits its width where "Very slow" would not. */
-export const INPUT_PACE_LABELS: Record<InputPace, string> = { verySlow: 'V slow', slow: 'Slow', medium: 'Medium', fast: 'Fast' };
+export const INPUT_PACE_LABELS: Record<InputPace, string> = lazy(() => ({
+  verySlow: t('pace.verySlow'),
+  slow: t('pace.slow'),
+  medium: t('pace.medium'),
+  fast: t('pace.fast'),
+}));
 /**
  * A held key's first repeat comes after this long (a gamepad's and the touch pad's too): about as long as a system's
  * own key repeat waits, so a key held takes a moment before it walks on, as it did when the system's repeat led.

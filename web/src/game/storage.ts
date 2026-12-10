@@ -12,6 +12,7 @@
  * SaveCodec (saveCodec.ts): Ultima V's is ultima5Saves.ts.
  */
 
+import { language, t } from '../i18n/index.ts';
 import { storageKey } from '../brand.ts';
 import { deflateSync, inflateSync, strFromU8, strToU8 } from 'fflate';
 import { Win } from './frame.ts';
@@ -472,6 +473,9 @@ export function savedWhen(written: number, now = Date.now(), inProse = false): s
   const year = d.getFullYear() === new Date(now).getFullYear() ? '' : ` ${d.getFullYear()}`;
   const h = d.getHours();
   // In a sentence, wrapped (menu.ts wrap), the time is kept whole: "8:31 AM" never left at a line's end as "8:31".
+  // French (i18n): "3 déc. 2025, 16h35", the 24-hour clock.
+  if (language() === 'fr')
+    return `${d.getDate()} ${t('date.months').split(',')[d.getMonth()]}${year}, ${h}h${String(d.getMinutes()).padStart(2, '0')}`;
   const time = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}${inProse ? '\u00a0' : ' '}${h < 12 ? 'AM' : 'PM'}`;
   return `${MONTHS[d.getMonth()]} ${d.getDate()}${year}, ${time}`;
 }

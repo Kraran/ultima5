@@ -10,6 +10,7 @@
  * browser's own ResizeObserver warning, a fetch called off - opens nothing.
  */
 
+import { tp } from '../i18n/index.ts';
 import { GAME_NAME } from '../brand.ts';
 import { version } from '../../package.json';
 import { driveMenu, usable } from './pageMenu.ts';
@@ -206,14 +207,13 @@ function showCrash(): void {
   root.className = 'u5-crash';
   root.innerHTML = `
     <div class="box" role="alertdialog" aria-modal="true" aria-labelledby="u5-crash-title" aria-describedby="u5-crash-text">
-      <h1 id="u5-crash-title">Something has gone wrong</h1>
-      <p id="u5-crash-text">The game has hit a problem and cannot be trusted to go on. Your last save is kept: reload to carry
-        on from it. The details below say what went wrong, for a bug report.</p>
-      <textarea readonly spellcheck="false" aria-label="Details" tabindex="-1"></textarea>
+      <h1 id="u5-crash-title">${tp('crash.title')}</h1>
+      <p id="u5-crash-text">${tp('crash.text')}</p>
+      <textarea readonly spellcheck="false" aria-label="${tp('crash.details')}" tabindex="-1"></textarea>
       <p class="said" aria-live="polite"></p>
       <div>
-        <button type="button" data-copy>Copy the details</button>
-        <button type="button" data-reload>Reload</button>
+        <button type="button" data-copy>${tp('crash.copy')}</button>
+        <button type="button" data-reload>${tp('crash.reload')}</button>
       </div>
     </div>`;
   const area = root.querySelector('textarea') as HTMLTextAreaElement;
@@ -240,15 +240,12 @@ function showCrash(): void {
       } catch {
         /* refused */
       }
-      said.textContent = done
-        ? 'The details are copied.'
-        : 'The clipboard is refused here: the details are selected above, to copy by hand.';
+      said.textContent = done ? tp('crash.copied') : tp('crash.byHand');
       // Left selected, they keep the focus, so the selection shows and the keyboard's copy takes it; a press of the
       // d-pad comes back to the buttons.
       if (done) copy.focus();
     };
-    if (navigator.clipboard?.writeText)
-      navigator.clipboard.writeText(text).then(() => (said.textContent = 'The details are copied.'), byHand);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => (said.textContent = tp('crash.copied')), byHand);
     else byHand();
   });
   reload.addEventListener('click', () => location.reload());

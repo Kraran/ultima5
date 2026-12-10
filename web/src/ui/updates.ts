@@ -14,6 +14,7 @@
  * The releases page, never the file itself: what changed is read there first, and the download is the player's.
  */
 
+import { tp } from '../i18n/index.ts';
 import { REPO } from '../brand.ts';
 
 /** What there is to update to. `told`: the player has been shown its box already (shown once a version). */
@@ -39,11 +40,9 @@ export interface UpdateOffer {
 
 /** The way to a release where no page is offered (under Game Mode): the approval to give, or Discover. */
 export function desktopModeWay(offer: UpdateOffer): string {
-  if (offer.why === 'approve')
-    return 'Start the game once in Desktop Mode and choose Update when asked: from then on it updates itself, here too. Your saved game carries over.';
-  if (offer.why === 'denied')
-    return 'Its updates were turned down. Allow them in Desktop Mode, as the install guide says, or update it from Discover. Your saved game carries over.';
-  return 'Update it in Desktop Mode, from Discover. Your saved game carries over.';
+  if (offer.why === 'approve') return tp('updates.approve');
+  if (offer.why === 'denied') return tp('updates.denied');
+  return tp('updates.discover');
 }
 
 /** The first start of a newer version (the desktop app's: desktop/updates.cjs lookForNews): it, and the one before. */

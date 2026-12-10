@@ -5,6 +5,7 @@
  * installer), then start the game.
  */
 
+import { setLanguage } from './i18n/index.ts';
 import { useSaves } from './game/saveCodec.ts';
 import { ultima5Saves } from './game/ultima5Saves.ts';
 import { egaTileArt } from './ui/egaTiles.ts';
@@ -47,6 +48,8 @@ import { freshObjects } from './game/objectMigration.ts';
 import * as quickFights from './game/quickFights.ts';
 
 // Whatever breaks from here on is said, with a way out (crash.ts): the apps have no reload button of the browser's.
+// The engine's words in the language chosen, before anything is said (the installer, a crash: i18n).
+setLanguage(loadOptions().language);
 installCrashHandler();
 // The installed app's newer versions looked for (appStart.ts).
 watchForUpdates();
