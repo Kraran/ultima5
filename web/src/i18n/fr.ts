@@ -1112,6 +1112,7 @@ export const fr: Partial<Record<Key, string>> = {
   'talk.aTorch': 'une torche',
   'talk.anArrow': 'une flèche',
   'talk.aQuarrel': 'un carreau',
+  'talk.aWeapon': '{b}',
   'talk.aPotion': 'une potion ({a})',
   'talk.aScroll': 'un parchemin ({a})',
   'talk.password': 'Mot de passe',

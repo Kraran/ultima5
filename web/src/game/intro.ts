@@ -32,6 +32,7 @@ import { animateActors, clockTick } from './frame.ts';
 import { groundAmong, isGround } from './world.ts';
 import { actor, actorSlots } from './actors.ts';
 import { freshObjects } from './objectMigration.ts';
+import { language } from '../i18n/index.ts';
 
 /** The proportional text's layout (D_5146..D_5158): two column spans by height, the space's width, and the pen. */
 export interface Prose {
@@ -1238,7 +1239,8 @@ export class Intro {
       menuRow: TITLE_MENU_ROW,
       gameLine: (key) => {
         const line = GAME_LINES[key];
-        return line && [line[0], g.t(line[1])];
+        // Centred as the fork's own lines are where the words are French (i18n/game): their lengths are not the game's.
+        return line && [language() === 'fr' ? (0x28 - g.t(line[1]).length - 2) >> 1 : line[0], g.t(line[1])];
       },
       opening: async () => {
         for (let i = 0; i < 0x100; i++) g.cycles.shown[i] = i;

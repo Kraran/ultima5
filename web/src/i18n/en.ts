@@ -1095,6 +1095,7 @@ export const en = {
   'talk.aTorch': 'a torch',
   'talk.anArrow': 'an arrow',
   'talk.aQuarrel': 'a quarrel',
+  'talk.aWeapon': '{a} {b}',
   'talk.aPotion': 'a potion ({a})',
   'talk.aScroll': 'a scroll ({a})',
   'talk.password': 'Password',

@@ -1,0 +1,55 @@
+/**
+ * game-missing.ts (npm run i18n:game [path to the game's folder])
+ *
+ * The player's DATA.OVL strings the engine prints (through data.t, game.say and data.table, or an address in a table of the engine's) that French
+ * (src/i18n/game/dataOvl.fr.ts) has not got, by source file; then the count translated of the total. The words the
+ * engine matches what is typed against (virtues, mantras, words of power, the conversation's words, spell syllables)
+ * stay the player's own, and are not counted.
+ */
+
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DataOvl } from '../../src/data/dataOvl.ts';
+import { DATA_OVL_FR } from '../../src/i18n/game/dataOvl.fr.ts';
+
+const dir = process.argv[2] ?? join(import.meta.dirname, '../../../gamedata/ultima5');
+const ovl = new DataOvl(new Uint8Array(readFileSync(join(dir, 'DATA.OVL'))));
+/** Tables of words matched, or of names: kept as the player's. */
+const KEPT = new Set([
+  0x24ea, 0x1f4e, 0x1f5e, 0x4502, 0x444a, 0x4c74, 0x4aa8, 0x1bfc, 0x1c30, 0x41ac, 0x4b3e, 0x2e10, 0x3810, 0x25ea, 0x515c, 0x1916, 0x1e3a,
+  0x27dc, 0x19e2, 0x3e0c, 0x3e32, 0x3e42, 0x4ca8, 0x4cf6,
+]);
+const src = join(import.meta.dirname, '../../src/game');
+const bySource = new Map<string, Set<number>>();
+const seen = new Set<number>();
+for (const file of readdirSync(src).filter((f) => f.endsWith('.ts'))) {
+  const text = readFileSync(join(src, file), 'utf8');
+  const found = new Set<number>();
+  for (const m of text.matchAll(/\b(?:say|t)\((0x[0-9a-fA-F]+)\)/g)) found.add(Number(m[1]));
+  // Addresses held in a table or a choice (`g.say(n === 1 ? 0x8c92 : 0x8c96)`): a string's start, its text words.
+  const code = text.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of code.matchAll(/\b0x([0-9a-fA-F]{4})\b/g)) {
+    const a = parseInt(m[1], 16);
+    if (a >= 0x2000 && a < 0xa500 && ovl.bytes(a - 1, 1)[0] === 0 && /^[\n -~]+$/.test(ovl.string(a))) found.add(a);
+  }
+  for (const m of text.matchAll(/table\((0x[0-9a-f]+), *(0x[0-9a-f]+|\d+)\)/g)) {
+    if (KEPT.has(Number(m[1]))) continue;
+    for (const p of ovl.words(Number(m[1]), Number(m[2]))) if (p) found.add(p);
+  }
+  for (const a of found) {
+    if (seen.has(a) || !/[A-Za-z]{2}/.test(ovl.string(a))) continue;
+    seen.add(a);
+    if (!bySource.has(file)) bySource.set(file, new Set());
+    bySource.get(file)!.add(a);
+  }
+}
+let total = 0;
+let done = 0;
+for (const [file, addrs] of [...bySource].sort()) {
+  const missing = [...addrs].filter((a) => !(a in DATA_OVL_FR));
+  total += addrs.size;
+  done += addrs.size - missing.length;
+  console.log(`${file}: ${addrs.size - missing.length}/${addrs.size}`);
+  for (const a of missing) console.log(`  missing 0x${a.toString(16)}  ${JSON.stringify(ovl.string(a))}`);
+}
+console.log(`DATA.OVL: ${done} of ${total} strings in French`);

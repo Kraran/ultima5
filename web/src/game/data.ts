@@ -11,6 +11,7 @@
 import { DataOvl } from '../data/dataOvl.ts';
 import { GameFiles } from '../data/files.ts';
 import { readLocations, readUnderworld, type Location } from '../data/maps.ts';
+import { ovlString } from '../i18n/game/index.ts';
 
 export class GameData {
   readonly ovl: DataOvl;
@@ -29,12 +30,12 @@ export class GameData {
       s = this.ovl.string(address);
       this.strings.set(address, s);
     }
-    return s;
+    return ovlString(address, s);
   }
 
   /** Strings through a table of pointers. */
   table(address: number, count: number): string[] {
-    return this.ovl.strings(address, count);
+    return this.ovl.words(address, count).map((p) => (p === 0 ? '' : ovlString(p, this.ovl.string(p))));
   }
 
   bytes(address: number, count: number): Uint8Array {

@@ -345,7 +345,7 @@ async function reagentsDialled(v: Visit, i: number, result: number): Promise<num
       `Each: ${count} for ${price}gp\n${k === 0 ? 'None' : `Costs ${k * price} of ${s.gold}gp`}\nHeld: ${held} -> ${Math.min(99, held + k * count)}`,
   });
   if (n === 0) {
-    g.print(g.t(0x7970).replace(/^No/, '')); // "\n\n\"What else?\n\n"
+    g.print(g.t(0x7970).replace(/^(No|Non)/, '')); // "\n\n\"What else?\n\n"
     return result;
   }
   if (s.gold < n * price) {
@@ -863,7 +863,7 @@ async function sellMany(v: Visit, item: number): Promise<void> {
     g.say(0x7d72); // "No"
     return;
   }
-  sayShop(v, g.t(0x7d76).replace(/^Yes/, '')); // "\n\n\"Done!\"\nsays $."
+  sayShop(v, g.t(0x7d76).replace(/^(Yes|Oui)/, '')); // "\n\n\"Done!\"\nsays $."
   s.gold = inc(s.gold, n * price, 9999);
   s.equipment[item] = dec(s.equipment[item], n);
 }

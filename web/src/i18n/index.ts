@@ -53,6 +53,11 @@ function say(key: Key, form: (s: string) => string, params?: Record<string, stri
   return params ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? String(params[k]) : m)) : s;
 }
 
+/** A string of the game's own, given in French (i18n/game), for the game's grid: typeset, then as `t` gives it. */
+export function gameText(s: string): string {
+  return (ascii ? asciiFold : gridSafe)(current === 'fr' ? typeset(s) : s);
+}
+
 /** The words for `key`, for the game's grid (a param is put in as it is: a name, a number, a control code). */
 export function t(key: Key, params?: Record<string, string | number>): string {
   return say(key, ascii ? asciiFold : gridSafe, params);

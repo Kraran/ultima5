@@ -1194,7 +1194,7 @@ function steal(g: Game): string {
       if (i === 0x1b) return tx('talk.anArrow');
       if (i === 0x1d) return tx('talk.aQuarrel');
       const name = (g.data.table(0x17f6, 0x30)[i] ?? '').trim();
-      return `${/^[AEIOU]/i.test(name) ? 'an' : 'a'} ${name}`;
+      return tx('talk.aWeapon', { a: /^[AEIOU]/i.test(name) ? 'an' : 'a', b: name });
     }
   }
   for (let i = 7; i >= 0; i--) {

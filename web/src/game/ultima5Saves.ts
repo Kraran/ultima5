@@ -249,7 +249,7 @@ export async function takeUp(g: Game, d: StoredSave): Promise<never> {
  */
 export async function saveCommand(g: Game, asked = false): Promise<number> {
   if (asked)
-    g.print(g.t(0x966a).replace(/^Yes\n/, '')); // "Saving...\n"
+    g.print(g.t(0x966a).replace(/^(Yes|Oui)\n/, '')); // "Saving...\n"
   else {
     const { yesNo } = await import('./input.ts');
     g.say(0xa1ea); // "Quit:"
