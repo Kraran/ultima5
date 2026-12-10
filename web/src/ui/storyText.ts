@@ -457,6 +457,24 @@ export const STEP_BREAKS = [
   'They corrupted Blackthorn', // after "...until the Shadowlords appeared."
   'But this cannot go on forever', // after "...rounded up in one fell swoop."
   'The risk was great', // after "...to discover the fate of Lord British."
+  // The same in the fork's French (i18n/game/dat.fr.ts), in the same order.
+  'La dernière fois que vous',
+  'La serrant fort',
+  "D'étranges ombres filtrent",
+  'Mais jamais la porte bleue',
+  "La porte doit s'ouvrir",
+  'Baissant les yeux vers',
+  'Mais quelque chose ne va pas',
+  'La flèche le frappe',
+  'À sa vue, les Shadowlords',
+  "Comprenant qu'il faut",
+  'Tendant la main pour aider Shamino',
+  'Quelle joie de te revoir',
+  "Là où était l'Abîme",
+  'On croit que le monde',
+  'Ils corrompirent Blackthorn',
+  'Mais cela ne peut durer',
+  'Le risque était grand',
 ];
 const letters = (t: string): string => t.replace(/[^A-Za-z]/g, '').toLowerCase();
 const BREAKS = STEP_BREAKS.map(letters);
