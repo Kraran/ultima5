@@ -11,6 +11,7 @@
  * they keep on. A glass sword has no numbers: one hit, one kill, one use.
  */
 
+import { t as tx, lazy } from '../i18n/index.ts';
 import type { Game } from './game.ts';
 import { borderTitle, compactPanel, drawVitals, Win } from './frame.ts';
 import { Colour } from '../ui/colours.ts';
@@ -99,19 +100,19 @@ function statLine(label: string, value: number, was: number, lowerIsBetter = fal
  * the amulet's powers; the one armour that counts in Doom - and the costs some carry, a sword that shatters, one that
  * takes its wielder over, one that does no harm.
  */
-const POWERS: { word: string; good: boolean; has: (item: number) => boolean }[] = [
-  { word: 'Thrown', good: true, has: (i) => THROWN.includes(i) },
-  { word: 'Returns', good: true, has: (i) => i === BOOMERANG },
-  { word: 'Magic', good: true, has: (i) => i >= MAGIC_FROM && i <= MAGIC_TO }, // combat.ts attackWith, damage
-  { word: 'Sure hit', good: true, has: (i) => i === CHAOS || i === GLASS || i === JEWELED }, // hitRoll
-  { word: 'Shatters', good: false, has: (i) => i === GLASS }, // damageRoll: 99, then gone
-  { word: 'Charms you', good: false, has: (i) => i === CHAOS }, // its wielder fights as one charmed
-  { word: 'No harm', good: false, has: (i) => i === JEWELED }, // damageRoll: none
-  { word: 'Invisible', good: true, has: (i) => i === 0x2a }, // ringTurn
-  { word: 'Regenerates', good: true, has: (i) => i === 0x2c }, // ringTurn, time.ts regenerate
-  { word: 'Turns magic', good: true, has: (i) => i === 0x2d }, // half a magic foe's missiles turned back
-  { word: 'Counts in Doom', good: true, has: (i) => i === MYSTIC_ARMOUR }, // armourClass
-];
+const POWERS: { word: string; good: boolean; has: (item: number) => boolean }[] = lazy(() => [
+  { word: tx('shopcard.thrown'), good: true, has: (i) => THROWN.includes(i) },
+  { word: tx('shopcard.returns'), good: true, has: (i) => i === BOOMERANG },
+  { word: tx('shopcard.magic'), good: true, has: (i) => i >= MAGIC_FROM && i <= MAGIC_TO }, // combat.ts attackWith, damage
+  { word: tx('shopcard.sureHit'), good: true, has: (i) => i === CHAOS || i === GLASS || i === JEWELED }, // hitRoll
+  { word: tx('shopcard.shatters'), good: false, has: (i) => i === GLASS }, // damageRoll: 99, then gone
+  { word: tx('shopcard.charmsYou'), good: false, has: (i) => i === CHAOS }, // its wielder fights as one charmed
+  { word: tx('shopcard.noHarm'), good: false, has: (i) => i === JEWELED }, // damageRoll: none
+  { word: tx('shopcard.invisible'), good: true, has: (i) => i === 0x2a }, // ringTurn
+  { word: tx('shopcard.regenerates'), good: true, has: (i) => i === 0x2c }, // ringTurn, time.ts regenerate
+  { word: tx('shopcard.turnsMagic'), good: true, has: (i) => i === 0x2d }, // half a magic foe's missiles turned back
+  { word: tx('shopcard.countsInDoom'), good: true, has: (i) => i === MYSTIC_ARMOUR }, // armourClass
+]);
 
 /** The powers among `items`. */
 function powers(items: number[]): Set<string> {
@@ -129,22 +130,25 @@ export function wareCard(g: Game, m: number, item: number): { rows: Line[]; note
   const ware = nameOf(g, item);
   if (AMMO.includes(item)) {
     const have = ammoHeld(g, item);
-    return { rows: [centred(ware, Colour.brightWhite), white(`${item === 0x1b ? 'Arrows' : 'Quarrels'} had ${have}`)], note: [] };
+    return {
+      rows: [centred(ware, Colour.brightWhite), white(`${item === 0x1b ? tx('shopcard.arrows') : tx('shopcard.quarrels')} had ${have}`)],
+      note: [],
+    };
   }
   if (item === GLASS) {
     // No numbers for the glass sword: one blow, sure to strike and to kill, and then it is gone (combat.ts hitRoll,
     // damageRoll) - its 99 against a sword's 15 would only mislead. Too heavy still said, under it.
     const rows = [centred(ware, Colour.brightWhite), [], centred('1 hit', Colour.brightGreen), centred('1 kill', Colour.brightGreen)];
     rows.push(centred('1 use', Colour.brightRed));
-    if (tooHeavy(g, m, item)) rows.push(centred('Too heavy', Colour.brightRed));
+    if (tooHeavy(g, m, item)) rows.push(centred(tx('shopcard.tooHeavy'), Colour.brightRed));
     return { rows, note: [] };
   }
   const gone = replaced(g, m, item);
   const short = shortArmNames(g);
   // What is put away named as the ware is, in full where it fits ("Chain Mail vs Plate Mail", not "Chain"); a weapon
   // and a shield both put away (a two-handed ware) said short, the shield shortest, so both fit the line.
-  const one = (i: number): string => (gone.length > 1 ? (isShield(i) ? 'Shld' : short[i].trim()) : nameOf(g, i));
-  const had = (gone.length ? gone.map(one).join('+') : 'Nothing').slice(0, W);
+  const one = (i: number): string => (gone.length > 1 ? (isShield(i) ? tx('shopcard.shld') : short[i].trim()) : nameOf(g, i));
+  const had = (gone.length ? gone.map(one).join('+') : tx('shopcard.nothing')).slice(0, W);
   const kind = g.data.bytes(0x1a7e, 0x30)[item];
   const def = g.data.bytes(0x1634, 0x30);
   const weight = g.data.bytes(0x1aae, 0x30);
@@ -154,16 +158,16 @@ export function wareCard(g: Game, m: number, item: number): { rows: Line[]; note
   const attack = attackOf(g, item);
   // A glass sword put away is no blow lost to weigh: its one kill is no attack to set a sword's against.
   const lostAttack = sum((i) => (i === GLASS ? 0 : attackOf(g, i)));
-  if (weapon || attack > 0 || lostAttack > 0) stats.push(statLine('Atk', attack, lostAttack));
+  if (weapon || attack > 0 || lostAttack > 0) stats.push(statLine(tx('shopcard.atk'), attack, lostAttack));
   const guards = sum((i) => def[i]);
-  if (!weapon || def[item] > 0 || guards > 0) stats.push(statLine('Def', def[item], guards));
+  if (!weapon || def[item] > 0 || guards > 0) stats.push(statLine(tx('shopcard.def'), def[item], guards));
   // Reach only where it is more than the square beside, the ware's or what it replaces.
   const shot = gone.filter((i) => attackOf(g, i) > 0 || g.data.bytes(0x1664, 0x38)[i] > 0);
   const reachWas = shot.length ? Math.max(...shot.map((i) => rangeOf(g, i))) : 0;
-  if (weapon && (rangeOf(g, item) > 1 || reachWas > 1)) stats.push(statLine('Rng', rangeOf(g, item), reachWas));
+  if (weapon && (rangeOf(g, item) > 1 || reachWas > 1)) stats.push(statLine(tx('shopcard.rng'), rangeOf(g, item), reachWas));
   stats.push(
     statLine(
-      'Wt',
+      tx('shopcard.wt'),
       weight[item],
       sum((i) => weight[i]),
       true,
@@ -171,10 +175,10 @@ export function wareCard(g: Game, m: number, item: number): { rows: Line[]; note
   );
   // The notes: too heavy first, then what is gained (green) and lost (red), as many as the row holds.
   const notes: Run[] = [];
-  if (tooHeavy(g, m, item)) notes.push({ text: 'Too heavy', colour: Colour.brightRed });
+  if (tooHeavy(g, m, item)) notes.push({ text: tx('shopcard.tooHeavy'), colour: Colour.brightRed });
   if (item === 0x1a || item === 0x24) {
-    if (s.equipment[0x1b] === 0) notes.push({ text: 'No ammo', colour: Colour.brightRed });
-  } else if (item === 0x1c && s.equipment[0x1d] === 0) notes.push({ text: 'No ammo', colour: Colour.brightRed });
+    if (s.equipment[0x1b] === 0) notes.push({ text: tx('shopcard.noAmmo'), colour: Colour.brightRed });
+  } else if (item === 0x1c && s.equipment[0x1d] === 0) notes.push({ text: tx('shopcard.noAmmo'), colour: Colour.brightRed });
   if (kind === HANDS && gone.some((i) => isShield(i))) notes.push({ text: '2 hands', colour: Colour.brightRed });
   const now = powers([item]);
   const before = powers(gone);
@@ -252,7 +256,7 @@ export function drawBuyers(g: Game): void {
   const was = t.current;
   const short = shortArmNames(g);
   drawVitals(g, false);
-  borderTitle(g, 'Readied:');
+  borderTitle(g, tx('shopcard.readied'));
   t.select(Win.stats);
   for (let i = 0; i < ROWS; i++) {
     let line: Line = [];
@@ -272,16 +276,16 @@ export function drawBuyers(g: Game): void {
  * recipes are (DATA.OVL 0x1cc0, magicPanel.ts recipe; tests/reagentcard.test.ts holds each to them), in the four
  * rows the card has for them.
  */
-export const REAGENT_USES = [
-  'Light and fire: bolts, fields, locks, storms.',
-  'Healing: heals, cures, waking, food.',
-  'Warding: protection, cures, undead turned.',
-  'Binding: fields, sleep, charms, healing.',
-  'Movement: blink, levels, locks, quickness.',
-  'Missiles and fields: bolts that strike.',
-  'Poison and the unseen: sleep, charm, sight.',
-  'Great power: the strongest of every circle.',
-];
+export const REAGENT_USES = lazy(() => [
+  tx('shopcard.lightAndFireBolts'),
+  tx('shopcard.healingHealsCuresWaking'),
+  tx('shopcard.wardingProtectionCuresUndead'),
+  tx('shopcard.bindingFieldsSleepCharms'),
+  tx('shopcard.movementBlinkLevelsLocks'),
+  tx('shopcard.missilesAndFieldsBolts'),
+  tx('shopcard.poisonAndTheUnseen'),
+  tx('shopcard.greatPowerTheStrongest'),
+]);
 
 /** Words in the card's lines, the panel's width each. */
 export function cardLines(text: string): string[] {
@@ -301,11 +305,7 @@ export const reagentUseLines = (reagent: number): string[] => cardLines(REAGENT_
  * What the guild sells, a few words each, in its order (keys, gems, torches): what each is for. Each fits the four rows
  * the card has for it (tests/guildcard.test.ts).
  */
-export const GUILD_USES = [
-  'Jimmy a locked door or chest. A key may break.',
-  'Peer into one: the land about, or the level.',
-  'Light in a dungeon or the dark, for a while.',
-];
+export const GUILD_USES = lazy(() => [tx('shopcard.jimmyALockedDoor'), tx('shopcard.peerIntoOneThe'), tx('shopcard.lightInADungeon')]);
 
 /**
  * A card for a thing sold by the lot, over the party while the bar is on it (shops.ts): its name on the border, how
@@ -320,10 +320,10 @@ function drawStockCard(g: Game, name: string, held: number, use: string, lot: { 
   t.select(Win.stats);
   const rows: Line[] = [
     [
-      { text: 'Held: ', colour: Colour.lightGray },
+      { text: tx('shopcard.held'), colour: Colour.lightGray },
       { text: `${held}`, colour: held === 0 ? Colour.brightRed : Colour.brightWhite },
     ],
-    [{ text: `${lot.count} for ${lot.price}gp`, colour: Colour.lightGray }],
+    [{ text: tx('shopcard.forGp', { a: lot.count, b: lot.price }), colour: Colour.lightGray }],
     ...cardLines(use).map((w) => [{ text: w, colour: Colour.brightWhite }]),
   ];
   for (let r = 0; r < ROWS; r++) putLine(g, r, rows[r] ?? []);
@@ -342,7 +342,13 @@ export function drawReagentCard(g: Game, reagent: number, lot: { count: number; 
 /** The guild's card for keys (0), gems (1) or torches (2), as the apothecary's for a reagent. */
 export function drawGuildCard(g: Game, what: number, lot: { count: number; price: number }): void {
   const s = g.s;
-  drawStockCard(g, ['Keys', 'Gems', 'Torches'][what], [s.keys, s.gems, s.torches][what], GUILD_USES[what], lot);
+  drawStockCard(
+    g,
+    [tx('shopcard.keys'), tx('shopcard.gems'), tx('shopcard.torches')][what],
+    [s.keys, s.gems, s.torches][what],
+    GUILD_USES[what],
+    lot,
+  );
 }
 
 /**

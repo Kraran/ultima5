@@ -7,6 +7,7 @@
  * rings and amulets by hand, strength and ammunition.
  */
 
+import { t as tx } from '../i18n/index.ts';
 import { withFullPanel } from './layout.ts';
 import { borderChar, borderTitle, clearBorderChar, clearBorderTitle, clearSpellBar, drawVitals } from './frame.ts';
 import { Game } from './game.ts';
@@ -727,7 +728,7 @@ export function unloaded(g: Game, m: number): string | null {
   // Another of the member's blows - a spiked helm's - is struck without it (combat.ts strikes).
   const blows = g.data.bytes(0x15fc, 0x38);
   if ([0, 2, 3].some((h) => e[h] !== 0xff && blows[e[h]] !== 0 && !empty(e[h]))) return null;
-  return w === 0x1c ? 'No quarrels' : 'No arrows';
+  return w === 0x1c ? tx('zstats.noQuarrels') : tx('zstats.noArrows');
 }
 
 /**
@@ -812,7 +813,7 @@ export async function pickItem(g: Game, first: number, m: number, mode: number):
     const label = (i: number): string =>
       mode === 0x52 ? names[i].trim() : i < 8 ? scrollShort(g, i) : i < 0x10 ? POTION_EFFECTS[i - 8] : names[i].trim();
     g.menuShown = {
-      title: mode === 0x52 ? 'Ready' : 'Items',
+      title: mode === 0x52 ? tx('zstats.ready') : tx('zstats.items'),
       labels: held.map(label),
       enabled: held.map(() => true),
       dim: held.map(() => false),
@@ -915,9 +916,9 @@ export function itemLabel(g: Game, i: number, mode: number, m: number, count: nu
   const many = count > 1 && count !== 0xff ? ` x${count}` : '';
   // The long name where the line fits the menu's `width` with its count, else the short (Ztats's), as Ready does.
   const fit = (long: string, short: string): string => (long.length + many.length <= width ? long : short) + many;
-  if (i < 8) return { label: fit(`Scroll: ${scrollEffect(g, i)}`, `Scroll: ${scrollShort(g, i)}`) };
+  if (i < 8) return { label: fit(tx('zstats.scroll', { a: scrollEffect(g, i) }), tx('zstats.scroll2', { a: scrollShort(g, i) })) };
   // (plain: colour is kept for a member's state)
-  if (i < 0x10) return { label: fit(`Potion: ${POTION_LONG[i - 8]}`, `Potion: ${POTION_EFFECTS[i - 8]}`) };
+  if (i < 0x10) return { label: fit(tx('zstats.potion', { a: POTION_LONG[i - 8] }), tx('zstats.potion', { a: POTION_EFFECTS[i - 8] })) };
   if (i > 0x14 && i < 0x1d) return { label: `Moonstone ${i - 0x15}` };
   if (i === TORCHES) return { label: `Torches${many}${g.torchReady ? ' (readied)' : ''}` };
   const table = g.data.table(0x1916, 0x26)[i]?.trim() ?? '';
@@ -1005,7 +1006,7 @@ async function pickFromMenu(g: Game, m: number, mode: number): Promise<number> {
           items.findIndex((it) => it.enabled),
         );
       // Low in the view, scrolling, as the command menu and the spells are (menu.ts playRows).
-      const pick = await choose(g, mode === 0x52 ? 'Ready' : 'Items', items, at, false, playRows(g));
+      const pick = await choose(g, mode === 0x52 ? tx('zstats.ready') : tx('zstats.items'), items, at, false, playRows(g));
       if (pick < 0) break;
       at = pick;
       picked = onItem = held[pick];

@@ -8,6 +8,7 @@
  * is read from the player's own files; the notes are the port's, each saying what the code does.
  */
 
+import { t as tx, lazy } from '../i18n/index.ts';
 import type { Game } from './game.ts';
 import { drawVitals, Win } from './frame.ts';
 import { Colour } from '../ui/colours.ts';
@@ -25,21 +26,28 @@ const TOP = [0, 1, 2, 3, 4, 5];
 const FOOT = [7, 8];
 
 /** How an armament of each kind (the table at 0x1a7e) is held or worn. */
-const HELD: Record<number, string> = { 0x80: 'Helm', 0x40: 'Armour', 0x20: 'One hand', 0x30: 'Two hands', 4: 'Amulet', 2: 'Ring' };
+const HELD: Record<number, string> = lazy(() => ({
+  0x80: tx('readycard.helm'),
+  0x40: tx('readycard.armour'),
+  0x20: tx('readycard.oneHand'),
+  0x30: tx('readycard.twoHands'),
+  4: tx('readycard.amulet'),
+  2: tx('readycard.ring'),
+}));
 
 /** What an armament does beyond its numbers (combat.ts, time.ts, zstats.ts equip), two lines at most. */
-const POWERS: Record<number, string[]> = {
-  0x0f: ['Only it guards', 'in Doom'], // armourClass: in Doom a member's armour counts only with it on
-  0x23: ['Always hits', 'Charms wielder'], // the Chaos Sword: hitRoll's sure hit, and its wielder not his own
-  0x27: ['Sure kill, then', 'it shatters'], // 99 damage, and "Thy sword hath shattered!"
-  0x28: ['Always hits', 'Does no harm'], // a sure hit for no damage
-  0x2a: ['Unseen in fight', 'May vanish'], // ringTurn; a ring may vanish as a fight begins
-  0x2b: ['Adds defence'],
-  0x2c: ['Heals slowly', 'May vanish'], // a point now and then, in a fight and out
-  0x2d: ['Turns magic 1/2'], // half of a magic foe's missiles turned back
-  0x2e: ['Adds defence'],
-  0x2f: ['Holds no power'], // nothing in the game reads it
-};
+const POWERS: Record<number, string[]> = lazy(() => ({
+  0x0f: [tx('readycard.onlyItGuards'), tx('readycard.inDoom')], // armourClass: in Doom a member's armour counts only with it on
+  0x23: [tx('readycard.alwaysHits'), tx('readycard.charmsWielder')], // the Chaos Sword: hitRoll's sure hit, and its wielder not his own
+  0x27: [tx('readycard.sureKillThen'), tx('readycard.itShatters')], // 99 damage, and "Thy sword hath shattered!"
+  0x28: [tx('readycard.alwaysHits'), tx('readycard.doesNoHarm')], // a sure hit for no damage
+  0x2a: [tx('readycard.unseenInFight'), tx('readycard.mayVanish')], // ringTurn; a ring may vanish as a fight begins
+  0x2b: [tx('readycard.addsDefence')],
+  0x2c: [tx('readycard.healsSlowly'), tx('readycard.mayVanish')], // a point now and then, in a fight and out
+  0x2d: [tx('readycard.turnsMagic')], // half of a magic foe's missiles turned back
+  0x2e: [tx('readycard.addsDefence')],
+  0x2f: [tx('readycard.holdsNoPower')], // nothing in the game reads it
+}));
 
 /** A weapon of magic: undead take its full harm, half of any other's (combat.ts attackWith, damage). */
 const MAGIC = 0x23;
@@ -75,7 +83,7 @@ export function cardLines(g: Game, m: number, item: number): { top: string[]; fo
   const name = long.length <= W ? long : (shortArmNames(g)[item]?.trim() ?? '');
   // Arrows and quarrels are not held at all: drawn by what shoots them.
   if (item === 0x1b || item === 0x1d)
-    return { top: [name.padStart((W + name.length) >> 1)], foot: [item === 0x1b ? 'For bows' : 'For crossbows'] };
+    return { top: [name.padStart((W + name.length) >> 1)], foot: [item === 0x1b ? tx('readycard.forBows') : tx('readycard.forCrossbows')] };
   const on = wears(g, m, item);
   const packed = on ? [] : packedFor(g, m, item);
   const out = packed ?? placesFor(g, m, item).filter((k) => e[k] !== 0xff);
@@ -87,30 +95,31 @@ export function cardLines(g: Game, m: number, item: number): { top: string[]; fo
   const top = [name.padStart((W + name.length) >> 1)];
   const attack = attackOf(g, item);
   const lost = sum((i) => attackOf(g, i));
-  if (weapon || attack > 0 || lost > 0) top.push(stat('Attack', attack, was(lost), more));
+  if (weapon || attack > 0 || lost > 0) top.push(stat(tx('readycard.attack'), attack, was(lost), more));
   const guards = sum((i) => def[i]);
-  if (!weapon || def[item] > 0 || guards > 0) top.push(stat('Defence', def[item], was(guards), more));
+  if (!weapon || def[item] > 0 || guards > 0) top.push(stat(tx('readycard.defence'), def[item], was(guards), more));
   if (weapon) {
     const shot = gone.filter((i) => attackOf(g, i) > 0 || g.data.bytes(0x1664, 0x38)[i] > 0);
-    top.push(stat('Range', rangeOf(g, item), was(shot.length ? Math.max(...shot.map((i) => rangeOf(g, i))) : 0), more));
+    top.push(stat(tx('readycard.range'), rangeOf(g, item), was(shot.length ? Math.max(...shot.map((i) => rangeOf(g, i))) : 0), more));
   }
-  top.push(stat('Weight', weight[item], was(sum((i) => weight[i])), (a, b) => a < b));
-  top.push(on ? (kind === 0x20 || kind === 0x30 ? 'In hand' : 'Worn') : (HELD[kind] ?? ''));
+  top.push(stat(tx('readycard.weight'), weight[item], was(sum((i) => weight[i])), (a, b) => a < b));
+  top.push(on ? (kind === 0x20 || kind === 0x30 ? tx('readycard.inHand') : tx('readycard.worn')) : (HELD[kind] ?? ''));
   const foot: string[] = [];
   // What the game would refuse (zstats.ts canReady): armour on or off in a fight, more than the member can carry.
   const inFight = s.mapId > 0x7f && s.battleWon === 0;
-  if (inFight && ((item >= 9 && item <= 0xf) || out.some((k) => k <= 1))) foot.push('Not in a fight');
-  if (!packed) foot.push('Too heavy');
-  if (item === 0x1a || item === 0x24) foot.push(hasAmmo(g, item) ? `Arrows ${ammoHeld(g, 0x1b)}` : 'No arrows');
-  if (item === 0x1c) foot.push(hasAmmo(g, item) ? `Quarrels ${ammoHeld(g, 0x1d)}` : 'No quarrels');
+  if (inFight && ((item >= 9 && item <= 0xf) || out.some((k) => k <= 1))) foot.push(tx('readycard.notInAFight'));
+  if (!packed) foot.push(tx('readycard.tooHeavy'));
+  if (item === 0x1a || item === 0x24)
+    foot.push(hasAmmo(g, item) ? tx('readycard.arrows', { a: ammoHeld(g, 0x1b) }) : tx('readycard.noArrows'));
+  if (item === 0x1c) foot.push(hasAmmo(g, item) ? tx('readycard.quarrels', { a: ammoHeld(g, 0x1d) }) : tx('readycard.noQuarrels'));
   if (THROWN.includes(item)) {
-    foot.push('Thrown, used up');
-    if (keepsLastThrow(g.options) && THROWN_KEPT.includes(item)) foot.push('Last one kept');
+    foot.push(tx('readycard.thrownUsedUp'));
+    if (keepsLastThrow(g.options) && THROWN_KEPT.includes(item)) foot.push(tx('readycard.lastOneKept'));
   }
-  if (item === 0x26) foot.push('Thrown, returns');
+  if (item === 0x26) foot.push(tx('readycard.thrownReturns'));
   foot.push(...(POWERS[item] ?? []));
-  if (item >= MAGIC && item <= 0x29 && !POWERS[item]) foot.push('Full vs undead');
-  if (g.data.bytes(0x169c, 0x38)[item] === 8) foot.push('Str to hit'); // combat.ts stat: strength, not dexterity
+  if (item >= MAGIC && item <= 0x29 && !POWERS[item]) foot.push(tx('readycard.fullVsUndead'));
+  if (g.data.bytes(0x169c, 0x38)[item] === 8) foot.push(tx('readycard.strToHit')); // combat.ts stat: strength, not dexterity
   return { top: top.slice(0, TOP.length), foot: foot.slice(0, FOOT.length) };
 }
 
@@ -144,7 +153,7 @@ function drawCard(g: Game, { top, foot }: { top: string[]; foot: string[] }): vo
  * arrows") or whether it is melee or ranged, and the arrows or quarrels left; or why it would take up nothing.
  */
 export function switchCardLines(g: Game, m: number, plan: SwitchPlan | string): { top: string[]; foot: string[] } {
-  if (typeof plan === 'string') return { top: ['Switch Weapon'.padStart((W + 13) >> 1)], foot: [plan] };
+  if (typeof plan === 'string') return { top: [tx('readycard.switchWeapon').padStart((W + 13) >> 1)], foot: [plan] };
   const def = g.data.bytes(0x1634, 0x30);
   const weight = g.data.bytes(0x1aae, 0x30);
   const names = g.data.table(0x17f6, 0x30);
@@ -159,7 +168,7 @@ export function switchCardLines(g: Game, m: number, plan: SwitchPlan | string): 
   });
   top.push(
     stat(
-      'Attack',
+      tx('readycard.attack'),
       sum(plan.items, (i) => attackOf(g, i)),
       sum(now, (i) => attackOf(g, i)),
       more,
@@ -167,25 +176,25 @@ export function switchCardLines(g: Game, m: number, plan: SwitchPlan | string): 
   );
   top.push(
     stat(
-      'Defence',
+      tx('readycard.defence'),
       sum(plan.items, (i) => def[i]),
       sum(now, (i) => def[i]),
       more,
     ),
   );
-  top.push(stat('Range', reach(plan.items), reach(now), more));
+  top.push(stat(tx('readycard.range'), reach(plan.items), reach(now), more));
   top.push(
     stat(
-      'Weight',
+      tx('readycard.weight'),
       sum(plan.items, (i) => weight[i]),
       sum(now, (i) => weight[i]),
       (a, b) => a < b,
     ),
   );
-  const foot = [plan.missing ?? (plan.to === 'ranged' ? 'Ranged' : 'Melee')];
-  if (plan.items.some((i) => i === 0x1a || i === 0x24)) foot.push(`Arrows ${ammoHeld(g, 0x1b)}`);
-  else if (plan.items.includes(0x1c)) foot.push(`Quarrels ${ammoHeld(g, 0x1d)}`);
-  else if (plan.items.some((i) => THROWN.includes(i))) foot.push('Thrown, used up');
+  const foot = [plan.missing ?? (plan.to === 'ranged' ? tx('readycard.ranged') : tx('readycard.melee'))];
+  if (plan.items.some((i) => i === 0x1a || i === 0x24)) foot.push(tx('readycard.arrows', { a: ammoHeld(g, 0x1b) }));
+  else if (plan.items.includes(0x1c)) foot.push(tx('readycard.quarrels', { a: ammoHeld(g, 0x1d) }));
+  else if (plan.items.some((i) => THROWN.includes(i))) foot.push(tx('readycard.thrownUsedUp'));
   return { top: top.slice(0, TOP.length), foot: foot.slice(0, FOOT.length) };
 }
 
