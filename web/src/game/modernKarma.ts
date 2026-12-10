@@ -13,6 +13,7 @@
  * virtue, which the log names and The Path remembers.
  */
 
+import { t as tx, lazy } from '../i18n/index.ts';
 import type { Game } from './game.ts';
 import { Colour } from '../ui/colours.ts';
 
@@ -113,25 +114,25 @@ export function karmaInUse(g: Game): number {
  * member's experience from 98 (shops.ts); the words are 1988's own, from the messages Lord British and the camp's old
  * man give by it (KARMA.DAT).
  */
-export const PATH_TIERS: { from: number; word: string; about: string }[] = [
-  { from: 98, word: 'Enlightened', about: 'An Avatar in all but name.' },
-  { from: 75, word: 'Wise', about: "Thou walkest the Path. Death's embrace yet costs thee something." },
-  { from: 50, word: 'Seeker', about: 'Some still deem thee unworthy of their deepest secrets.' },
-  { from: 20, word: 'Misguided', about: 'The wise keep their counsel from thee.' },
-  { from: 0, word: 'Strayed', about: 'Thou hast strayed far from the Path. Few will trust thee.' },
-];
+export const PATH_TIERS: { from: number; word: string; about: string }[] = lazy(() => [
+  { from: 98, word: tx('karma.enlightened'), about: tx('karma.anAvatarInAll') },
+  { from: 75, word: tx('karma.wise'), about: tx('karma.thouWalkestThePath') },
+  { from: 50, word: tx('karma.seeker'), about: tx('karma.someStillDeemThee') },
+  { from: 20, word: tx('karma.misguided'), about: tx('karma.theWiseKeepTheir') },
+  { from: 0, word: tx('karma.strayed'), about: tx('karma.thouHastStrayedFar') },
+]);
 
 /** The Path's tier for a karma (PATH_TIERS). */
 export const pathTier = (karma: number): { word: string; about: string } => PATH_TIERS.find((t) => karma >= t.from) ?? PATH_TIERS[4];
 
 /** The Quest's tiers: the hero's journey, from nothing at a new game to the end (each word short, for its line). */
-export const QUEST_TIERS: { from: number; word: string; about: string }[] = [
-  { from: 90, word: 'Legend', about: 'Thy deeds shall be sung for an age.' },
-  { from: 65, word: 'Champion', about: 'Few have walked so far.' },
-  { from: 40, word: 'Proven', about: 'Britannia begins to speak thy name.' },
-  { from: 15, word: 'Wayfarer', about: 'The road is long, and thou art upon it.' },
-  { from: 0, word: 'Untried', about: 'Thy journey hath only begun.' },
-];
+export const QUEST_TIERS: { from: number; word: string; about: string }[] = lazy(() => [
+  { from: 90, word: tx('karma.legend'), about: tx('karma.thyDeedsShallBe') },
+  { from: 65, word: tx('karma.champion'), about: tx('karma.fewHaveWalkedSo') },
+  { from: 40, word: tx('karma.proven'), about: tx('karma.britanniaBeginsToSpeak') },
+  { from: 15, word: tx('karma.wayfarer'), about: tx('karma.theRoadIsLong') },
+  { from: 0, word: tx('karma.untried'), about: tx('karma.thyJourneyHathOnly') },
+]);
 
 /** A pool's tier: the Quest's by the journey (QUEST_TIERS), the others by the Path (PATH_TIERS). */
 export const poolTier = (pool: Pool, value: number): { word: string; about: string } =>
@@ -202,7 +203,7 @@ export function journalUpdated(g: Game): void {
   if (said === g.turnsTaken) return;
   journalSaid.set(g, g.turnsTaken);
   if (g.text.win.x !== 0) g.printChar('\n');
-  g.print('Journal updated\n');
+  g.print(tx('karma.journalUpdated'));
 }
 const journalSaid = new WeakMap<Game, number>();
 
