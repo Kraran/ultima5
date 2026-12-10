@@ -6,6 +6,8 @@
  * keyboard, in the DOS game's key codes.
  */
 
+import { isWide, letterOf as wideLetter } from '../i18n/chars.ts';
+import { setAsciiOnly } from '../i18n/index.ts';
 import { ViewGlide } from './viewGlide.ts';
 import { Holds, losesKeyUps } from './holds.ts';
 import { signInk, tinted } from './colours.ts';
@@ -750,6 +752,7 @@ export class Screen implements Platform {
 
   /** The font chosen (Options.font): the letters set again in it, the story pages too where it is one for reading. */
   setFont(font: FontChoice): void {
+    setAsciiOnly(font === 'dos'); // the game's own letters have no accents (i18n)
     if (font === this.font) return;
     this.font = font;
     this.theme();
@@ -1671,9 +1674,9 @@ export class Screen implements Platform {
     const faces = standard || lettered;
     this.fb.letterOf = faces
       ? (font, code) =>
-          font === 0 && code >= 0x21 && code <= 0x7a
+          font === 0 && ((code >= 0x21 && code <= 0x7a) || isWide(code))
             ? lettered
-              ? { face: 'mono', text: String.fromCharCode(code) }
+              ? { face: 'mono', text: wideLetter(code) }
               : null
             : font === 0 && code >= 0x18 && code <= 0x1b
               ? lettered

@@ -7,6 +7,7 @@
  */
 
 import { storageKey } from '../brand.ts';
+import { LANGUAGES, type Language } from '../i18n/index.ts';
 import { INPUT_PACE_NAMES, type InputPace } from '../ui/holds.ts';
 import type { Suite } from '../audio/sfxKeys.ts';
 import type { Soundtrack } from '../audio/soundtracks.ts';
@@ -122,6 +123,8 @@ export interface Options {
    * (combat.ts blessings).
    */
   quickFights: boolean;
+  /** The engine's own words: English or French (the fork's, i18n). The game's own text stays as its files have it. */
+  language: Language;
 }
 
 export type Dialog = 'play' | 'log';
@@ -380,6 +383,7 @@ export const DEFAULTS: Options = {
   maxInput: 'medium',
   smoothMotion: true,
   quickFights: false,
+  language: 'en',
 };
 
 /** What settings kept by an earlier build may carry besides the Options they became. */
@@ -455,6 +459,7 @@ export function normaliseOptions(from: Saved): Partial<Options> {
   if (saved.maxInput !== undefined && !INPUT_PACE_NAMES.includes(saved.maxInput)) delete saved.maxInput;
   if (saved.smoothMotion !== undefined && typeof saved.smoothMotion !== 'boolean') delete saved.smoothMotion;
   if (saved.quickFights !== undefined && typeof saved.quickFights !== 'boolean') delete saved.quickFights;
+  if (saved.language !== undefined && !LANGUAGES.includes(saved.language)) delete saved.language;
   // Settings from when one Scanlines served both looks: a player already in the PC (1988) look keeps what they
   // see; the rest find them on there the first time they switch.
   if (saved.pcScanlines === undefined && saved.tileSet === 'original') saved.pcScanlines = saved.scanlines ?? DEFAULTS.scanlines;

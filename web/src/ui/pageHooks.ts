@@ -7,6 +7,7 @@
  * shown. And the controllers: a gamepad, and the touch pad on a touch.
  */
 
+import { setLanguage } from '../i18n/index.ts';
 import { padNotice } from './padNotice.ts';
 import { storageKey } from '../brand.ts';
 import { INPUT_PACES } from './holds.ts';
@@ -351,6 +352,7 @@ export function installPageHooks(g: GameCore, screen: Screen, canvas: HTMLCanvas
     sound.setEffects(effectsOf(o.soundChoice), o.effectsLevel);
     sound.setMusicVoice(soundtrackOf(o.soundChoice));
     sound.setMusic(o.musicLevel);
+    setLanguage(o.language);
     screen.setFont(o.font);
     screen.setTileArt(o.tileSet, o.tiles);
     g.draw.avatar?.(g.appearance, g.play.avatarLady?.() ?? false);

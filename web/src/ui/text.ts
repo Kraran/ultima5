@@ -250,7 +250,7 @@ export class Text {
           w.center = false;
           return;
       }
-      ch &= 0x7f;
+      if (ch <= 0xff) ch &= 0x7f; // past 0xff, a letter of the fork's own (i18n/chars.ts)
     }
     if (ch !== 0x0a) {
       if (ch !== 0x0d) {

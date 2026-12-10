@@ -180,6 +180,7 @@ export default defineConfig(({ mode }) => ({
   test: {
     environment: 'node',
     include: tests(mode),
+    setupFiles: ['tests/vitest.setup.ts'],
     // A CI runner's few cores run many test files at once, and the heavier drawing tests overrun the 5 s default there.
     testTimeout: process.env.CI ? 30000 : 5000,
   },

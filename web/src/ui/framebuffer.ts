@@ -20,6 +20,7 @@
  * back with it.
  */
 
+import { asciiGlyph, isWide } from '../i18n/chars.ts';
 import { carve, plate, type CarveStyle } from './carve.ts';
 import { GLYPH_SIZE, type Font } from '../data/font.ts';
 import { EGA_PALETTE } from '../data/tiles.ts';
@@ -991,6 +992,10 @@ export class Framebuffer {
    * a rune letter is drawn as read - it was read when it was first shown, or would have been.
    */
   glyph(font: number, code: number, column: number, row: number, fg: number, bg: number, again = false): void {
+    // A letter of the fork's own (i18n/chars.ts): the DOS font draws its plain ASCII, a font the letter itself.
+    const wide = isWide(code);
+    const own = code;
+    if (wide) code = asciiGlyph(code);
     const rows = this.fonts[font].rows;
     const x = column * GLYPH_SIZE;
     const y = row * GLYPH_SIZE;
@@ -1033,7 +1038,7 @@ export class Framebuffer {
     // and the letter is kept over the cell - a rune with the English it will give way to. On a wall, a sign is carved
     // into the colour page from the faces' own shapes (letterMask), which must hold it.
     const fits = x + GLYPH_SIZE <= WIDTH && y + GLYPH_SIZE <= HEIGHT;
-    const set = fits ? (this.letterOf?.(font, c7) ?? null) : null;
+    const set = fits ? (this.letterOf?.(font, wide ? own : c7) ?? null) : null;
     const letters = this.letters[this.page];
     letters.delete(cellKey(x, y));
     if (set && !onWall) {

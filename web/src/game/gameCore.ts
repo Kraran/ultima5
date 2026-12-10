@@ -502,9 +502,9 @@ export class GameCore {
       this.heldText += String.fromCharCode(code);
       return;
     }
-    if ((code === 0x0a || (code >= 0x20 && code < 0x7f)) && this.routed(String.fromCharCode(code))) return;
-    if (code === 0x0a || (code >= 0x20 && code < 0x7f)) this.remember(String.fromCharCode(code));
-    if (this.recording !== null && this.recorded() && (code === 0x0a || (code >= 0x20 && code < 0x7f)))
+    if ((code === 0x0a || (code >= 0x20 && code < 0x7f) || code > 0xff) && this.routed(String.fromCharCode(code))) return;
+    if (code === 0x0a || (code >= 0x20 && code < 0x7f) || code > 0xff) this.remember(String.fromCharCode(code));
+    if (this.recording !== null && this.recorded() && (code === 0x0a || (code >= 0x20 && code < 0x7f) || code > 0xff))
       this.recording += String.fromCharCode(code);
     this.p.text.printChar(code);
   }
