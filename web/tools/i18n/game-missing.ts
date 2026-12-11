@@ -13,6 +13,7 @@ import { DataOvl } from '../../src/data/dataOvl.ts';
 import { DATA_OVL_FR } from '../../src/i18n/game/dataOvl.fr.ts';
 import { DAT_FR } from '../../src/i18n/game/dat.fr.ts';
 import { SIGNS_FR } from '../../src/i18n/game/signs.fr.ts';
+import { TLK_FR } from '../../src/i18n/game/tlk.fr.ts';
 
 const dir = process.argv[2] ?? join(import.meta.dirname, '../../../gamedata/ultima5');
 const ovl = new DataOvl(new Uint8Array(readFileSync(join(dir, 'DATA.OVL'))));
@@ -89,4 +90,19 @@ for (const name of ['LOOK2.DAT', 'KARMA.DAT', 'MISCMSG.DAT', 'STORY.DAT', 'QUEST
   }
   console.log(`SIGNS.DAT: ${signs - missing.length} of ${signs} signs in French`);
   for (const at of missing) console.log(`  missing ${at}`);
+}
+
+// The conversations (.TLK): each file's townsmen, those with French, and their strings in French.
+for (const [n, name] of ['TOWNE.TLK', 'DWELLING.TLK', 'CASTLE.TLK', 'KEEP.TLK'].entries()) {
+  const f = new Uint8Array(readFileSync(join(dir, name)));
+  const count = f[0] | (f[1] << 8);
+  let done = 0;
+  let strings = 0;
+  for (let i = 0; i < count; i++) {
+    const c = TLK_FR[`${n}:${f[2 + i * 4] | (f[3 + i * 4] << 8)}`];
+    if (!c) continue;
+    done++;
+    strings += Object.keys(c.s).length;
+  }
+  console.log(`${name}: ${done} of ${count} conversations in French (${strings} strings)`);
 }
