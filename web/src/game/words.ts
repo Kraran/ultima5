@@ -24,6 +24,7 @@
 import type { GameCore } from './gameCore.ts';
 import { lexicon } from './lexicon.ts';
 import { saysWord } from './saysWord.ts';
+import { withStubs } from '../i18n/game/talk.ts';
 
 /**
  * What a well grants (look.ts): a horse, and the five jokes Origin left
@@ -302,7 +303,7 @@ export class Vocabulary {
   learn(g: GameCore, text: string): number {
     const answers = answerable(g);
     let added = 0;
-    for (const word of wordsIn(text)) {
+    for (const word of wordsIn(withStubs(text))) {
       const k = key(word);
       if (!k || this.known.has(k)) continue;
       // The word itself, or the stub of it the game answers to - as heard, or without its apostrophes (R'hien).

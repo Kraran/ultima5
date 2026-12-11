@@ -12,6 +12,7 @@
  */
 
 import { t as tx } from '../i18n/index.ts';
+import { frenchScript, talkFr, typedToStub } from '../i18n/game/talk.ts';
 import { POTION_LONG, scrollEffect } from './magic.ts';
 import { drawVitals, updateFrame } from './frame.ts';
 import { Game } from './game.ts';
@@ -84,6 +85,8 @@ export class TalkState {
   keysBefore: number | null = null;
   /** Where in the script each line spoken this conversation began: its clues heard, for the journal (placeClues.ts). */
   spokeAt = new Set<number>();
+  /** A French script's letters beyond ASCII, by the code under 0x20 that stands for each (i18n/game/talk.ts); null in English. */
+  letters: number[] | null = null;
 }
 
 /**
@@ -168,6 +171,7 @@ export function loadScript(g: Game, npcTalk: number): void {
   let at = 2;
   for (let i = 1; (file[at] | (file[at + 1] << 8)) !== npcTalk && i <= count; i++) at += 4;
   const offset = file[at + 2] | (file[at + 3] << 8);
+  if (t.script.length !== 0x400) t.script = new Uint8Array(0x400); // (a French script may be longer)
   t.script.fill(0);
   t.script.set(file.subarray(offset, offset + 0x400));
   let end = file.length;
@@ -181,6 +185,9 @@ export function loadScript(g: Game, npcTalk: number): void {
   const grown = fixScript(t.script, name);
   // Their own words as they now say them (a word put right is theirs; Weblock's stray "hass" is not).
   t.own = new Set(scriptSpeech(t.script.subarray(0, Math.min(end - offset + grown, 0x400)), g.data.table(0x24ea, 0x80)));
+  const fr = frenchScript(t.labels, t.script.subarray(0, Math.min(end - offset + grown, 0x400)));
+  if (fr) [t.script, t.letters] = [fr.script, fr.letters];
+  else t.letters = null;
 }
 
 // --- Printing words ---------------------------------------------------------------------
@@ -196,7 +203,7 @@ function flushWord({ g, t }: Talk): void {
     if (runes) g.text.ink = RUNE_INK[runeKind(runes)];
     for (const b of t.word) {
       g.text.font = (b & 0x80) === 0 ? 1 : 0;
-      const c = b & 0x7f;
+      const c = b > 0xff ? b : b & 0x7f;
       if (g.text.win.x !== 0 || c !== 0x20) {
         if (t.lastX < 0xf || c !== 0x0a) {
           if (c !== 0x0a) t.lastX = g.text.win.x;
@@ -510,7 +517,7 @@ async function readWords(k: Talk): Promise<void> {
 async function partyWords(k: Talk): Promise<void> {
   const { g, t } = k;
   if (g.options.input !== 'controller') {
-    t.typed = await getString(g, 0xf);
+    t.typed = typedToStub(await getString(g, 0xf), t.labels);
     return;
   }
   // What has been said so far in this conversation is learnt before the choice is offered, so that a word a
@@ -534,7 +541,7 @@ async function partyWords(k: Talk): Promise<void> {
   } else t.typed = await sayMenu(g, keywordsOf(k), t.own);
   // In the log, what was said - or with the Dialog setting's Play, the menu's label for it, as the menu showed it
   // (":Busboy", not the word said, "busboy"; the port's). The townsman is told the word either way.
-  if (t.typed !== '\x1b') g.print(speech.speechOn(g) && t.echo !== null ? t.echo : t.typed);
+  if (t.typed !== '\x1b') g.print((speech.speechOn(g) || talkFr(t.labels)) && t.echo !== null ? t.echo : t.typed);
   t.echo = null;
   g.printChar('\n');
 }
@@ -1094,7 +1101,10 @@ async function processChar(k: Talk, b: number): Promise<number> {
         t.label = b;
         return question(k);
       }
-      if (b < 0x81) {
+      if (b < 0x20 && t.letters) {
+        await addSpoken(k, t.letters[b] ?? 0xbf);
+        t.afterWord = 0;
+      } else if (b < 0x81) {
         await addSpoken(k, 0xa0);
         const word = g.data.table(0x24ea, 0x80)[b - 1] ?? '';
         for (const c of word) await addSpoken(k, c.charCodeAt(0) | 0x80);

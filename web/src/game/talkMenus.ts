@@ -11,6 +11,8 @@ import type { Keyword } from './talk.ts';
 import { sayable, talksBackwards } from './words.ts';
 import { townsfolkSaying } from './ultima5Lexicon.ts';
 import { KEYWORD_LABELS } from './keywordLabels.ts';
+import { t } from '../i18n/index.ts';
+import { frenchLabel } from '../i18n/game/talk.ts';
 import { EITHER_ANSWERS, OPEN_ANSWERS } from './openAnswers.ts';
 import { talkMenu } from './speech.ts';
 import { merchantSpeaking } from './merchantSpeech.ts';
@@ -35,8 +37,8 @@ export async function sayMenu(g: Game, keywords: Keyword[], own?: ReadonlySet<st
     lines.push({ item: { label, dim }, word, standard, mark });
   };
   // Name and Job first (Work says what Job says, and Thank takes leave as Bye does, so neither is offered twice).
-  add('Name', 'NAME', 'name', true);
-  add('Job', 'JOB', 'job', true);
+  add(t('talk.sayName'), 'NAME', 'name', true);
+  add(t('talk.sayJob'), 'JOB', 'job', true);
   // Words that lead to the same reply are offered once: the first of them the player knows. It greys once the reply
   // has been heard, by whichever of them it was asked.
   const heard = new Set<string>();
@@ -58,6 +60,14 @@ export async function sayMenu(g: Game, keywords: Keyword[], own?: ReadonlySet<st
     // Nor a stub spelt with full stops (Jimmy of Trinsic's "H.M."): its letters alone are some other word ("hm"), and
     // its fellow without them ("hms") is offered for the same answer.
     if (stub.includes('.')) return;
+    // In French, labelled with the conversation's French word for it (i18n/game/talk.ts), once it has been heard.
+    const french = frenchLabel(g.talk.labels, stub);
+    if (french !== undefined) {
+      if (!french || offered.has(dest) || !g.words.forStub(stub)) return;
+      offered.add(dest);
+      add(french.charAt(0).toUpperCase() + french.slice(1), stub.toUpperCase(), i, false, heard.has(dest));
+      return;
+    }
     // Labelled with the townsman's own word for it, where it has been heard (words.ts forStub) - or, reviewed as no
     // label (keywordLabels.ts), by the next of the keywords that share its answer.
     const reviewed = KEYWORD_LABELS[g.talk.labels + stub.toUpperCase()];
@@ -82,10 +92,10 @@ export async function sayMenu(g: Game, keywords: Keyword[], own?: ReadonlySet<st
   lines.sort((a, b) => rank(a) - rank(b));
   // Taking leave last - or first, where everything this townsman answers has been heard: nothing is left to ask.
   const done = lines.every((l) => l.item.dim);
-  const leave: Item = { label: 'Take leave' };
+  const leave: Item = { label: t('talk.takeLeave') };
   const items = done ? [leave, ...lines.map((l) => l.item)] : [...lines.map((l) => l.item), leave];
   // Low in the view, framed as the townsman's words are above it: the party and they in sight between (speech.ts).
-  const at = await choose(g, 'Say', items, 0, false, talkMenu(g));
+  const at = await choose(g, t('talk.say'), items, 0, false, talkMenu(g));
   const line = at < 0 ? undefined : lines[done ? at - 1 : at];
   // The label chosen, for the log to echo as the menu showed it (talk.ts partyWords): backing out is Take leave.
   g.talk.echo = line ? line.item.label : leave.label;
@@ -125,7 +135,8 @@ export async function answerMenu(
     // its own letters in other orders, and a wrong one greys once it has been tried. Easier than the original, and
     // meant to be: a controller has no way to spell, and no way out of a question asked for ever.
     for (const stub of expected) {
-      if (/^(y|ye|yes|n|no)$/i.test(stub)) lines.push(/^y/i.test(stub) ? { label: 'Yes', word: 'YES' } : { label: 'No', word: 'NO' });
+      if (/^(y|ye|yes|n|no)$/i.test(stub))
+        lines.push(/^y/i.test(stub) ? { label: t('talk.yes'), word: 'YES' } : { label: t('talk.no'), word: 'NO' });
       else for (const word of scrambles(stub.toUpperCase())) if (!lines.some((l) => l.word === word)) lines.push({ label: word, word });
     }
     for (const l of lines) l.dim = riddle.tried.has(l.word);
@@ -137,7 +148,7 @@ export async function answerMenu(
     const either = EITHER_ANSWERS[key];
     if (either) for (const label of either) lines.push({ label, word: label.toUpperCase() });
     else if (written) for (const label of written) lines.push({ label, word: label.toUpperCase() });
-    else if (!open) lines.push({ label: 'Yes', word: 'YES' }, { label: 'No', word: 'NO' });
+    else if (!open) lines.push({ label: t('talk.yes'), word: 'YES' }, { label: t('talk.no'), word: 'NO' });
     for (const stub of either ? [] : expected) {
       // A letter alone is a way of saying yes (Malik's "o.k.?" listening for O), which Yes says: not a word to offer -
       // it would be any word that begins with it.
@@ -159,8 +170,8 @@ export async function answerMenu(
   // A question goes on being asked until it is answered; only a name may be kept to oneself - and a riddle may be
   // walked away from, which the original did not allow, since there the answer could always be typed.
   if (own) lines.push({ label: 'Say nothing', word: '' });
-  if (open) lines.push({ label: 'I know not', word: knowNot(expected) });
-  if (riddle || (open && again)) lines.push({ label: 'Take leave', word: LEAVE });
+  if (open) lines.push({ label: t('talk.knowNot'), word: knowNot(expected) });
+  if (riddle || (open && again)) lines.push({ label: t('talk.takeLeave'), word: LEAVE });
   const at = await choose(
     g,
     'Answer',
