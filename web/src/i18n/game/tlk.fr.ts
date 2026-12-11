@@ -6,6 +6,47 @@ export interface TalkFr {
 
 /** The conversations in French, by file and townsman ("0:8": TOWNE.TLK's 8th). */
 export const TLK_FR: Readonly<Record<string, TalkFr>> = {
+  '0:8': {
+    s: {
+      1: 'un jeune garçon.',
+      3: 'Je suis le garçon de salle.',
+      4: 'Adieu !',
+      6: 'Je nettoie les tables.',
+      8: 'Les tables.',
+      10: 'Celles avec la vaisselle sale.',
+      12: 'Celles sur les tables sales.',
+      14: 'Nos clients sont désordonnés !',
+      16: 'Ils mettent le désordre sur les tables.',
+      18: 'Ils mettent toujours le désordre !"\n\n{92}',
+      22: 'Il vit à Moonglow.',
+      24: 'Sur Dagger Isle.',
+      25: 'Bonjour, {81}, venez-vous pour manger ?',
+      26: 'Tant pis !',
+      28: 'Alors je vous en prie, prenez place !',
+      29: 'Allez-vous manger ici ?',
+      30: 'Tant pis !',
+      33: 'Allez-vous laisser du désordre ?',
+      34: 'Bien, alors prenez place, je vous prie !"\n{82}',
+      36: 'Vous verrez si je vous sers bien !"\n{82}',
+      37: 'Avez-vous cassé un verre ?',
+      38: 'Ne vous en faites pas, maladroit, je vais ramasser !',
+      41: 'Admirez-vous la belle verrerie ?',
+      43: "Avez-vous jamais ouï parler d'une épée de verre ?",
+      44: "Mon ami Malik, qui vit à Moonglow, connaissait un homme qui a tenté d'en faire une.",
+    },
+    k: {
+      BUS: 'garçon',
+      CLEA: 'nettoie',
+      TABL: 'tables',
+      DISH: 'vaisselle',
+      DIRT: 'sales',
+      MESS: 'désordre',
+      CUST: 'clients',
+      GLAS: 'verre',
+      MALI: 'malik',
+      MOON: 'moonglow',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
