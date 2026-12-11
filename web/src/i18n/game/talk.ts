@@ -88,6 +88,7 @@ export function withStubs(text: string, table: Readonly<Record<string, TalkFr>> 
 export function frenchScript(
   labels: string,
   script: Uint8Array,
+  words: readonly string[],
   fr: TalkFr | undefined = talkFr(labels),
 ): { script: Uint8Array<ArrayBuffer>; letters: number[] } | null {
   if (!fr) return null;
@@ -117,10 +118,33 @@ export function frenchScript(
     }
     return out;
   };
+  // A string kept has its dictionary's words (bytes under 0x81) spelt out, as processChar says them - a space before
+  // each, and before a letter after one - so that every byte under 0x20 is a French letter.
+  const spelt = (orig: number[]): number[] => {
+    const out: number[] = [];
+    let after = false;
+    for (let i = 0; i < orig.length; i++) {
+      const b = orig[i];
+      const args = b === 0x85 ? 3 : b === 0x86 || b === 0x8c ? 1 : b === 0xfe ? 2 : 0;
+      if (args) {
+        out.push(...orig.slice(i, i + args + 1));
+        i += args;
+        after = false;
+      } else if (b < 0x81 && (orig[0] !== 0x90 || i > 1)) {
+        out.push(0xa0, ...[...(words[b - 1] ?? '')].map((c) => c.charCodeAt(0) | 0x80));
+        after = true;
+      } else {
+        if (after && b >= 0xa0 && b < 0xfe) out.push(0xa0);
+        out.push(b);
+        after = false;
+      }
+    }
+    return out;
+  };
   const bytes: number[] = [];
   strings.forEach((orig, i) => {
     const s = fr.s[i];
-    if (s === undefined) bytes.push(...orig);
+    if (s === undefined) bytes.push(...(orig.some((b) => b < 0x20) ? spelt(orig) : orig));
     else bytes.push(...(orig[0] === 0x90 ? orig.slice(0, 2) : []), ...encode(s));
     bytes.push(0);
   });

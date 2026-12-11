@@ -185,7 +185,7 @@ export function loadScript(g: Game, npcTalk: number): void {
   const grown = fixScript(t.script, name);
   // Their own words as they now say them (a word put right is theirs; Weblock's stray "hass" is not).
   t.own = new Set(scriptSpeech(t.script.subarray(0, Math.min(end - offset + grown, 0x400)), g.data.table(0x24ea, 0x80)));
-  const fr = frenchScript(t.labels, t.script.subarray(0, Math.min(end - offset + grown, 0x400)));
+  const fr = frenchScript(t.labels, t.script.subarray(0, Math.min(end - offset + grown, 0x400)), g.data.table(0x24ea, 0x80));
   if (fr) [t.script, t.letters] = [fr.script, fr.letters];
   else t.letters = null;
 }

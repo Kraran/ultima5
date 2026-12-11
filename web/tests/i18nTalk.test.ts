@@ -7,9 +7,13 @@ import { TLK_FR } from '../src/i18n/game/tlk.fr.ts';
 /** A conversation of the test's own: a busboy whose keyword CLEA is "nettoie" in French. */
 const BUSBOY: TalkFr = { s: { 1: 'un garçon.', 3: 'Je nettoie les tables.', 6: 'Les tables où mange{81}.' }, k: { CLEA: 'nettoie' } };
 const hi = (s: string): number[] => [...s].map((c) => c.charCodeAt(0) | 0x80);
+/** The dictionary's words, for the script's bytes under 0x81 (DATA.OVL 0x24ea). */
+const WORDS = ['the', 'and'];
 /** Name, description, greeting, job, farewell, a keyword and its answer, a question listening for "y". */
 const SCRIPT = new Uint8Array([
   ...hi('Eb'),
+  0x01,
+  ...hi('Bard'),
   0,
   ...hi('x'),
   0,
@@ -73,7 +77,7 @@ describe('the conversations in French (i18n/game/talk.ts)', () => {
   });
 
   it("writes the French over the script's own strings, its keywords, answers and codes kept", () => {
-    const fr = frenchScript('0:1:', SCRIPT, BUSBOY)!;
+    const fr = frenchScript('0:1:', SCRIPT, WORDS, BUSBOY)!;
     const strings = (b: Uint8Array): number[][] => {
       const out: number[][] = [[]];
       for (const c of b)
@@ -82,7 +86,9 @@ describe('the conversations in French (i18n/game/talk.ts)', () => {
       return out;
     };
     const [orig, now] = [strings(SCRIPT), strings(fr.script)];
-    for (const i of [0, 2, 4, 5, 7, 8, 9, 10, 11]) expect(now[i]).toEqual(orig[i]);
+    for (const i of [2, 4, 5, 7, 8, 9, 10, 11]) expect(now[i]).toEqual(orig[i]);
+    // The dictionary's word in a string kept is spelt out: no byte under 0x20 but French letters.
+    expect(now[0]).toEqual(hi('Eb the Bard'));
     const read = (b: number[]): string =>
       b
         .map((c) => (c < 0x20 ? String.fromCharCode(fr.letters[c]) : c >= 0xa0 ? String.fromCharCode(c & 0x7f) : `{${c.toString(16)}}`))
@@ -94,14 +100,14 @@ describe('the conversations in French (i18n/game/talk.ts)', () => {
 
   it('folds the letters to ASCII in the DOS font (Retro)', () => {
     setAsciiOnly(true);
-    const fr = frenchScript('0:1:', SCRIPT, BUSBOY)!;
+    const fr = frenchScript('0:1:', SCRIPT, WORDS, BUSBOY)!;
     expect(fr.letters).toEqual([0]);
     expect(fr.script.every((c) => c === 0 || c >= 0x20)).toBe(true);
   });
 
   it('has nothing to say in English', () => {
     setLanguage('en');
-    expect(frenchScript('0:1:', SCRIPT)).toBeNull();
+    expect(frenchScript('0:1:', SCRIPT, WORDS)).toBeNull();
     expect(typedToStub('nom', '0:1:')).toBe('nom');
     expect(frenchLabel('0:1:', 'CLEA')).toBeUndefined();
   });
