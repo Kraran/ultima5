@@ -3,6 +3,7 @@ import { setAsciiOnly, setLanguage } from '../src/i18n/index.ts';
 import { gridSafe } from '../src/i18n/chars.ts';
 import { frenchLabel, frenchScript, typedToStub, withStubs, type TalkFr } from '../src/i18n/game/talk.ts';
 import { TLK_FR } from '../src/i18n/game/tlk.fr.ts';
+import { newGame } from './helpers.ts';
 
 /** A conversation of the test's own: a busboy whose keyword CLEA is "nettoie" in French. */
 const BUSBOY: TalkFr = { s: { 1: 'un garçon.', 3: 'Je nettoie les tables.', 6: 'Les tables où mange{81}.' }, k: { CLEA: 'nettoie' } };
@@ -117,5 +118,15 @@ describe('the conversations in French (i18n/game/talk.ts)', () => {
       const said = Object.values(c.s).join(' ').toLowerCase();
       for (const [stub, word] of Object.entries(c.k)) if (word) expect(said, `${who} ${stub}`).toContain(word.toLowerCase());
     }
+  });
+
+  it('learns a keyword from an accented word heard in French, as the log prints it', () => {
+    const { g } = newGame();
+    // (The log holds grid letters: the accents moved up to U+E0xx.)
+    g.words.learn(g, gridSafe("J'étudie les étoiles, au télescope. Un homme honnête, le Shadowlords."));
+    expect(g.words.forStub('tele')).toBeTruthy();
+    expect(g.words.forStub('star')).toBeTruthy();
+    expect(g.words.forStub('shad')).toBeTruthy();
+    expect(g.words.forStub('scep')).toBeNull();
   });
 });
