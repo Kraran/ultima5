@@ -401,4 +401,21 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       JOIN: 'joindre',
     },
   },
+  '2:8': {
+    s: {
+      1: 'un grand garde méchant, hargneux et laid !\n\n{91}',
+      4: 'Salut !',
+      5: 'Hé, vous !"\n\n{83}"Vous ne savez donc pas que c\'est une zone interdite ?',
+      7: 'Silence !"\n\n{83}"Vous n\'avez point le droit de monter ici !"\n\n{93}',
+      8: 'Allez-vous partir de vous-même, ou dois-je vous jeter du haut des remparts ?',
+      9: "J'ai pas saisi. M'avez-vous compris ? J'ai dit...\"\n\n{83}{93}",
+      13: '{8b}Vous avez eu votre chance !"\n{82}',
+      19: 'Descendez du toit, TOUT DE SUITE !"\n{82}',
+    },
+    k: {
+      THRO: 'jeter',
+      OWN: 'vous-même',
+      LEAV: 'partir',
+    },
+  },
 };
