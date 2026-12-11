@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { DataOvl } from '../../src/data/dataOvl.ts';
 import { DATA_OVL_FR } from '../../src/i18n/game/dataOvl.fr.ts';
 import { DAT_FR } from '../../src/i18n/game/dat.fr.ts';
+import { SIGNS_FR } from '../../src/i18n/game/signs.fr.ts';
 
 const dir = process.argv[2] ?? join(import.meta.dirname, '../../../gamedata/ultima5');
 const ovl = new DataOvl(new Uint8Array(readFileSync(join(dir, 'DATA.OVL'))));
@@ -70,4 +71,22 @@ for (const name of ['LOOK2.DAT', 'KARMA.DAT', 'MISCMSG.DAT', 'STORY.DAT', 'QUEST
   const missing = text.filter((at) => DAT_FR[name]?.[at] === undefined);
   console.log(`${name}: ${text.length - missing.length} of ${text.length} strings in French`);
   for (const at of missing) console.log(`  missing ${at}  ${JSON.stringify(read(at).slice(0, 60))}`);
+}
+
+// SIGNS.DAT: each place's signs, a record (map, level, x, y) then its text; a text of a new line alone is half a sign.
+{
+  const f = new Uint8Array(readFileSync(join(dir, 'SIGNS.DAT')));
+  let signs = 0;
+  const missing: number[] = [];
+  for (let at = 0x42; at + 4 < f.length; ) {
+    let end = f.indexOf(0, at + 4);
+    if (end < 0) end = f.length;
+    if (end - at - 4 > 1) {
+      signs++;
+      if (SIGNS_FR[at] === undefined && at !== 220) missing.push(at); // 220: Serpent's Pass, a place's name
+    }
+    at = end + 1;
+  }
+  console.log(`SIGNS.DAT: ${signs - missing.length} of ${signs} signs in French`);
+  for (const at of missing) console.log(`  missing ${at}`);
 }

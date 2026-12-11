@@ -7,7 +7,7 @@
  * the gem's map of the surroundings.
  */
 
-import { datString } from '../i18n/game/index.ts';
+import { datString, signsFile } from '../i18n/game/index.ts';
 import { actorSlots, actorTileAt } from './actors.ts';
 import { drawVitals, updateFrame } from './frame.ts';
 import { Game } from './game.ts';
@@ -295,7 +295,7 @@ export async function readSign(g: Game, z: number, x: number, y: number): Promis
     t.font = 0;
     return;
   }
-  const signs = g.data.files.get('SIGNS.DAT');
+  const signs = signsFile(g.data.files.get('SIGNS.DAT'));
   const start = u16(signs, s.mapId * 2);
   if (start === 0) {
     await printSign(g, new Uint8Array(0), -1);

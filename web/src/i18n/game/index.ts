@@ -9,6 +9,7 @@
 import { gameText, language } from '../index.ts';
 import { DATA_OVL_FR } from './dataOvl.fr.ts';
 import { DAT_FR } from './dat.fr.ts';
+import { SIGNS_FR } from './signs.fr.ts';
 
 /** The DATA.OVL string at `address`, in French where there is one; `english` (the player's own) otherwise. */
 export function ovlString(address: number, english: string): string {
@@ -22,4 +23,22 @@ export function datString(name: string, offset: number, english: string): string
   if (language() !== 'fr') return english;
   const fr = DAT_FR[name]?.[offset];
   return fr === undefined ? english : gameText(fr);
+}
+
+const signsDone = new WeakMap<Uint8Array, Uint8Array>();
+
+/** SIGNS.DAT with its signs in French where French is chosen: each sign's text as long as the player's, in place. */
+export function signsFile(english: Uint8Array): Uint8Array {
+  if (language() !== 'fr') return english;
+  let fr = signsDone.get(english);
+  if (!fr) {
+    fr = english.slice();
+    for (const [at, text] of Object.entries(SIGNS_FR)) {
+      const start = Number(at) + 4;
+      if (start + text.length > fr.length || fr[start + text.length] !== 0) continue;
+      for (let i = 0; i < text.length; i++) fr[start + i] = text.charCodeAt(i);
+    }
+    signsDone.set(english, fr);
+  }
+  return fr;
 }
