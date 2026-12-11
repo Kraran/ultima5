@@ -11,6 +11,7 @@
  */
 
 import { datString } from '../i18n/game/index.ts';
+import { language, t as tx } from '../i18n/index.ts';
 import * as modern from './modernKarma.ts';
 import { loadResource } from '../data/images.ts';
 import { actor, actorSlots, party, setActor } from './actors.ts';
@@ -759,16 +760,24 @@ async function proclamation(g: Game): Promise<void> {
   g.printChar(0xfd);
   g.printChar(0xfc);
   g.say(0x8332); // "Be it known that on\n"
-  out.add(g.t(0x8348)); // "the "
-  ordinal(g, out, s.day);
-  out.add(g.t(0x834e)); // " Day of\n"
-  out.add(g.t(0x8358)); // "the "
-  ordinal(g, out, s.month);
-  out.add(g.t(0x835e)); // " Month\n"
-  g.say(0x8366); // "of the Year\n"
-  numberWords(g, out, Math.trunc(s.year / 100));
-  out.add(g.t(0x8374)); // " Hundred\n"
-  numberWords(g, out, s.year % 100);
+  if (language() === 'fr') {
+    // The date in French (i18n/game): its words are not put together as the English ones are.
+    out.add(tx('story.proclaimDay', { a: s.day === 1 ? '1er' : `${s.day}e` }));
+    out.add(tx('story.proclaimMonth', { a: s.month === 1 ? '1er' : `${s.month}e` }));
+    g.say(0x8366); // the year's line
+    out.add(`${s.year}`);
+  } else {
+    out.add(g.t(0x8348)); // "the "
+    ordinal(g, out, s.day);
+    out.add(g.t(0x834e)); // " Day of\n"
+    out.add(g.t(0x8358)); // "the "
+    ordinal(g, out, s.month);
+    out.add(g.t(0x835e)); // " Month\n"
+    g.say(0x8366); // "of the Year\n"
+    numberWords(g, out, Math.trunc(s.year / 100));
+    out.add(g.t(0x8374)); // " Hundred\n"
+    numberWords(g, out, s.year % 100);
+  }
   out.add(g.t(0x837e)); // "\n\n"
   out.add(s.members[0].name);
   out.add(g.t(0x8382)); // " the Avatar\n\n"

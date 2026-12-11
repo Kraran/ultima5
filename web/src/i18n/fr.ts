@@ -1130,6 +1130,8 @@ export const fr: Partial<Record<Key, string>> = {
   'cmds.interrupted': 'Interrompu !\n',
   'items.here': 'Ici\n',
   'items.potionFound': 'potion : {a} !\n',
+  'story.proclaimDay': 'le {a} jour\n',
+  'story.proclaimMonth': 'du {a} mois\n',
   'input.pressA': 'Appuyez sur A\n',
   'input.pressEnter': 'Appuyez sur Entrée\n',
   'input.choose': 'Choisir',

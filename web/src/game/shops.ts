@@ -10,6 +10,7 @@
  * bytes of 0x80 up for dictionary words.
  */
 
+import { datString } from '../i18n/game/index.ts';
 import * as modern from './modernKarma.ts';
 import { withFullPanel } from './layout.ts';
 import { freeActor } from './actors.ts';
@@ -69,7 +70,8 @@ function sayShop(v: Visit, text: number[] | string): void {
   let out = '';
   for (let i = 0; i < bytes.length && bytes[i] !== 0; i++) {
     const b = bytes[i];
-    if (b >= 0x80) {
+    // (A code past 0xff is a letter of the fork's French, i18n/chars.ts gridSafe: not one of the dictionary's.)
+    if (b >= 0x80 && b < 0x100) {
       out += ' ' + (words[b - 0x80] ?? '');
       if (bytes[i + 1] && bytes[i + 1] < 0x80) out += ' ';
       continue;
@@ -108,7 +110,9 @@ function sayFile(v: Visit, offset: number): void {
   const file = v.g.data.files.get('SHOPPE.DAT');
   const bytes: number[] = [];
   for (let i = offset; i < file.length && file[i] !== 0 && i < offset + 1500; i++) bytes.push(file[i]);
-  sayShop(v, bytes);
+  // The French (i18n/game), where there is one: its words are whole, none the dictionary's.
+  const fr = datString('SHOPPE.DAT', offset, '');
+  sayShop(v, fr || bytes);
 }
 
 /** DATA.OVL text with the substitutions. */

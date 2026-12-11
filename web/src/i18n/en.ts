@@ -1113,6 +1113,8 @@ export const en = {
   'cmds.interrupted': 'Interrupted!\n',
   'items.here': 'Here\n',
   'items.potionFound': 'potion: {a}!\n',
+  'story.proclaimDay': 'the {a} Day of\n',
+  'story.proclaimMonth': 'the {a} Month\n',
   'input.pressA': 'Press A\n',
   'input.pressEnter': 'Press Enter\n',
   'input.choose': 'Choose',
