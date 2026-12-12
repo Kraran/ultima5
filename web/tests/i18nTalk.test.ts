@@ -116,9 +116,13 @@ describe('the conversations in French (i18n/game/talk.ts)', () => {
   });
 
   it("puts each keyword's French word in its conversation's French, so it is heard and highlighted", () => {
+    // (Two have a label whose word the townsman never says: Sindar's words of power are only chanted, and Bandaii's IOLO and HUT
+    // answer a question about where he was seen - the words are heard from others.)
+    const heardElsewhere: Record<string, string[]> = { '0:32': ['WORD', 'POWE'], '2:30': ['IOLO', 'HUT'] };
     for (const [who, c] of Object.entries(TLK_FR)) {
       const said = Object.values(c.s).join(' ').toLowerCase();
-      for (const [stub, word] of Object.entries(c.k)) if (word) expect(said, `${who} ${stub}`).toContain(word.toLowerCase());
+      for (const [stub, word] of Object.entries(c.k))
+        if (word && !heardElsewhere[who]?.includes(stub)) expect(said, `${who} ${stub}`).toContain(word.toLowerCase());
     }
   });
 
