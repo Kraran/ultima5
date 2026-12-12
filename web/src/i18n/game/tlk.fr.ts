@@ -936,6 +936,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SLEE: 'dormant',
     },
   },
+  '0:32': {
+    s: {
+      0: 'Sindar..."\n\n{83}"...je crois.',
+      1: 'un vieux magicien qui semble somnambule !',
+      3: '{83}Travail ?"\n\n{83}{ff}',
+      4: '{83}Euh..."\n\n{83}"Adieu."\n{83}{82}',
+      6: '{83}Réveil ?"\n\n{83}{ff}',
+      12: '{83}Oui."\n\n{83}{ff}',
+      16: '{83}{8e}INFAMA{8e} !"\n\n{83}{ff}',
+      20: '{83}Donjon ?"\n\n{83}"{8e}SHAME{8e} !"\n\n{83}{ff}',
+    },
+    k: {
+      WAKE: 'réveil',
+      GREA: '',
+      COUN: '',
+      WIZA: '',
+      WORD: 'word',
+      POWE: 'power',
+      WHIC: '',
+      DUNG: 'donjon',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
