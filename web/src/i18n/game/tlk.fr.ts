@@ -987,4 +987,23 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       VISI: 'vision',
     },
   },
+  '2:32': {
+    s: {
+      1: 'une jolie jeune fille.',
+      3: 'Nous veillons sur le temple.',
+      4: 'Salut.',
+      6: 'Le Temple of Virtue.',
+      8: 'Ava.',
+      14: 'Parlez avec ma soeur.',
+      16: 'Dans la profondeur de la nuit, voilà bien des lunes, une vision nous vint, à ma soeur et à moi..."\n\n{8f}"Nous vîmes le Shard of Falsehood, loin sous un donjon nommé Deceit."\n\n{8f}"Le chemin révélé allait d\'abord au sud-ouest à travers maints hauts sommets, s\'ouvrant sur un vaste réseau de cavernes."\n\n{8f}"Puis la voie menait au sud-ouest. À un carrefour majeur, elle tournait au nord-ouest, puis bifurquait bientôt au nord-est."\n\n{8f}"Après un long trajet vers le nord, le passage tournait à l\'ouest. Là, le chemin gagnait des collines rocheuses au sud-ouest, puis tournait au nord-ouest."\n\n{8f}"Il passait sur un lac, jusqu\'à une immense suite de grandes chutes, s\'achevant en un lac plus grand."\n\n{8f}"Là, sur une petite île, gît le Shard of Falsehood !',
+    },
+    k: {
+      TEMP: 'temple',
+      SIST: 'soeur',
+      FALS: 'falsehood',
+      VIRT: 'virtue',
+      SHAR: 'shard',
+      VISI: 'vision',
+    },
+  },
 };
