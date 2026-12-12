@@ -82,9 +82,17 @@ puis Réglages, Jeu, Langue, et choisissez _Français_. Sur l'écran-titre,
 les réglages Jeu sont aussi accessibles : on peut donc changer de langue avant
 même de commencer. Le choix est gardé avec les réglages de chaque personnage.
 
-**Compiler et jouer cette version.** Les liens de ce README (la page de jeu,
-les Releases, le Flatpak) renvoient aux versions de l'amont, en anglais. Pour
-jouer en français, lancez ce fork depuis les sources :
+**Télécharger cette version.** Les applications de la version française
+(Windows, macOS, Linux et Android) sont sur la page
+[Releases du fork](https://github.com/Kraran/ultima5/releases) : sous Windows,
+l'installeur `Ultima V Setup <version>.exe` ou la version portable
+`Ultima V <version>.exe`. Elles ne contiennent pas le jeu : au premier
+lancement, indiquez vos propres fichiers d'Ultima V (installation GOG, dossier
+du jeu ou `.zip`). Les mises à jour automatiques de ces applications suivent
+les Releases du fork. Les autres liens de ce README (la page de jeu, le
+Flatpak) renvoient aux versions de l'amont, en anglais.
+
+**Compiler et jouer cette version.** Pour lancer ce fork depuis les sources :
 
     git clone -b fr https://github.com/Kraran/ultima5
     cd ultima5/web
