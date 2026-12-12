@@ -499,4 +499,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       DOG: 'chiens',
     },
   },
+  '2:16': {
+    s: {
+      1: 'un homme pompeux et sot.',
+      3: "Je divertis avec des récits de l'inquisition.",
+      4: 'Tintin, tintin !',
+      8: "Pas plus tard que l'autre jour, nous nous sommes follement amusés à voir une jeune dame écartelée !",
+      14: "Elle refusait de s'humilier devant les avances d'un garde !\"\n\n{8f}{91}",
+      15: "N'est-ce pas désopilant ?",
+      16: 'Peut-être alors trouverez-vous plus drôle celle du visiteur qui n\'a pas ri aux histoires du Bouffon Royal."\n\n{8f}"Le jeune neveu du cuisinier était un petit morveux. Il n\'a pas ri à mes plaisanteries, alors on l\'a jeté dans la cuve !"\n\n{83}{93}',
+      19: 'Voudriez-vous vous joindre à nous la prochaine fois ?',
+      20: 'Veillez seulement à vous, ami !',
+      22: 'Je ne manquerai pas de vous chercher.',
+      23: 'Ho, ho, ha, ha, hé, hé..."\n\n{83}"Et celle-là, elle vous plaît ?',
+      24: '{8b}GARDES !',
+      26: 'Je vous remercie.',
+    },
+    k: {
+      TALE: 'récits',
+      INQU: 'inquisition',
+      LADY: 'dame',
+      DRAW: 'écartelée',
+      QUAR: 'écartelée',
+    },
+  },
 };
