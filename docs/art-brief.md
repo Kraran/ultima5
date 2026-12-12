@@ -1,576 +1,548 @@
-# The Standard tile set: a brief for an artist
+# Le jeu de tuiles Standard : un cahier des charges pour un artiste
 
-*What the set is, what is already good, what is weak, and exactly which
-tiles to draw. Sheets to look at are in `docs/art/`.*
+*Ce qu'est le jeu de tuiles, ce qui y est déjà bon, ce qui y est faible, et
+précisément quelles tuiles dessiner. Les planches à regarder sont dans
+`docs/art/`.*
 
-## 0. Art direction (September 2026)
+## 0. Direction artistique (septembre 2026)
 
-*This section is the rule. Where anything below it disagrees - the passes
-that drew furniture on a grid of 32 and smoothed it, or painted it - this
-wins, and those passages are kept only as the record of how the set got
-here.*
+*Cette section est la règle. Là où quoi que ce soit en dessous la contredit - les
+passes qui dessinaient le mobilier sur une grille de 32 et le lissaient, ou le
+peignaient - c'est elle qui l'emporte, et ces passages ne sont gardés que comme
+trace de la façon dont le jeu de tuiles en est arrivé là.*
 
-**Since 2026-09-28 the actors and the town furniture are the original EGA
-tiles** - lifted off their ground, toned to the Standard palette, a few
-recoloured - derived as the game runs from the player's own tiles
-(`web/src/ui/originals.ts`; the list and what was decided in
-`docs/standard-originals.md`). The sheet's own drawings of them are kept
-only where the originals cannot be had; what follows about drawing
-figures and furniture is the record of that set.
+**Depuis le 2026-09-28, les acteurs et le mobilier des villes sont les tuiles EGA
+d'origine** - détachées de leur fond, retravaillées dans la palette Standard,
+quelques-unes recolorées - dérivées à l'exécution des propres tuiles du joueur
+(`web/src/ui/originals.ts` ; la liste et ce qui a été décidé dans
+`docs/standard-originals.md`). Les propres dessins de la planche pour ces tuiles ne
+sont gardés que là où les originaux ne peuvent être obtenus ; ce qui suit sur le
+dessin des silhouettes et du mobilier est la trace de ce jeu de tuiles.
 
-Side by side with the ultima3 port's Standard set, ours fell short in
-play, and not tile by tile: the countryside (which is largely that port's
-own art) held up, while the towns, castles and the things Ultima V has and
-Ultima III had not did not. Six reasons, and the rules they give:
+Côte à côte avec le jeu Standard du portage ultima3, le nôtre restait en deçà à
+l'usage, et pas tuile par tuile : la campagne (qui est en grande partie l'art de ce
+portage) tenait bon, tandis que les villes, les châteaux et les choses qu'Ultima V a
+et qu'Ultima III n'avait pas, non. Six raisons, et les règles qu'elles donnent :
 
-1. **One grain for everything that stands.** People are the ultima3
-   figures, on a grid of sixteen (four screen pixels a square). Furniture,
-   fittings, signs, doors and the buildings and things on the world map
-   were drawn on a grid of 32 and doubled with their edges smoothed (two
-   screen pixels), and the ground is painted at 64 (one). Three grains in
-   one view read as three different games. **Everything that stands on the
-   ground - figure, chair, brazier, hut, boulder - is drawn on the grid of
-   sixteen**, as the ultima3 port draws its castle, chest and ship, and as
-   the EGA tile it stands in for was drawn. Only the ground itself (floor,
-   grass, water, wall faces) is painted finer.
-2. **Things stand on the floor that is actually there.** Furniture had a
-   floor painted into its tile, so wherever the real floor differed - the
-   braziers of Lord British's cobbled hall - each piece sat on a square of
-   the wrong floor. **Anything that stands is drawn on a clear ground**,
-   and the game lays under it the floor of the squares around it.
-3. **Floors are quiet.** Town brick and castle cobble were dark,
-   high-contrast repeats that filled the view, and what stood on them sank
-   into them. **Interior stone floors are the ultima3 port's blue-grey
-   town floor**: low contrast, so a person or a chair is seen at once.
-4. **Fill the square.** Chairs, sconces, lamps and the fountain filled
-   about 40% of their square; the ultima3 chest, castle and ship fill
-   80-90%. **A standing thing fills its square** as its shape allows.
-5. **One point of view.** The EGA seats, tables and beds are seen from
-   above, the people and braziers from the side. **Everything is drawn in
-   the front three-quarter view** of the ultima3 figures: from the front
-   and a little above. A chair shows its seat and back (facing us), its
-   back (facing away) or its side; a bed its head, pillow and blanket; a
-   table its top and its front and legs. **The exception**: where the EGA
-   tile is seen from above and the three-quarter view would mislead, keep
-   the EGA's view - a cannon pointed at us reads as pointed up at the
-   player, so the cannons, and the fallen logs, are drawn from above.
-6. **An outline on everything that stands.** The build rims every drawn
-   pixel with a half-black line (`Sprite.rim()`); a piece is not finished
-   until it carries it. Painted ground carries none.
+1. **Un seul grain pour tout ce qui se dresse.** Les gens sont les silhouettes
+   d'ultima3, sur une grille de seize (quatre pixels d'écran par case). Le mobilier,
+   les accessoires, les pancartes, les portes et les bâtiments et objets de la carte du
+   monde étaient dessinés sur une grille de 32 et doublés aux bords lissés (deux
+   pixels d'écran), et le sol est peint à 64 (un). Trois grains dans une même vue se
+   lisent comme trois jeux différents. **Tout ce qui se dresse sur le sol -
+   silhouette, chaise, brasero, hutte, rocher - est dessiné sur la grille de seize**,
+   comme le portage ultima3 dessine son château, son coffre et son navire, et comme
+   était dessinée la tuile EGA qu'il remplace. Seul le sol lui-même (plancher, herbe,
+   eau, faces de murs) est peint plus fin.
+2. **Les choses se tiennent sur le sol qui est réellement là.** Le mobilier avait un
+   sol peint dans sa tuile, si bien que partout où le vrai sol différait - les braseros
+   de la salle pavée de Lord British - chaque pièce reposait sur un carré du mauvais
+   sol. **Tout ce qui se dresse est dessiné sur un fond clair**, et le jeu pose dessous
+   le sol des cases alentour.
+3. **Les sols sont calmes.** La brique des villes et le pavé des châteaux étaient des
+   répétitions sombres et très contrastées qui remplissaient la vue, et ce qui s'y
+   tenait s'y noyait. **Les sols de pierre d'intérieur sont le sol de ville gris-bleu du
+   portage ultima3** : peu contrasté, si bien qu'une personne ou une chaise se voit
+   aussitôt.
+4. **Remplir la case.** Les chaises, appliques, lampes et la fontaine remplissaient
+   environ 40 % de leur case ; le coffre, le château et le navire d'ultima3 en
+   remplissent 80 à 90 %. **Une chose qui se dresse remplit sa case** autant que sa
+   forme le permet.
+5. **Un seul point de vue.** Les sièges, tables et lits EGA sont vus de dessus, les
+   gens et les braseros de côté. **Tout est dessiné en vue de trois quarts de face**
+   des silhouettes d'ultima3 : de face et un peu de dessus. Une chaise montre son
+   siège et son dossier (de face), son dossier (de dos) ou son côté ; un lit sa tête,
+   son oreiller et sa couverture ; une table son plateau, sa face et ses pieds.
+   **L'exception** : là où la tuile EGA est vue de dessus et où la vue de trois quarts
+   tromperait, garder la vue de l'EGA - un canon pointé vers nous se lit comme pointé
+   vers le haut, en direction du joueur, si bien que les canons, et les bûches
+   tombées, sont dessinés de dessus.
+6. **Un contour sur tout ce qui se dresse.** Le build borde chaque pixel dessiné d'une
+   ligne à demi noire (`Sprite.rim()`) ; une pièce n'est pas finie tant qu'elle n'en
+   porte pas. Le sol peint n'en porte aucun.
+7. **Une case qui est en partie une chose et en partie une autre est deux couches.**
+   Là où une tuile est de la pierre sur de l'eau, une berge sur une rivière, un pont
+   sur la mer, elle est dessinée comme la partie qui se dresse, claire ailleurs, par-
+   dessus le sol en dessous - qui continue de bouger (le `under` du manifeste, et la
+   règle 2 du sol dessous pour ce qui se dresse sur un plancher). Rien n'est dessiné
+   avec une copie immobile d'un sol mouvant peinte dedans. En Britannia et dans
+   l'Underworld, dans les villes et sur la carte de combat, les rivages sont dessinés
+   d'après la carte (`web/src/ui/shore.ts`) : la ligne d'eau ondule selon le bruit
+   propre au monde, continue d'une case à l'autre, le long des côtes comme des
+   rivières - un terrain mou qui bombe dans les cases d'eau, de petites baies qui
+   mordent la terre - avec un banc de bas-fonds plus pâle, la berge humide à côté, et
+   sur l'eau le pointillé de sable des vieilles cartes marines là où une rivière
+   traverse un marais, les lignes de la carte gravée suivant le rivage partout
+   ailleurs. Les profondeurs de la mer sont fondues d'une case à l'autre. Ailleurs
+   (combat, planches de tuiles), une tuile de berge est trois : l'eau en dessous, le
+   sol autour de la case posé à travers sa terre (le `land` du manifeste), et ses
+   bas-fonds.
+8. **Terre et pièces : deux manières, et chaque tuile est l'une ou l'autre.** C'est la
+   règle à laquelle répondent les autres (arrêtée en septembre 2026, après des
+   maquettes des solutions de rechange : une seule grille de seize pour tout, et une
+   rencontre à trente-deux).
+   - **La terre** est ce que le groupe traverse : herbe, eau et ses rivages, bois,
+     montagnes, collines, marais, sable, terre battue, planchers et murs. Elle est
+     dessinée sur la grille de trente-deux, chaque pixel un bloc de quatre sur la
+     planche (révisé en septembre 2026 : la terre peinte aux 64 de l'écran se lisait
+     floue à côté des collines et des montagnes qui y sont dessinées, et des
+     silhouettes dessus) : quelques tons plats, éclairés d'en haut à gauche, dans des
+     couleurs calmes - aucun vert de la terre aussi vif qu'un vert de silhouette posée
+     dessus - et jamais le fin trait noir, qui est celui des silhouettes seules. L'herbe
+     est faite de plaques de deux verts proches avec des touffes de brins, ses verts
+     tenus d'un cinquième plus sombres et d'un cinquième plus gris que ceux de la
+     palette pour qu'on voie ce qui s'y tient (`pixelGrass()` et `grassTone()` dans
+     `web/tools/art/terrain.ts`) ; les bois encrés comme l'est le haut pays - cimes
+     bosselées d'une feuille plate, hachurées en bas à droite d'une plus profonde, sans
+     trait autour, sur des troncs, un pied pointillé qui s'étire vers la droite
+     (`woods()`) ; planchers et murs en assises, planches, pavés et dalles hexagonales
+     sur la grille, leurs joints d'un ton plus sombre que la surface
+     (`web/tools/art/surfaces.ts`). Toute tuile de fond est dessinée sur 32 de côté et
+     doublée, et le build s'arrête si l'une ne l'est pas (`GRIDDED` et `onGrid()` dans
+     `build.ts` : chaque bloc de quatre d'une seule couleur, pour la tuile et ses
+     versions). Dans le monde, la terre battue, les bords des sols et les rivages sont
+     aussi dessinés d'après la carte sur la grille, un bloc à la fois - un sol ou l'autre
+     tramé là où deux se rencontrent, jamais une couleur entre les deux (`wear.ts`,
+     `soils.ts`) ; la ligne d'eau ondulant par blocs entiers, les bas-fonds, les lignes
+     sur l'eau et la berge humide un bloc à la fois (`shore.ts`), seules les propres
+     ondulations de l'eau étant plus fines. Pour l'instant le marais et le sable sont
+     encore peints. Le haut pays est dessiné de même, une case à la fois aussi
+     (`highCountry()` dans `web/tools/art/terrain.ts`, d'après les dessins à l'encre du
+     joueur et les montagnes C64 et Apple II du portage ultima3) : la colline une basse
+     arche sur l'herbe, hachurée le long de son pied, un pied pointillé qui s'étire -
+     trois par case, grandes et petites, en six dispositions (`HILL_LAYOUTS`), une par
+     case selon un hachage entier de son emplacement (`variantOf` dans
+     `standardArt.ts` : toujours la même, sans motif pour l'œil), et l'herbe rocailleuse
+     dont les deux petites collines de chaque disposition sont des pierres grises ; la
+     montagne et le pic enneigé des cases entières de roche - un tissage plus sombre de
+     petits pics à travers la case, se prolongeant dans les cases voisines, et devant
+     lui trois pics remplissant la case (la montagne) ou un grand pic (le pic). Des
+     couleurs plates, des contours sombres, des hachures sur le flanc droit ombré, et
+     sombres : proches de la luminosité propre du sol. Sous le monde, ce sont des pierres
+     grises, le pic coiffé d'une pierre plus sombre, non de neige (le `below` du
+     manifeste). Partout pareil : le monde, les villes et les combats (`RANGES_OVERWORLD`
+     et `RANGES_CLOSE` dans `standardArt.ts` rétablissent les chaînes dessinées d'après
+     la carte).
+   - **Les pièces** sont ce qui se dresse sur une case et compte : créatures, groupe,
+     citadins, ce qui traîne à prendre, mobilier, portes, pancartes, bâtiments de la
+     carte du monde. Elles sont dessinées sur la grille de seize (règle 1), cernées
+     (règle 6), et dans leurs propres couleurs pleines.
+   - L'œil lit les deux comme décor et plateau : des tons plats calmes sur la grille de
+     trente-deux sont du sol à traverser ; vif, sur la grille de seize et finement
+     cerné, c'est quelque chose à rencontrer. Une pièce n'est jamais apaisée pour
+     s'asseoir dans la terre, et la terre n'est jamais finement cernée pour se dresser
+     comme une pièce.
+   - **L'échelle.** Dans le monde, une case est une étendue de campagne : une chaîne est
+     ses pics, un bois ses cimes. Dans une ville et sur la carte de combat, une case
+     est quelques pas : un arbre est un arbre, et une case de montagne une masse de
+     roche (`ranges.ts` dessine les deux, selon l'endroit).
+   - **Sous le monde**, la terre est plus sombre et plus froide (aucun soleil n'y luit),
+     ses pics de pierre sombre sans neige ; les pièces gardent leurs couleurs.
+   - **La seule exception :** le groupe dans le monde est ses quatre premiers membres à
+     demi-taille dans une grille de deux par deux (celle du portage ultima3), donc des
+     pièces à trente-deux pixels la case. Elle est gardée pour ce qu'elle dit au joueur
+     d'un coup d'œil.
 
-7. **A square that is part one thing and part another is two layers.**
-   Where a tile is stone over water, a bank over a river, a bridge over
-   the sea, it is drawn as the part that stands, clear elsewhere, over the
-   ground beneath it - which keeps moving (the manifest's `under`, and the
-   floor-under rule 2 for what stands on a floor). Nothing is drawn with a
-   still copy of a moving ground painted into it. On Britannia and in
-   the Underworld, in towns and on the combat map, the shores are drawn
-   from the map (`web/src/ui/shore.ts`):
-   the waterline wanders by the world's own noise, unbroken from square to
-   square, along the coasts as well as the rivers - soft ground bulging
-   into the water squares, little bays biting into the land - with a paler
-   shelf of shallows, the bank damp beside it, and on the water the old
-   charts' stipple of sand where a river runs through swamp, the engraved
-   map's lines following the shore everywhere else. The sea's depths are
-   blended from square to square. Elsewhere (combat, the tile sheets) a
-   bank tile is three: the water beneath, the ground round the square laid
-   through its land (the manifest's `land`), and its shallows.
-8. **Land and pieces: two manners, and every tile is one or the other.**
-   This is the rule the others answer to (settled September 2026, after
-   mockups of the alternatives: one grid of sixteen for everything, and a
-   meeting at thirty-two).
-   - **Land** is what the party moves across: grass, water and its shores,
-     woods, mountains, hills, swamp, sand, the worn earth, floors and
-     walls. It is drawn on the grid of thirty-two, each pixel a block of
-     four on the sheet (revised September 2026: the land painted at the
-     screen's own 64 read as blurred beside the hills and mountains drawn
-     on it, and the figures on it): a few flat tones, lit from the upper
-     left, in quiet colours - no green of the land as bright as a green
-     figure on it - and never the fine black line, which is the figures'
-     alone. Grass is patches of two close greens with tufts of blades,
-     its greens held a fifth darker and a fifth greyer than the palette's
-     so what stands on it is seen (`pixelGrass()` and `grassTone()` in
-     `web/tools/art/terrain.ts`); the woods inked as the high country
-     is - lumpy crowns of one flat leaf, hatched on the lower right in a
-     deeper one, no line drawn round them, on trunks, a dotted foot
-     trailing off to the right (`woods()`); floors and
-     walls courses, planks, cobbles and hexagonal flags on the grid,
-     their joints a darker tone of the surface
-     (`web/tools/art/surfaces.ts`). Every background tile is drawn 32 a
-     side and doubled, and the build stops if one is not (`GRIDDED` and
-     `onGrid()` in `build.ts`: each block of four one colour, for the
-     tile and its versions). Out in the world the worn earth, the soils'
-     edges and the shores are drawn from the map on the grid too, a
-     block at a time - one ground or the other dithered where two meet,
-     never a colour between (`wear.ts`, `soils.ts`); the waterline
-     wandering by whole blocks, the shallows, the lines on the water and
-     the damp bank a block at a time (`shore.ts`), only the water's own
-     ripples finer. For now the swamp and the sand are still painted. The high country is drawn so as well, a square at a time too (`highCountry()` in
-     `web/tools/art/terrain.ts`, after the player's ink drawings and the
-     ultima3 port's C64 and Apple II mountains): the hill a low arch on
-     the grass, hatched along its foot, a dotted foot trailing off - three
-     to a square, big and small, in six layouts (`HILL_LAYOUTS`), one to
-     each square by an integer hash of its place (`variantOf` in
-     `standardArt.ts`: always the same, no pattern to the eye), and
-     rocky grass the two small hills of each layout as grey stones; the
-     mountain and the snow-capped peak whole squares of rock - a darker
-     weave of small peaks across the square, running on into the squares
-     beside, and before it three peaks filling the square (the mountain)
-     or one great peak (the peak). Flat colours, dark outlines, hatching on
-     the shaded right flank, and dark: near the ground's own brightness.
-     Below the world they are grey stone, the peak capped with darker
-     stone, not snow (the manifest's `below`). Everywhere alike: the
-     overworld, towns and fights (`RANGES_OVERWORLD` and `RANGES_CLOSE`
-     in `standardArt.ts` bring back the ranges drawn from the map).
-   - **Pieces** are what stands on a square and matters: creatures, the
-     party, the townsfolk, what lies about to be taken, furniture, doors,
-     signs, the buildings on the world map. They are drawn on the grid of
-     sixteen (rule 1), outlined (rule 6), and in their own full colours.
-   - The eye reads the two as backdrop and board: quiet flat tones on the
-     grid of thirty-two are ground to cross; bright, on the grid of
-     sixteen and finely outlined, is something to meet. A piece is never
-     quieted to sit in the land, and the land never finely outlined to
-     stand like a piece.
-   - **Scale.** Out in the world a square is a stretch of country: a range
-     is its peaks, a wood its crowns. In a towne and on the combat map a
-     square is a few paces: a tree is a tree, and a mountain square a mass
-     of rock (`ranges.ts` draws both, by where it is).
-   - **Below the world** the land is darker and colder (no sun lies on it),
-     its peaks dark stone with no snow; the pieces keep their colours.
-   - **The one exception:** the party out in the world is its first four
-     members at half size in a grid of two by two (the ultima3 port's), so
-     pieces at thirty-two pixels a square. It is kept for what it tells the
-     player at a glance.
+   **Audit (septembre 2026)** - chaque tuile respecte désormais la règle 8 :
+   - *Pièces :* tout ce qui se dresse sur une case est dessiné sur la grille de seize,
+     cerné, sur un fond clair (`fittings.ts`) - les grottes, mines et bouches de
+     donjon (dressées dans les montagnes dessinées d'après la carte), le cristal et ses
+     particules, le sceau du Codex, les ponts et le quai (sur l'eau), les gravats et
+     les pierres qui traînent - sauf la ville et le château, ceux du portage ultima3 à
+     64, découpés dans l'herbe de ce portage. Tout ce qui se dresse sur un fond clair
+     est dessiné par-dessus ce fond comme la carte le dessinerait (`standardArt.ts`
+     standing : la terre battue, les fleurs et la lisière du bois se prolongent dessous ;
+     son rivage reste celui de la carte, un bord bâti vers l'eau).
+   - *Terre :* dessinée d'après la carte partout où elle rencontre une autre terre - les
+     rivages (`shore.ts`), montagnes et collines (`ranges.ts`), terre battue et herbe
+     fleurie (`wear.ts` : fondues de centre à centre), et marais, sable et lave
+     (`soils.ts` : leurs bords avec un autre sol ondulant selon le bruit du monde). La
+     roche des salles de donjon (0x4d) remplit sa case, et est de la terre : un mur de
+     moellons (`drystone()` dans `web/tools/art/stones.ts`) - des pierres arrondies de
+     tailles inégales en assises grossières, plus claires que le sol et aux bords doux
+     pour qu'une personne devant se lise aussitôt, six versions selon l'emplacement de
+     la case, grises sous le monde ; les murs grossiers des huttes et des villes aussi.
+     Les gravats au sol (0x4c) sont une pièce : un tas de rochers arrondis sur la grille
+     de seize, éclairés et ombrés comme le sont les silhouettes, cernés, remplissant
+     l'essentiel de leur case (`rubble()`), six versions. Le sol de pierre d'intérieur est
+     le sol de ville d'ultima3 assombri. La terre d'une berge continue comme le sol à côté.
+     Les rangées et colonnes de l'herbe sont égalisées, si bien qu'aucune ligne ne court
+     le long des cases.
 
-   **Audit (September 2026)** - every tile now keeps rule 8:
-   - *Pieces:* everything that stands on a square is drawn on the grid of
-     sixteen, outlined, on a clear ground (`fittings.ts`) - the caves,
-     mines and dungeon mouths (standing in the mountains drawn from the
-     map), the crystal and its motes, the Codex's sigil, the bridges and
-     the dock (over the water), the rubble and the stones lying about -
-     but for the towne and castle, the ultima3 port's own at 64, cut from
-     that port's grass. Whatever stands on a clear ground is drawn over
-     that ground as the map would draw it (`standardArt.ts` standing:
-     worn earth, flowers and the woods' edge run on under it; its shore
-     stays the map's, a built edge to the water).
-   - *Land:* drawn from the map wherever it meets other land - the shores
-     (`shore.ts`), mountains and hills (`ranges.ts`),
-     worn earth and flowering grass (`wear.ts`: blended centre to
-     centre), and swamp, sand and lava (`soils.ts`: their edges with
-     other ground wandering by the world's noise). The dungeon rooms'
-     rock (0x4d) fills its square, and is land: a fieldstone wall
-     (`drystone()` in `web/tools/art/stones.ts`) - rounded stones of
-     uneven size in rough courses, lighter than the floor and soft-edged
-     so a person before it reads at once, six versions by the square's
-     place, grey below the world; the huts' and towns' rough walls too.
-     Rubble on the ground (0x4c) is a piece: a heap of rounded rocks on the
-     grid of sixteen, lit and shaded as the figures are, outlined, filling
-     most of its square (`rubble()`), six versions. The interior stone
-     floor is the ultima3 town floor darkened. A bank's land goes on as
-     the ground beside it. The grass's rows and columns are evened, so no
-     line runs along the squares.
+**Où en est-on (septembre 2026).** Tout ce qui se dresse a été redessiné selon ces
+règles dans `web/tools/art/fittings.ts` : le mobilier et les accessoires des salles,
+chaque enseigne de boutique, les portes, les échelles et la bannière ; les huttes,
+villages, donjon-fort, phare, sanctuaire, ruines de la carte du monde, le dôme du Codex,
+les arbres, le cactus, les cultures, le rocher et l'arche ; et le château de Lord
+British et le palais de Blackthorn, dessinés entiers et découpés en leurs six tuiles. Les
+sols de pierre des intérieurs sont le gris-bleu d'ultima3 ; la terre battue des pistes et
+des clairières est un seul motif à chaque pas, et est dessinée d'après la carte
+(`web/src/ui/wear.ts`) : l'usure de chaque case court vers celle de ses voisines de centre
+à centre, les propres paliers d'usure de la planche tramés entre eux un bloc de la grille
+à la fois, si bien qu'une piste ou une clairière n'a pas de bord carré là où elle rencontre
+l'herbe ; bois et collines gardent leur propre image, l'usure courant jusqu'à eux. Le marais
+est une fagne : de l'eau de tourbe sombre avec des touffes de laîche qui s'y dressent, vue de
+face et en miroir dessous. Les bois sont dessinés sur la grille de trente-deux, une case à la
+fois (`woods()` dans `web/tools/art/terrain.ts`), encrés comme l'est le haut pays : cimes
+bosselées d'une feuille plate hachurées en bas à droite, sans reflets ni contour, un pied
+pointillé qui s'étire vers la droite comme celui d'une colline - le taillis quatre buissons
+et les broussailles deux, la forêt trois arbres sur leurs troncs et la forêt claire deux -
+là où c'étaient le taillis et la forêt peints du portage ultima3, qui se lisaient mous à
+côté du haut pays. (Planter les bois arbre par arbre d'après la carte, `web/src/ui/woods.ts`,
+est gardé derrière `PLANTED_WOODS` dans `standardArt.ts` ; ses arbres se chevauchaient en une
+masse.) L'arbuste (0x0e) est des touffes de brins en éventail à partir de leurs racines sur
+l'herbe, dans la même encre (un vert plat, la droite de chaque éventail le plus profond), une
+case à la fois (`shrub()` dans `web/tools/art/terrain.ts`). Parmi les créatures, seuls le sable
+mouvant et les insectes ont eu besoin d'être redessinés (`beasts.ts`). Les planches plus
+anciennes (`sheet-rooms.ts` et le reste) ne contiennent plus que le sol : planchers, murs,
+fenêtres, eau, montagnes, et les décalques de l'obscurité.
 
-**Where it stands (September 2026).** Everything that stands has been
-redrawn to these rules in `web/tools/art/fittings.ts`: the rooms'
-furniture and fittings, every shop sign, the doors, the ladders and the
-banner; the world map's huts, villages, keep, lighthouse, shrine, ruins,
-the Codex's dome, trees, cactus, crops, boulder and arch; and Lord
-British's castle and Blackthorn's palace, drawn whole and cut into their
-six tiles. The interiors' stone floors are the ultima3 blue-grey; the
-worn earth of tracks and clearings is one pattern at every step, and is
-drawn from the map (`web/src/ui/wear.ts`): each square's wear runs to
-its neighbours' from centre to centre, the sheet's own steps of wear
-dithered between a block of the grid at a time, so a track or a clearing
-has no square edge where it meets grass; woods and hills keep their own
-picture, the wear running up to them. The swamp is a fen: dark peat water
-with tussocks of sedge standing in it, seen from the front and mirrored
-below. The woods are drawn on the grid of thirty-two, a square at a time
-(`woods()` in `web/tools/art/terrain.ts`), inked as the high country is:
-lumpy crowns of one flat leaf hatched on their lower right, no highlights
-and no outline, a dotted foot trailing off to the right as a hill's does - brush four bushes
-and scrub two, forest three trees on their trunks and light forest two -
-where they were the ultima3 port's painted brush and forest, which read as
-soft beside the high country. (Planting the woods tree by tree from the
-map, `web/src/ui/woods.ts`, is kept behind `PLANTED_WOODS` in
-`standardArt.ts`; its trees overlapped into a mass.) Shrub (0x0e) is clumps
-of blades fanned from their roots on the grass, in the same ink (one
-flat green, the right of each fan the deeper), a square at a time
-(`shrub()` in `web/tools/art/terrain.ts`). Of the creatures, only the sand trap and the insects
-needed redrawing (`beasts.ts`). The older sheets (`sheet-rooms.ts` and
-the rest) now hold only the ground: floors, walls, windows, water,
-mountains, and the decals of the dark.
+Deux conséquences pour qui dessine :
 
-Two consequences for anyone drawing:
+- Dessinez sur les grilles de caractères de seize (`beast()` dans
+  `web/tools/art/beasts.ts`, le format que les créatures utilisent déjà), avec un fond
+  clair, et laissez le build le border et le doubler. Ne dessinez pas à 32, et ne comptez
+  pas sur le build pour lisser ou grainer : ce chemin est réservé au sol peint.
+- Gardez la silhouette EGA. Un joueur qui connaît la tuile de 1988 doit encore connaître
+  la nôtre d'un coup d'œil ; la vue et le grain changent, pas ce qu'est la chose.
 
-- Draw on the character grids of sixteen (`beast()` in
-  `web/tools/art/beasts.ts`, the format the creatures already use), with a
-  clear background, and let the build rim and double it. Do not draw at
-  32, and do not rely on the build to smooth or grain it: that path is for
-  the painted ground only.
-- Keep the EGA silhouette. A player who knows the 1988 tile must still
-  know ours at a glance; the view and the grain change, not what the
-  thing is.
+## 1. Pour quoi vous dessinez
 
-## 1. What you are drawing for
+C'est un nouveau moteur pour **Ultima V: Warriors of Destiny** (Origin, 1988) qui fait
+jouer dans un navigateur l'exemplaire du jeu DOS du joueur. Le joueur peut choisir entre
+deux aspects :
 
-This is a new engine for **Ultima V: Warriors of Destiny** (Origin, 1988)
-that plays the player's own copy of the DOS game in a browser. The
-player can choose between two looks:
+- **Original** — les propres tuiles EGA du jeu, 16×16 pixels, seize couleurs fixes, lues
+  dans les fichiers du joueur. Intouchable ; c'est le jeu de 1988.
+- **Standard** — notre jeu. Les 512 tuiles redessinées en **32×32**, dans le style plat de
+  notre portage antérieur d'**Ultima III**. C'est le choix par défaut, et c'est l'objet de ce
+  cahier des charges.
 
-- **Original** — the game's own EGA tiles, 16×16 pixels, sixteen fixed
-  colours, read out of the player's files. Untouchable; it is the 1988
-  game.
-- **Standard** — our set. All 512 tiles redrawn at **32×32**, in the flat
-  style of our earlier **Ultima III** port. This is the default, and it
-  is what this brief is about.
+Le rôle de Standard n'est pas de moderniser Ultima V. C'est d'avoir l'air d'un 1988 un peu
+mieux doté : les mêmes silhouettes, la même lecture d'un coup d'œil, plus de place pour le
+ton. Un joueur qui connaît la tuile EGA doit reconnaître la nôtre instantanément.
 
-Standard's job is not to modernise Ultima V. It is to look like a
-slightly better-funded 1988: the same silhouettes, the same reading at a
-glance, more room for tone. A player who knows the EGA tile must
-recognise ours instantly.
+## 2. Le style maison, en sept règles
 
-## 2. The house style, in seven rules
+Elles viennent du jeu de silhouettes du portage d'Ultima III, qui est la référence à
+égaler. Planche : **`docs/art/01-ultima3-figures.png`**.
 
-These come from the Ultima III port's figure set, which is the standard
-to match. Sheet: **`docs/art/01-ultima3-figures.png`**.
+0. **Les silhouettes et le sol sont deux manières différentes.** Les silhouettes d'Ultima
+   III sont plates et anguleuses ; son sol - eau, herbe, arbres, montagnes, lave - est
+   *peint* : doux, ombré, des centaines de couleurs, fait à 64 pixels et divisé par deux.
+   Les règles 1 à 5 ci-dessous sont pour les silhouettes et les objets. Le sol suit la
+   règle 7 et les sols mêmes d'Ultima III (`web/art/standard/u3/terrain.png`).
+1. **Dessinez sur une grille de 16×16.** Sur la grille de 32 où se dessine une silhouette,
+   chaque pixel est un bloc de 2×2 aligné sur des coordonnées paires (quatre pixels
+   d'écran). C'est la règle la plus importante et celle que nos tuiles les plus faibles
+   enfreignent - et, depuis le §0, elle vaut pour le mobilier, les accessoires et tout ce
+   qui se dresse, pas seulement les silhouettes. Mesuré sur tout le jeu : l'art venu
+   d'Ultima III est aligné à **83 %** sur la grille 2×2 ; les tuiles que nous avons
+   dessinées nous-mêmes le sont à **36 %**, et elles se lisent comme de la bouillie à côté.
+   Le terrain et les textures de sol font exception — ils peuvent utiliser toute la grille
+   32×32, parce qu'ils sont de la texture plutôt que de la silhouette.
+2. **Trois tons par matière : clair, base, ombre.** Ils diffèrent par la *luminance*, pas
+   seulement par la teinte. La palette de travail est `web/tools/art/palette.ts` — peau, cuir,
+   acier, bleu de clerc, bleu de magicien, sarcelle, olive, rouge, or, os, vert de serpent,
+   démon, dragon, corail, brun clair, lilas, pierre, ardoise, charbon, fer, bleu de garde,
+   pourpre royal, bois, eau, magie, feu. Utilisez-les avant d'inventer une couleur ; une
+   nouvelle matière signifie un nouveau triplet clair/base/ombre ajouté là.
+3. **Environ 8 à 10 couleurs dans une créature.** Nos propres créatures en ont 4,6 en moyenne
+   et paraissent chauves. Plat ne veut pas dire à deux tons.
+4. **Pas d'anticrénelage, pas de tramage, pas de dégradés.** Des bords nets seulement.
+5. **Le contour est ajouté pour vous.** Le build met un liseré d'un pixel à 50 % de noir
+   autour de chaque pixel opaque (`Sprite.rim()`). Ne dessinez pas vous-même de contour noir.
+6. **Les créatures se tiennent sur le sol, pas dans une boîte noire.** Les originaux EGA
+   étaient des carrés opaques ; les nôtres sont détourées, avec de la transparence autour,
+   pour que l'herbe se voie. Laissez le fond clair.
+7. **La lumière vient d'en haut à gauche**, faiblement. Éclairez les faces du haut et de
+   gauche, ombrez celles du bas et de droite. N'en faites pas trop — ce n'est pas un rendu.
 
-0. **Figures and ground are two different manners.** The Ultima III
-   figures are flat and blocky; its ground - water, grass, trees,
-   mountains, lava - is *painted*: soft, shaded, hundreds of colours,
-   made at 64 pixels and halved. Rules 1-5 below are for figures and
-   objects. Ground follows rule 7 and the Ultima III grounds themselves
-   (`web/art/standard/u3/terrain.png`).
-1. **Draw on a 16×16 grid.** On the 32-grid a figure is drawn on, every
-   pixel is a 2×2 block aligned to even coordinates (four screen pixels). This is the single most important
-   rule and the one our weakest tiles break - and, since §0, it holds for
-   furniture, fittings and everything else that stands, not only figures. Measured across the set:
-   art that came from Ultima III is **83%** aligned to the 2×2 grid;
-   the tiles we drew ourselves are **36%**, and they read as mush next
-   to it. Terrain and floor textures are the exception — they may use
-   the full 32×32 grid, because they are texture rather than figure.
-2. **Three tones per material: light, base, shade.** They differ in
-   *luminance*, not only hue. The working palette is
-   `web/tools/art/palette.ts` — skin, leather, steel, cleric blue,
-   wizard blue, teal, olive, red, gold, bone, snake green, daemon,
-   dragon, coral, tan, lilac, stone, slate, charcoal, iron, guard blue,
-   royal purple, wood, water, magic, fire. Use these before inventing a
-   colour; a new material means a new light/base/shade triple added
-   there.
-3. **About 8–10 colours in a creature.** Our own creatures average 4.6
-   and look bald. Flat does not mean two-tone.
-4. **No anti-aliasing, no dithering, no gradients.** Hard edges only.
-5. **The outline is added for you.** The build puts a one-pixel
-   50%-black rim around every opaque pixel (`Sprite.rim()`). Do not
-   draw a black outline yourself.
-6. **Creatures stand on the ground, not in a black box.** The EGA
-   originals were opaque squares; ours are cut out, with transparency
-   around them, so the grass shows through. Leave the background clear.
-7. **Light comes from the upper left**, weakly. Highlight the top and
-   left faces, shade the bottom and right. Don't overdo it — this is
-   not a rendered look.
+Deux autres, propres à ce jeu :
 
-Two more, specific to this game:
+- **Deux images par créature**, alternant environ toutes les 350 ms. Gardez le changement
+  petit et lisible à 32 px : un battement d'aile, un pas, une lame levée. Pas un changement
+  de pose.
+- **Se lire d'un coup d'œil sur une carte chargée.** Une tuile est posée dans une grille de
+  11×13 autres. La silhouette d'abord, le détail ensuite.
 
-- **Two frames per creature**, alternating about every 350 ms. Keep the
-  change small and legible at 32 px: a wing beat, a step, a blade
-  raised. Not a pose change.
-- **Read at a glance on a busy map.** A tile sits in a grid of 11×13
-  others. Silhouette first, detail second.
+## 3. Comment les tuiles sont livrées et consommées
 
-## 3. How tiles are delivered and consumed
+- L'écran fait **1280×800**, quatre fois l'EGA de 320×200 dans chaque sens, et une tuile y
+  fait **64×64** - exactement l'échelle du portage d'Ultima III.
+- Une planche, `web/public/graphics/standard-tiles.png`, **2048×1280 RGBA** — 32 colonnes ×
+  20 rangées de cellules de **64×64**.
+- Deux sortes d'art partagent une cellule. L'art **peint** (le sol) est fait à 64 entiers.
+  L'art **dessiné** (silhouettes, objets, murs, mobilier) est fait sur une grille de 32 et
+  doublé, si bien qu'un bloc de la grille de 16 d'une silhouette fait quatre pixels d'écran,
+  comme dans Ultima III. Une tuile peut être les deux : un sol peint avec quelque chose de
+  dessiné dessus garde les pixels de la peinture partout où le dessin n'a pas touché
+  (`Sprite.big` dans `tools/art/draw.ts`).
+- La tuile *n* se trouve à la colonne `n % 32`, rangée `n / 32`. Les tuiles **0–255** sont la
+  carte (terrain, bâtiments, mobilier) ; **256–511** sont les acteurs (objets, gens,
+  créatures, effets), ce qui explique que ce cahier des charges écrive les tuiles d'acteurs
+  `0x1xx`. Les cellules à partir de **512** sont les cellules supplémentaires
+  vers lesquelles pointe le manifeste : images d'animation, terre des berges, versions de
+  l'Underworld, variantes d'une tuile, cases du palais et pièces des bois.
+- Un manifeste, `standard-tiles.json`, dit comment une tuile bouge :
+  - `scroll: {tile: pixels-per-tick}` — l'art défile vers le bas (eau, lave). Une telle tuile
+    doit **se raccorder sans couture de haut en bas**.
+  - `frames: {tile: [cell, cell, …]}` — des cellules montrées tour à tour.
+  - `under: {tile: other}` — cette autre tuile est peinte d'abord et celle-ci par-dessus (un
+    rivage sur de l'eau courante, une chaise sur un plancher), donc cette tuile a besoin de
+    transparence là où le sol doit se voir.
+  - `land: {tile: cell}` — la terre d'une berge : là où cette cellule est opaque, le sol
+    autour de la case est posé, entre l'eau et la berge.
+  - `pieces: {name: {cell, w, h}}` — les pièces que le jeu pose lui-même (le chêne et le
+    buisson des bois) : la cellule où se trouve chacune, depuis son coin supérieur gauche, et
+    sa taille.
+  - `below: {tile: cell}` — la tuile telle qu'elle est dessinée sous le monde (le haut pays
+    gris de l'Underworld).
+  - `variants: {tile: [cell, …]}` — une tuile dessinée en plusieurs versions (les dispositions
+    de la colline), une par case selon son emplacement, la propre cellule de la tuile
+    d'abord ; `variantsBelow` les mêmes versions sous le monde.
+  - `palace: {tile: [cell, …]}` — les propres versions du palais de Blackthorn des cases du
+    château là où elles diffèrent, images tour à tour.
+  - `pc: {tile: cell}` — les propres versions de Remastered des tuiles qu'il garde de cette
+    planche, sur la grille des originaux.
+  - `clock: [tile, …]` — le moteur dessine lui-même les aiguilles.
+- Une créature occupe **quatre tuiles consécutives** — la disposition propre au jeu est
+  image 0 et image 1 deux fois de suite, donc en pratique vous en dessinez **deux** et le
+  build les répète.
 
-- The screen is **1280×800**, four times the EGA's 320×200 each way,
-  and a tile on it is **64×64** - the Ultima III port's scale exactly.
-- One sheet, `web/public/graphics/standard-tiles.png`, **2048×1280
-  RGBA** — 32 columns × 20 rows of **64×64** cells.
-- Two kinds of art share a cell. **Painted** art (the ground) is made at
-  the full 64. **Drawn** art (figures, objects, walls, furniture) is made
-  on a grid of 32 and doubled, so a figure's 16-grid block is four screen
-  pixels, as in Ultima III. A tile can be both: painted ground with
-  something drawn on it keeps the painting's pixels wherever the drawing
-  did not touch (`Sprite.big` in `tools/art/draw.ts`).
-- Tile *n* sits at column `n % 32`, row `n / 32`. Tiles **0–255** are
-  the map (terrain, buildings, furniture); **256–511** are the actors
-  (objects, people, creatures, effects), which is why this brief writes
-  actor tiles as `0x1xx`. Cells from **512** on are the extra cells the
-  manifest points to: animation frames, banks' land, the Underworld's
-  versions, a tile's variants, the palace's squares and the woods' pieces.
-- A manifest, `standard-tiles.json`, says how a tile moves:
-  - `scroll: {tile: pixels-per-tick}` — the art rolls downward (water,
-    lava). Such a tile must **tile seamlessly top to bottom**.
-  - `frames: {tile: [cell, cell, …]}` — cells shown in turn.
-  - `under: {tile: other}` — that other tile is painted first and this
-    one over it (a shore over running water, a chair over a floor), so
-    this tile needs transparency where the ground should show.
-  - `land: {tile: cell}` — a bank's land: where that cell is opaque,
-    the ground round the square is laid, between the water and the bank.
-  - `pieces: {name: {cell, w, h}}` — pieces the game sets down itself
-    (the woods' oak and bush): the cell each is on, from its top-left,
-    and its size.
-  - `below: {tile: cell}` — the tile as it is drawn below the world
-    (the Underworld's grey high country).
-  - `variants: {tile: [cell, …]}` — a tile drawn in several versions
-    (the hill's layouts), one to a square by its place, the tile's own
-    cell first; `variantsBelow` the same versions below the world.
-  - `palace: {tile: [cell, …]}` — Blackthorn's palace's own versions of
-    the castle's squares where they differ, frames in turn.
-  - `pc: {tile: cell}` — Remastered's own versions of tiles it keeps from
-    this sheet, on the originals' grid.
-  - `clock: [tile, …]` — the engine draws the hands itself.
-- A creature occupies **four consecutive tiles** — the game's own layout
-  is frame-0 and frame-1 twice over, so in practice you draw **two**
-  and the build repeats them.
+Aujourd'hui, chaque tuile Standard est **générée par le code** par des routines de dessin
+TypeScript dans `web/tools/art/` (`npm run tiles` reconstruit la planche). L'art fait main
+peut entrer dans ce flux sous forme de PNG ; la remise pratique est **un PNG par image,
+RGBA, sans contour - 64×64 pour l'art peint, 32×32 (ou une grille de 16) pour les
+silhouettes et objets**, nommés par numéro de tuile et image — `0x180-0.png`, `0x180-1.png`.
+Il existe aussi un format de grille en texte brut (`grid()` dans `tools/art/draw.ts` : des
+rangées de caractères, un par couleur, 16 de large et doublées) si vous préférez travailler
+ainsi.
 
-Today every Standard tile is **generated in code** by TypeScript drawing
-routines in `web/tools/art/` (`npm run tiles` rebuilds the sheet). Hand
-art can enter that pipeline as PNGs; the practical hand-off is **one PNG
-per frame, RGBA, no outline - 64×64 for painted art, 32×32 (or a
-16-grid) for figures and objects**, named by tile number and
-frame — `0x180-0.png`, `0x180-1.png`. There is also a plain-text grid
-format (`grid()` in `tools/art/draw.ts`: rows of characters, one per
-colour, 16 wide and doubled) if you would rather work that way.
+Pour tout voir tel que c'est : `cd web && npm run dev`, puis
+`http://localhost:5173/tiles.html?dev` montre les 512 tuiles dans les deux jeux côte à côte.
 
-To see everything as it stands: `cd web && npm run dev`, then
-`http://localhost:5173/tiles.html?dev` shows all 512 tiles in both sets
-side by side.
+## 4. Ce qui est déjà bon — et d'où cela vient
 
-## 4. What is already good — and where it came from
+**Planche : `docs/art/02-already-reused.png`.**
 
-**Sheet: `docs/art/02-already-reused.png`.**
+Ultima V réutilise une bonne part du bestiaire d'Ultima III, si bien que notre portage
+emprunte déjà directement les silhouettes de ce portage. Le citadin, le marchand, le bouffon,
+le garde, l'Avatar, le mage, le barde, le guerrier, l'enfant, le mendiant, le paysan, le
+fantôme, Lord British, Blackthorn, le squelette, le démon, le dragon, le balron, la
+gargouille, le serpent de mer, le troll, l'ettin, le sans-tête, le gremlin, le tourbillon,
+le cheval et le coffre sont tous de l'art d'Ultima III, certains recolorés ou remodelés —
+l'ettin est le géant, le sans-tête est le zombie privé de sa tête, le gremlin est le gobelin
+réduit, le mendiant est le coupe-bourse en haillons, l'enfant est le voleur à 72 %,
+Blackthorn est Lord British en rouge et noir.
 
-Ultima V reuses much of Ultima III's bestiary, so our port already
-borrows that port's figures directly. The townsman, merchant, jester,
-guard, Avatar, mage, bard, fighter, child, beggar, peasant, ghost, Lord
-British, Blackthorn, skeleton, daemon, dragon, balron, gargoyle, sea
-serpent, troll, ettin, headless, gremlin, whirlpool, horse and chest are
-all Ultima III art, some recoloured or reshaped — the ettin is the
-giant, the headless is the zombie with its head removed, the gremlin is
-the goblin shrunk, the beggar is the cutpurse in rags, the child is the
-thief at 72%, Blackthorn is Lord British in red and black.
+**Ce sont l'étalon de qualité, et ils ne sont pas le problème.** Le problème, c'est tout ce
+qu'il y a à côté.
 
-**These are the quality bar, and they are not the problem.** The problem
-is everything beside them.
+### De l'art d'Ultima III encore disponible
 
-### Ultima III art still going spare
+Les atlas d'Ultima III contiennent 62 silhouettes et 11 classes ; nous en utilisons 25. Ce
+qui reste, et ce que cela pourrait devenir :
 
-The Ultima III atlases hold 62 figures and 11 classes; we use 25. What
-is left, and what it could become:
-
-| Ultima III figure | Could become | Why |
+| Silhouette d'Ultima III | Pourrait devenir | Pourquoi |
 |---|---|---|
-| `snake-58` / `snake-59` | **snake `0x1c8`** | A proper S-curve in two greens; ours is a tube with a head. Straight swap. |
-| `wyvern` | **mongbat `0x1d0`** | A small winged reptile — almost exactly what a mongbat is. Shrink to ~80%. |
-| `griffon` | **bat `0x194`** | Wing shapes and the way they read at two frames. |
-| `bradle` | **gazer `0x1b0`** | A pink brain-thing with an eye; the gazer is a floating eye with stalks. Closest thing we have. |
-| `mane` | **slime `0x1a0`** | A squat yellow-green blob-creature. |
-| `man-o-war` | **squid `0x184`** | A tentacled sea creature, the EGA squid's silhouette almost exactly. *Done: recoloured green, red eyes.* |
-| `pincher` | reference only | Limbs radiating from a body, solved at this size. |
-| `golem` / `titan` / `snatch` | reference only | No Ultima V equivalent, but useful for how bulk is drawn. |
-| `frigate`, `pirate-ship` | **ships `0x120`–`0x12f`** | Ours are top-down and flat; these are the same rigging drawn well. At minimum steal the hull and sail colours. |
-| `moon-gate` | **moongate `0xdc`** | Ours is a blue rectangle; theirs is a proper oval gate. |
-| `shrine`, `towne`, `castle` | **`0x19`, `0x14`, `0x15`** | Worth comparing side by side before redrawing ours. |
-| `board` | **wood floor `0x40`, tables `0x94`–`0x96`** | A plank texture that already works. |
-| classes `cleric`, `barbarian`, `illusionist`, `alchemist`, `ranger` | NPC variety | Ultima V has no tile slots for new people, but these are good recolour sources for the harpsichord player `0x160` and the weaver `0x164`, which currently reuse the bard and merchant. |
-| `orc`, `brigand`, `orcus`, `devil`, `exodus` | nothing | Not in Ultima V. |
+| `snake-58` / `snake-59` | **serpent `0x1c8`** | Une vraie courbe en S en deux verts ; le nôtre est un tube avec une tête. Échange direct. |
+| `wyvern` | **mongbat `0x1d0`** | Un petit reptile ailé — presque exactement ce qu'est un mongbat. Réduire à ~80 %. |
+| `griffon` | **chauve-souris `0x194`** | La forme des ailes et la façon dont elles se lisent en deux images. |
+| `bradle` | **observateur `0x1b0`** | Une chose cérébrale rose avec un œil ; l'observateur est un œil flottant à pédoncules. Ce que nous avons de plus proche. |
+| `mane` | **gelée `0x1a0`** | Une créature en goutte, trapue, jaune-vert. |
+| `man-o-war` | **calmar `0x184`** | Une créature marine à tentacules, presque exactement la silhouette du calmar EGA. *Fait : recolorée en vert, yeux rouges.* |
+| `pincher` | référence seulement | Des membres rayonnant d'un corps, résolu à cette taille. |
+| `golem` / `titan` / `snatch` | référence seulement | Pas d'équivalent dans Ultima V, mais utiles pour voir comment dessiner la masse. |
+| `frigate`, `pirate-ship` | **navires `0x120`–`0x12f`** | Les nôtres sont vus de dessus et plats ; ceux-là sont le même gréement bien dessiné. Au minimum, reprendre les couleurs de coque et de voile. |
+| `moon-gate` | **moongate `0xdc`** | La nôtre est un rectangle bleu ; la leur est une vraie porte ovale. |
+| `shrine`, `towne`, `castle` | **`0x19`, `0x14`, `0x15`** | À comparer côte à côte avant de redessiner les nôtres. |
+| `board` | **plancher `0x40`, tables `0x94`–`0x96`** | Une texture de planches qui fonctionne déjà. |
+| classes `cleric`, `barbarian`, `illusionist`, `alchemist`,`ranger` | variété de PNJ | Ultima V n'a pas d'emplacements de tuiles pour de nouveaux gens, mais ce sont de bonnes sources de recoloration pour le joueur de clavecin `0x160` et le tisserand `0x164`, qui réutilisent actuellement le barde et le marchand. |
+| `orc`, `brigand`, `orcus`, `devil`, `exodus` | rien | Absents d'Ultima V. |
 
-**Reuse before redrawing.** If an Ultima III figure is within reach of a
-recolour, a shrink or a limb moved, do that — it keeps the set coherent
-and costs a tenth of the time.
+**Réutiliser avant de redessiner.** Si une silhouette d'Ultima III est à portée d'une
+recoloration, d'une réduction ou d'un membre déplacé, faites cela — cela garde le jeu
+cohérent et coûte un dixième du temps.
 
-## 5. The work, in priority order
+## 5. Le travail, par ordre de priorité
 
-### Priority 1 — the 19 creatures with no Ultima III source
+### Priorité 1 — les 19 créatures sans source Ultima III
 
-**Sheet: `docs/art/03-creatures-to-redraw.png`** (two frames each).
+**Planche : `docs/art/03-creatures-to-redraw.png`** (deux images chacune).
 
-These are the weakest tiles in the game and the ones a player sees most
-in combat. All were drawn in code with ellipses and rectangles at full
-32×32 resolution, which is exactly why they sit wrong beside the Ultima
-III figures — too fine, too few colours, too soft.
+Ce sont les tuiles les plus faibles du jeu et celles que le joueur voit le plus en combat.
+Toutes ont été dessinées par code avec des ellipses et des rectangles à la pleine résolution
+32×32, ce qui est exactement la raison pour laquelle elles détonnent à côté des silhouettes
+d'Ultima III — trop fines, trop peu de couleurs, trop douces.
 
-| Tile | Creature | Note |
+| Tuile | Créature | Note |
 |---|---|---|
-| `0x180` | sea horse | Currently a flat teal outline. Needs a body, a curl, a fin. |
-| `0x184` | squid | A green blob with strings. See `pincher`. |
-| `0x18c` | shark | A grey triangle. Needs a body under the fin and a wake. |
-| `0x190` | giant rat | Reads as a potato. Needs legs, a snout, a proper tail. |
-| `0x194` | bat | Acceptable silhouette, but two frames barely differ. See `griffon`. |
-| `0x198` | spider | Legs are 1 px and vanish at size. Rebuild on the 2×2 grid. |
-| `0x19c` | wisp | A smooth blue gradient — breaks every rule. Make it a hard-edged flicker in two frames. |
-| `0x1a0` | slime | A green lozenge. See `mane`. |
-| `0x1a8` | mimic | Almost works (it is the chest); wants a mouth and teeth that read. |
-| `0x1ac` | reaper | A brown tree. Needs a face, roots, waving limbs. |
-| `0x1b0` | gazer | Eye stalks are too thin. See `bradle`. |
-| `0x1bc` | insects | Loose yellow dots on nothing. Needs a swarm shape. |
-| `0x1c8` | snake | See `snake-58`. Straight swap. |
-| `0x1d0` | mongbat | See `wyvern`. |
-| `0x1e0` | sand trap | A mouth in the sand; the two frames should open and close. |
-| `0x1f3` | winged gargoyle | One tile only; the wings need to read against the gargoyle. |
-| `0x1f4` | corpser | Three pink tentacles on black. Needs earth, a mouth, motion. |
-| `0x1f8` | water lurker | A stalk in water; ours is a green line. |
-| `0x1fc` | Shadowlord | A blue hood — the game's three great villains. Should be genuinely frightening: Falsehood, Hatred and Cowardice. |
+| `0x180` | hippocampe | Actuellement un contour sarcelle plat. Il lui faut un corps, une courbe, une nageoire. |
+| `0x184` | calmar | Une goutte verte avec des ficelles. Voir `pincher`. |
+| `0x18c` | requin | Un triangle gris. Il lui faut un corps sous l'aileron et un sillage. |
+| `0x190` | rat géant | Se lit comme une pomme de terre. Il lui faut des pattes, un museau, une vraie queue. |
+| `0x194` | chauve-souris | Silhouette acceptable, mais les deux images diffèrent à peine. Voir `griffon`. |
+| `0x198` | araignée | Les pattes font 1 px et disparaissent à l'échelle. À reconstruire sur la grille 2×2. |
+| `0x19c` | feu follet | Un dégradé bleu lisse — enfreint toutes les règles. En faire une flamme vacillante aux bords nets en deux images. |
+| `0x1a0` | gelée | Une losange verte. Voir `mane`. |
+| `0x1a8` | mimique | Marche presque (c'est le coffre) ; veut une bouche et des dents qui se lisent. |
+| `0x1ac` | faucheur | Un arbre brun. Il lui faut un visage, des racines, des membres qui s'agitent. |
+| `0x1b0` | observateur | Les pédoncules sont trop fins. Voir `bradle`. |
+| `0x1bc` | insectes | Des points jaunes épars sur rien. Il lui faut une forme d'essaim. |
+| `0x1c8` | serpent | Voir `snake-58`. Échange direct. |
+| `0x1d0` | mongbat | Voir `wyvern`. |
+| `0x1e0` | sable mouvant | Une bouche dans le sable ; les deux images doivent s'ouvrir et se fermer. |
+| `0x1f3` | gargouille ailée | Une seule tuile ; les ailes doivent se lire contre la gargouille. |
+| `0x1f4` | corpser | Trois tentacules roses sur du noir. Il lui faut de la terre, une bouche, du mouvement. |
+| `0x1f8` | rôdeur aquatique | Un pédoncule dans l'eau ; le nôtre est une ligne verte. |
+| `0x1fc` | Shadowlord | Une capuche bleue — les trois grands méchants du jeu. Doit être vraiment effrayant : Falsehood, Hatred et Cowardice. |
 
-**A first pass has been made at these** — sheet
-`docs/art/08-creatures-first-pass.png`, before and after. They are now
-drawn as character grids of sixteen in `web/tools/art/beasts.ts`, toned
-the way the Ultima III figures are (the first square of a run light, the
-last in shade), and the squid is that port's man-o-war in green. Treat
-them as a floor to improve on, not as finished: edit the grids, or
-replace them with PNGs.
+**Une première passe en a été faite** — planche `docs/art/08-creatures-first-pass.png`, avant et
+après. Elles sont maintenant dessinées comme des grilles de caractères de seize dans
+`web/tools/art/beasts.ts`, tonalisées comme le sont les silhouettes d'Ultima III (la première
+case d'une série claire, la dernière dans l'ombre), et le calmar est le man-o-war de ce portage en
+vert. Considérez-les comme un plancher à améliorer, pas comme fini : modifiez les grilles, ou
+remplacez-les par des PNG.
 
-### Priority 2 — terrain
+### Priorité 2 — le terrain
 
-**Sheet: `docs/art/04-terrain.png`** (tiles `0x01`–`0x1f`).
+**Planche : `docs/art/04-terrain.png`** (tuiles `0x01`–`0x1f`).
 
-Terrain is 70% of what is on screen and none of it came from Ultima III.
-The specific complaints:
+Le terrain, c'est 70 % de ce qu'il y a à l'écran et rien n'en vient d'Ultima III. Les griefs
+précis :
 
-- **Grass, scrub, brush `0x05`–`0x08`** are the same noise at three
-  densities. They need to differ in *shape*, not only in how many blades.
-- **Forest and light forest `0x09`, `0x0a`** are the same tree stamped
-  in a grid; the repetition is visible across a whole screen of it.
-- **Water `0x01`–`0x03`** scrolls (`scroll` in the manifest) so it must
-  tile seamlessly top to bottom; the bands currently read as stripes.
-- **Mountains and peak `0x0c`, `0x0d`** are flat grey triangles with no
-  rock face.
-- **Swamp `0x04`** is nearly black and unreadable. *(Redrawn as a fen of
-  tussocks in peat water, September 2026.)*
-- **Desert `0x07`** is a dune pattern that repeats too obviously.
-- **Buildings on the world map — hut, keep, village, towne, castle,
-  lighthouse, ruins `0x10`–`0x1b`** — are the strongest terrain tiles
-  and probably only need a pass, not a redraw. Compare against Ultima
-  III's `towne` and `castle`.
+- **Herbe, broussailles, taillis `0x05`–`0x08`** sont le même bruit à trois densités. Ils
+  doivent différer par la *forme*, pas seulement par le nombre de brins.
+- **Forêt et forêt claire `0x09`, `0x0a`** sont le même arbre estampillé en grille ; la
+  répétition se voit sur tout un écran.
+- **L'eau `0x01`–`0x03`** défile (`scroll` dans le manifeste), donc doit se raccorder sans
+  couture de haut en bas ; les bandes se lisent actuellement comme des rayures.
+- **Montagnes et pic `0x0c`, `0x0d`** sont des triangles gris plats sans face rocheuse.
+- **Marais `0x04`** est presque noir et illisible. *(Redessiné comme une fagne de touffes dans
+  l'eau de tourbe, septembre 2026.)*
+- **Désert `0x07`** est un motif de dunes qui se répète trop visiblement.
+- **Les bâtiments de la carte du monde — hutte, donjon-fort, village, ville, château, phare,
+  ruines `0x10`–`0x1b`** — sont les tuiles de terrain les plus fortes et n'ont probablement
+  besoin que d'une retouche, pas d'un redessin. Comparez avec la ville et le château
+  d'Ultima III.
 
-**A first pass has been made at the ground** — sheets
-`docs/art/09-terrain-first-pass.png` and
-`docs/art/10-britannia-before-after.png`. Water, grass, brush, forest,
-mountains and lava are now the Ultima III port's own paintings
-(`web/art/standard/u3/terrain.png`, 64 pixels a tile, halved); the three
-depths of water are that sea graded to three blues, the peaks its
-mountains under snow, scrub and the dense forest its bushes and oaks cut
-out and planted again. What Ultima III never had - sand, earth and worn
-paths, swamp, hills, boulders - is made in the same soft manner by
-`web/tools/art/paint.ts`. What stands on the ground has had its pass too (sheet
-`docs/art/11-places-first-pass.png`). The rule that came out of it:
-**nature is painted, masonry is drawn.** Thatch, rock, timber, leaf and
-earth are shaded softly on the 64-pixel canvas - the huts, the cave and
-the mine cut into the Ultima III mountains, the dungeon's skull, the
-boulder, the cactus, the dead tree, the crops in their furrows, the
-ruins, the Codex's dome. Walls, towers and the Ultima III towne and
-castle stay crisp, as they are in that port, but every one now sits in a
-soft shadow (`seat()` in `paint.ts`) instead of floating on the grass.
-Since then (sheet `docs/art/12-fields-craft-banks-town.png`): the
-rivers' banks run down to the water through dry and wet mud with a soft,
-wandering edge; the mountains are mended so range meets range; the
-lighthouse is round; the four magic fields are four elements in two
-frames each (`fields.ts`); the skiff is drawn on the figures' grid from
-the side and end on; brick floors and stone walls are laid a brick at a
-time, no two the same tone. Still wanted from a hand: the swamp, the
-dense forest, the keep, and the interiors' furniture, which is sound but
-plain.
+**Une première passe en a été faite sur le sol** — planches
+`docs/art/09-terrain-first-pass.png` et `docs/art/10-britannia-before-after.png`. L'eau,
+l'herbe, les taillis, la forêt, les montagnes et la lave sont maintenant les propres peintures
+du portage d'Ultima III (`web/art/standard/u3/terrain.png`, 64 pixels la tuile, divisés par
+deux) ; les trois profondeurs d'eau sont cette mer dégradée en trois bleus, les pics ses
+montagnes sous la neige, les broussailles et la forêt dense ses buissons et chênes découpés et
+replantés. Ce qu'Ultima III n'a jamais eu - sable, terre et chemins battus, marais, collines,
+rochers - est fait dans la même manière douce par `web/tools/art/paint.ts`. Ce qui se dresse
+sur le sol a eu sa passe aussi (planche `docs/art/11-places-first-pass.png`). La règle qui en est
+sortie : **la nature est peinte, la maçonnerie est dessinée.** Chaume, roche, bois d'œuvre,
+feuille et terre sont ombrés doucement sur la toile de 64 pixels - les huttes, la grotte et la
+mine taillées dans les montagnes d'Ultima III, le crâne du donjon, le rocher, le cactus, l'arbre
+mort, les cultures dans leurs sillons, les ruines, le dôme du Codex. Les murs, tours et la ville
+et le château d'Ultima III restent nets, comme dans ce portage, mais chacun repose désormais
+dans une ombre douce (`seat()` dans `paint.ts`) au lieu de flotter sur l'herbe. Depuis (planche
+`docs/art/12-fields-craft-banks-town.png`) : les berges des rivières descendent vers l'eau à
+travers une boue sèche et humide au bord doux et ondulant ; les montagnes sont réparées pour que
+chaîne rejoigne chaîne ; le phare est rond ; les quatre champs magiques sont quatre éléments en
+deux images chacun (`fields.ts`) ; l'esquif est dessiné sur la grille des silhouettes, de côté
+et de bout ; les sols de briques et les murs de pierre sont posés brique par brique, sans deux
+du même ton. Il faut encore une main pour : le marais, la forêt dense, le donjon-fort, et le
+mobilier des intérieurs, qui est sain mais simple.
 
-### Priority 3 — objects, ships and effects
+### Priorité 3 — objets, navires et effets
 
-**Sheet: `docs/art/05-objects.png`.**
+**Planche : `docs/art/05-objects.png`.**
 
-The loose objects (`0x101`–`0x11f`), the regalia and the spells in flight
-have been redrawn on the figures' grid of sixteen
-(`docs/art/13-things-on-the-grid.png`; the grids are `THINGS` in
-`web/tools/art/beasts.ts`), so they sit with the chest and the creatures
-rather than beside them. Of the rest:
+Les objets épars (`0x101`–`0x11f`), les regalia et les sorts en vol ont été redessinés sur la
+grille de seize des silhouettes (`docs/art/13-things-on-the-grid.png` ; les grilles sont `THINGS`
+dans `web/tools/art/beasts.ts`), si bien qu'ils s'accordent avec le coffre et les créatures
+plutôt que de rester à côté. Pour le reste :
 
-- **Ships `0x120`–`0x12f`** — on a closer look these already are the
-  Ultima III frigate and pirate ship from the side, with matching bow
-  and stern views; they need nothing. The skiff has been redrawn.
-- **Magic fields `0x1e8`–`0x1eb`** (poison, sleep, fire, energy) are
-  four recolours of one blobby texture. They should each look like their
-  element.
-- **The regalia `0x1b4`–`0x1b7`** — moonstone, crown, sceptre, amulet —
-  are quest objects the player sees perhaps five times. Low priority but
-  they deserve to feel like treasure.
+- **Navires `0x120`–`0x12f`** — à y regarder de plus près, ce sont déjà la frégate et le navire
+  pirate d'Ultima III vus de côté, avec leurs vues d'étrave et de poupe assorties ; ils n'ont
+  besoin de rien. L'esquif a été redessiné.
+- **Champs magiques `0x1e8`–`0x1eb`** (poison, sommeil, feu, énergie) sont quatre recolorations
+  d'une même texture informe. Chacun devrait ressembler à son élément.
+- **Les regalia `0x1b4`–`0x1b7`** — moonstone, couronne, sceptre, amulette — sont des objets de
+  quête que le joueur voit peut-être cinq fois. Basse priorité, mais ils méritent de se sentir
+  comme un trésor.
 
-### Priority 4 — buildings and interiors
+### Priorité 4 — bâtiments et intérieurs
 
-*Superseded by §0: furniture and fittings go back to the grid of sixteen,
-on a clear ground, in the front three-quarter view, and interior stone
-floors to the ultima3 blue-grey. What follows records the passes before.*
+*Supplanté par le §0 : le mobilier et les accessoires reviennent à la grille de seize, sur un
+fond clair, en vue de trois quarts de face, et les sols de pierre d'intérieur au gris-bleu
+d'ultima3. Ce qui suit consigne les passes antérieures.*
 
-*Sheets 04-07 are the set as it stands now, at 64 pixels; 08-16 record
-the passes that got it there.* The interiors have had theirs: floors and
-walls are painted at 64 (`web/tools/art/surfaces.ts` - brick, dressed
-stone, planks, flags, cobbles, each stone its own tone, no seam between
-tiles), and `masonry()` builds the keep and Lord British's castle from
-the same stone. Furniture, doors, signs and towers are still drawn on
-the grid of 32, but the build now doubles them with their edges followed
-(EPX), lifts a pixel's width along every top and left, shades one along
-every foot and right, and lays a little grain in the flats
-(`Sprite.full()` in `draw.ts`) - so they stand in the same light as the
-painted ground. **This is where a hand would show most**: the furniture
-is sound and consistent but plain, and any piece of it redrawn at 64
-(a PNG per tile) would lift a whole town.
+*Les planches 04-07 sont le jeu tel qu'il est maintenant, à 64 pixels ; 08-16 consignent les
+passes qui l'ont amené là.* Les intérieurs ont eu la leur : planchers et murs sont peints à 64
+(`web/tools/art/surfaces.ts` - brique, pierre de taille, planches, dalles, pavés, chaque pierre
+son propre ton, sans couture entre les tuiles), et `masonry()` construit le donjon-fort et le
+château de Lord British de la même pierre. Le mobilier, les portes, les pancartes et les tours
+sont toujours dessinés sur la grille de 32, mais le build les double maintenant en suivant leurs
+bords (EPX), relève d'un pixel de large chaque haut et chaque gauche, ombre d'un pixel chaque
+pied et chaque droite, et pose un peu de grain dans les aplats (`Sprite.full()` dans
+`draw.ts`) - si bien qu'ils se tiennent dans la même lumière que le sol peint. **C'est là qu'une
+main se verrait le plus** : le mobilier est sain et cohérent mais simple, et toute pièce
+redessinée à 64 (un PNG par tuile) élèverait toute une ville.
 
-What follows is the original assessment, kept for the record.
+Ce qui suit est l'évaluation d'origine, gardée comme trace.
 
-**Sheets: `docs/art/06-buildings.png`, `docs/art/07-town-fittings.png`.**
+**Planches : `docs/art/06-buildings.png`, `docs/art/07-town-fittings.png`.**
 
-Around 160 tiles: castle walls, floors, furniture, doors, stairs,
-fountains, waterfalls, the ten shop signs. Honestly, **this is the
-strongest part of the set** — the furniture, the shop signs and the
-castle walls all work. Treat it as a polish pass at the end, not a
-redraw. Two things do want attention:
+Environ 160 tuiles : murs de château, planchers, mobilier, portes, escaliers, fontaines,
+cascades, les dix enseignes de boutiques. Honnêtement, **c'est la partie la plus forte du jeu**
+— le mobilier, les enseignes de boutiques et les murs de château fonctionnent tous. À traiter
+comme une passe de polissage à la fin, pas comme un redessin. Deux choses méritent de
+l'attention :
 
-- **Stone and brick walls `0x44`, `0x4f`, `0x50`–`0x57`** repeat
-  visibly when a room is walled in them.
-- **Floors `0x40`, `0x48`–`0x4a`** are flat; they are also the most
-  common tile in every building in the game.
+- **Murs de pierre et de brique `0x44`, `0x4f`, `0x50`–`0x57`** se répètent visiblement quand
+  une salle en est murée.
+- **Planchers `0x40`, `0x48`–`0x4a`** sont plats ; ce sont aussi les tuiles les plus courantes
+  dans chaque bâtiment du jeu.
 
-Since then (`docs/art/17-furniture-with-grain.png`): what is drawn on the
-grid of 32 and laid on a painted floor is no longer a fill. The builder
-doubles it with its edges followed, rounds the light over three pixels
-from every edge, and gives each flat the surface its colour names - a
-grain along a board's length, a weave to cloth, a sheen to metal and
-linen (`material()` in `web/tools/art/draw.ts`). An artist redrawing a
-piece at 64 replaces this; until then it stands in the same light as the
-floor. On the same sheet: the party aloft on the carpet (tiles `0x114`,
-`0x115`, which had been drawn as a skiff by mistake), mounted (horse and
-rider one figure, whole within the tile), the sleeper, the carpet and
-the crescent moon, all on the grid of sixteen. And
-`docs/art/18-swamp-and-deep-forest.png`: the swamp as rounded hummocks
-in standing water with reeds and lily pads, and the deep forest with its
-trunks in shade so the crowns are what is seen.
+Depuis (`docs/art/17-furniture-with-grain.png`) : ce qui est dessiné sur la grille de 32 et posé
+sur un sol peint n'est plus un aplat. Le build le double en suivant ses bords, arrondit la
+lumière sur trois pixels depuis chaque bord, et donne à chaque aplat la surface que nomme sa
+couleur - un grain dans le sens de la longueur d'une planche, une trame au tissu, un lustre au
+métal et au lin (`material()` dans `web/tools/art/draw.ts`). Un artiste qui
+redessine une pièce à 64 remplace cela ; d'ici là, elle se tient dans la même lumière que le
+sol. Sur la même planche : le groupe en l'air sur le tapis (tuiles `0x114`, `0x115`, qui avaient
+été dessinées par erreur comme un esquif), monté (cheval et cavalier une seule silhouette,
+entière dans la tuile), le dormeur, le tapis et le croissant de lune, tous sur la grille de
+seize. Et `docs/art/18-swamp-and-deep-forest.png` : le marais en monticules arrondis dans de l'eau
+stagnante avec des roseaux et des nénuphars, et la forêt dense aux troncs dans l'ombre pour que
+ce soient les cimes qu'on voie.
 
-## 6. Scope
+## 6. Portée
 
-| Group | Frames | Priority |
+| Groupe | Images | Priorité |
 |---|---|---|
-| Creatures with no Ultima III source | 19 creatures × 2 frames = 38 | 1 |
-| Terrain | ~31 tiles, a few animated | 2 |
-| Ships, fields, regalia | ~28 | 3 |
-| Buildings, interiors, fittings | ~160, polish only | 4 |
+| Créatures sans source Ultima III | 19 créatures × 2 images = 38 | 1 |
+| Terrain | ~31 tuiles, quelques-unes animées | 2 |
+| Navires, champs, regalia | ~28 | 3 |
+| Bâtiments, intérieurs, accessoires | ~160, polissage seulement | 4 |
 
-**Start with the nineteen creatures.** They are a self-contained job,
-they are what a player looks at when it matters, and half of them have
-an Ultima III figure within reach.
+**Commencez par les dix-neuf créatures.** C'est un travail autonome, c'est ce que le joueur
+regarde quand cela compte, et la moitié d'entre elles ont une silhouette d'Ultima III à portée de
+main.
 
-## 7. Questions to settle before starting
+## 7. Questions à régler avant de commencer
 
-1. Working format — 32×32 RGBA PNGs per frame, or the character-grid
-   text format?
-2. Do you want the Ultima III atlases (`web/art/standard/u3/`) to work
-   from directly, or the contact sheets?
-3. Should terrain keep the full 32×32 grid, or move to 2×2 blocks like
-   the figures, for a more uniform look? (Our recommendation: keep the
-   full grid for texture, blocks for anything with a silhouette.)
+1. Format de travail — des PNG RGBA 32×32 par image, ou le format texte en grille de caractères ?
+2. Voulez-vous travailler directement à partir des atlas d'Ultima III (`web/art/standard/u3/`),
+   ou des planches-contacts ?
+3. Le terrain doit-il garder la pleine grille 32×32, ou passer à des blocs de 2×2 comme les
+   silhouettes, pour un aspect plus uniforme ? (Notre recommandation : garder la pleine grille
+   pour la texture, des blocs pour tout ce qui a une silhouette.)
 
-## 8. The corridor
+## 8. Le couloir
 
-The first-person dungeon is not tile art: it is the player's own
-DNG1-3.16 and ITEMS.16, restyled as it is drawn (grey stone under each
-dungeon's light, `web/src/ui/standardPictures.ts`). What stands in a
-corridor keeps its colours. A ladder or a chest is a picture of its own;
-a door, an archway, a cave-in or a skeleton in chains is drawn into the
-wall's picture, and is found there by where that picture differs from
-the same wall drawn plain and by the colours plain stone never uses
-(`docs/art/14-corridor-doors.png`). There is nothing here for an artist
-to draw, but the palette (`DUNGEON_EGA`) and the eight tints
-(`DUNGEON_TINTS`) are theirs to tune.
+Le donjon en vue subjective n'est pas de l'art de tuiles : ce sont les propres DNG1-3.16 et
+ITEMS.16 du joueur, remis en style à mesure qu'ils sont dessinés (pierre grise sous la lumière de
+chaque donjon, `web/src/ui/standardPictures.ts`). Ce qui se tient dans un couloir garde ses
+couleurs. Une échelle ou un coffre est une image à part ; une porte, une arche, un éboulement ou
+un squelette enchaîné est dessiné dans l'image du mur, et se retrouve là à l'endroit où cette image
+diffère du même mur dessiné nu et aux couleurs que la pierre nue n'emploie jamais
+(`docs/art/14-corridor-doors.png`). Il n'y a rien ici à dessiner pour un artiste, mais la palette
+(`DUNGEON_EGA`) et les huit teintes (`DUNGEON_TINTS`) sont à lui d'ajuster.

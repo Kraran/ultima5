@@ -1,96 +1,102 @@
-# Overlays over the text windows
+# Surcouches sur les fenêtres de texte
 
-The text layer (`web/src/ui/text.ts`) can lay an overlay over part of a
-window: something drawn on top of the window's cells for a while, with the
-window carrying on underneath and nothing it did lost when the overlay is
-taken away. The Standard look's full-height party panel uses it
-(`web/src/game/layout.ts`); anything else that needs to draw over a text
-window for a moment can use it the same way.
+La couche de texte (`web/src/ui/text.ts`) peut poser une surcouche sur une
+partie d'une fenêtre : quelque chose de dessiné par-dessus les cellules de la
+fenêtre pendant un moment, la fenêtre continuant dessous et rien de ce qu'elle
+a fait n'étant perdu quand la surcouche est retirée. Le panneau du groupe en
+pleine hauteur du look Standard s'en sert (`web/src/game/layout.ts`) ; tout
+ce qui a besoin de dessiner un instant par-dessus une fenêtre de texte peut
+l'utiliser de la même façon.
 
-## Why
+## Pourquoi
 
-The game prints straight to the screen. A window has no model of its
-content apart from what is drawn, so drawing over it destroys what was
-there, and whatever the window prints while something lies over it would
-draw on top of the overlay. The first version of the full-height panel
-avoided this by moving the log's window down two rows and back, which
-lost any line that scrolled out of the shortened log in the meantime (a
-shopkeeper talking beside a list of arms) and relied on shifting the
-log's cursor correctly. The overlay keeps the window where it is.
+Le jeu écrit directement à l'écran. Une fenêtre n'a aucun modèle de son
+contenu en dehors de ce qui est dessiné : dessiner dessus détruit ce qui y
+était, et tout ce que la fenêtre imprime tant qu'une chose la recouvre se
+dessinerait par-dessus la surcouche. La première version du panneau en pleine
+hauteur contournait cela en descendant la fenêtre du journal de deux lignes
+puis en la remontant, ce qui perdait toute ligne sortie du journal raccourci
+entretemps (un marchand qui parle à côté d'une liste d'armes) et dépendait
+d'un décalage correct du curseur du journal. La surcouche laisse la fenêtre où
+elle est.
 
-## The record
+## Le relevé
 
-`Text` keeps a record of every screen cell it has drawn: the character,
-its font, its colours, whether it was underlined, and whether it is a
-border's cap. A cell cleared rather than drawn is marked as such
-(`font` -1), so a space printed as a glyph is drawn again as a glyph.
-Anything the text layer drew can therefore be drawn again exactly from
-the record.
+`Text` garde un relevé de chaque cellule d'écran qu'il a dessinée : le
+caractère, sa police, ses couleurs, s'il était souligné, et s'il est l'extrémité
+d'une bordure. Une cellule effacée plutôt que dessinée est marquée comme telle
+(`font` -1), de sorte qu'une espace imprimée comme un glyphe est de nouveau
+dessinée comme un glyphe. Tout ce que la couche de texte a dessiné peut donc
+être redessiné exactement à partir du relevé.
 
-The borders' caps - the arrows either side of a label, and the log's
-prompt - are part of the text layer for this reason. `printCap(side)`
-records the cap (2 the left, 1 the right) and the screen's `TextTarget`
-draws it: the glyph and the two white lines that join it to the border.
-Before this the game drew those lines itself, outside the text layer, and
-they could not have been drawn again.
+Les extrémités des bordures - les flèches de part et d'autre d'une étiquette,
+et l'invite du journal - font pour cette raison partie de la couche de texte.
+`printCap(side)` enregistre l'extrémité (2 la gauche, 1 la droite) et le
+`TextTarget` de l'écran la dessine : le glyphe et les deux lignes blanches qui
+le joignent à la bordure. Auparavant, le jeu dessinait lui-même ces lignes,
+hors de la couche de texte, et elles n'auraient pas pu être redessinées.
 
-## The API
-
-```ts
-text.cover(window, c1, r1, c2, r2); // lay an overlay over `window`'s cells (c1, r1)-(c2, r2) of the screen
-// ... draw the overlay with other windows (or the framebuffer), and let the game go on ...
-text.uncover(); // take it away: the covered cells drawn as the window now has them
-```
-
-While the cover is laid:
-
-- What the covered window writes inside the rectangle - glyphs, caps,
-  clears, the rows it scrolls - goes into a record of its own, the
-  "under" record, and is not drawn.
-- Folding reads the under record for those cells, so a repeat still folds
-  into a covered line, and the count is there when it shows again.
-- A scroll of the covered window that touches the rectangle cannot move
-  the screen's pixels up a row (the overlay would move with them), so the
-  window's uncovered cells are drawn again from the record instead.
-- Every other window draws there as usual, into the screen's record.
-- `uncover` puts the under record back into the screen's and draws the
-  rectangle from it.
-
-One cover at a time: a second `cover` before `uncover` throws.
-
-`clearArea(c1, r1, c2, r2)` empties cells whatever window is current - for
-a layout handing cells from one window to another (`layout.ts`
-`relayout`).
-
-## Using it
-
-`layout.ts` is the pattern:
+## L'API
 
 ```ts
-t.cover(Win.messages, 0x18, 9, 0x27, 10); // the log's top two rows
-drawColumn(g); // the full-height panel's frame, by the framebuffer
-drawVitals(g); // its text, by the stats window
-// ... the screen that needs the panel runs; the log may print and scroll ...
-drawColumn(g); // the panel's own height again
-t.uncover(); // the log's two rows drawn as they now read
+text.cover(window, c1, r1, c2, r2); // pose une surcouche sur les cellules (c1, r1)-(c2, r2) de l'écran de `window`
+// ... dessiner la surcouche avec d'autres fenêtres (ou le framebuffer), et laisser le jeu continuer ...
+text.uncover(); // la retire : les cellules couvertes sont dessinées comme la fenêtre les a maintenant
 ```
 
-Wrap the whole of a command that needs an overlay, not the helpers inside
-it (`withFullPanel(g, () => ...)`): the screens that use the full panel
-draw their parts of it before they list anything.
+Tant que la couverture est posée :
 
-Anything the overlay draws must go through another window or straight to
-the framebuffer - never through the covered window, whose writes there
-are kept under the cover by design.
+- Ce que la fenêtre couverte écrit dans le rectangle - glyphes, extrémités,
+  effacements, lignes qu'elle fait défiler - va dans un relevé à part, le
+  relevé « dessous », et n'est pas dessiné.
+- Le repliement lit le relevé dessous pour ces cellules, si bien qu'une
+  répétition se replie encore dans une ligne couverte, et que le compte est là
+  quand elle se montre de nouveau.
+- Un défilement de la fenêtre couverte qui touche le rectangle ne peut pas
+  remonter d'une ligne les pixels de l'écran (la surcouche les suivrait), si
+  bien que les cellules découvertes de la fenêtre sont redessinées à partir du
+  relevé.
+- Toute autre fenêtre y dessine comme d'habitude, dans le relevé de l'écran.
+- `uncover` remet le relevé dessous dans celui de l'écran et dessine le
+  rectangle à partir de lui.
 
-## Testing
+Une seule couverture à la fois : un deuxième `cover` avant `uncover` lève une
+erreur.
 
-`web/tests/overlay.test.ts` holds the text layer to it with a fake screen
-that keeps every cell's character, colour and cap: the same turns of play
-are printed on a window that was covered part of the time and on one
-never covered, and once uncovered the two screens must be identical, cell
-for cell - scrolled lines, colours, caps and folded counts included.
-`web/tests/layout.test.ts` does the same for the full-height panel in the
-game. The fake platform's `log` (`web/tests/helpers.ts`) records what was
-printed, in order, at `printChar`, so it reads the same whether or not an
-overlay kept some of it unseen at the time.
+`clearArea(c1, r1, c2, r2)` vide les cellules quelle que soit la fenêtre
+courante - pour une mise en page qui passe des cellules d'une fenêtre à une
+autre (`relayout` dans `layout.ts`).
+
+## L'utiliser
+
+`layout.ts` est le modèle :
+
+```ts
+t.cover(Win.messages, 0x18, 9, 0x27, 10); // les deux premières lignes du journal
+drawColumn(g); // le cadre du panneau en pleine hauteur, par le framebuffer
+drawVitals(g); // son texte, par la fenêtre des stats
+// ... l'écran qui a besoin du panneau tourne ; le journal peut imprimer et défiler ...
+drawColumn(g); // de nouveau la hauteur propre du panneau
+t.uncover(); // les deux lignes du journal dessinées comme elles se lisent maintenant
+```
+
+Enveloppez toute une commande qui a besoin d'une surcouche, pas les fonctions
+d'aide qu'elle contient (`withFullPanel(g, () => ...)`) : les écrans qui
+utilisent le panneau complet en dessinent leurs parties avant de rien lister.
+
+Tout ce que la surcouche dessine doit passer par une autre fenêtre ou
+directement par le framebuffer - jamais par la fenêtre couverte, dont les
+écritures à cet endroit sont gardées sous la couverture par conception.
+
+## Tester
+
+`web/tests/overlay.test.ts` y soumet la couche de texte avec un faux écran qui
+garde le caractère, la couleur et l'extrémité de chaque cellule : les mêmes
+tours de jeu sont imprimés sur une fenêtre qui a été couverte une partie du
+temps et sur une jamais couverte, et une fois découvertes, les deux écrans
+doivent être identiques, cellule par cellule - lignes défilées, couleurs,
+extrémités et comptes repliés compris. `web/tests/layout.test.ts` fait de même
+pour le panneau en pleine hauteur dans le jeu. Le `log` de la fausse plateforme
+(`web/tests/helpers.ts`) enregistre dans l'ordre ce qui a été imprimé, à
+`printChar`, et se lit donc de la même façon qu'une surcouche en ait ou non
+gardé une partie cachée sur le moment.

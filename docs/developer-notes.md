@@ -1,20 +1,20 @@
-# Developer notes
+# Notes pour les développeurs
 
-Building, testing and finding your way round the code. For playing the
-game, see the [README](../README.md).
+Compiler, tester et s'y retrouver dans le code. Pour jouer, voir le
+[README](../README.md).
 
-- [Quick start](#quick-start)
-- [Where things are](#where-things-are)
+- [Démarrage rapide](#démarrage-rapide)
+- [Où est quoi](#où-est-quoi)
 - [Tests](#tests)
-- [Development starts](#development-starts)
-- [Development pages](#development-pages)
-- [Tools](#tools)
-- [Dev cheats](#dev-cheats)
-- [Finding the game files](#finding-the-game-files)
-- [Builds and releases](#builds-and-releases)
-- [More reading](#more-reading)
+- [Points de départ de développement](#points-de-départ-de-développement)
+- [Pages de développement](#pages-de-développement)
+- [Outils](#outils)
+- [Triches de dev](#triches-de-dev)
+- [Trouver les fichiers du jeu](#trouver-les-fichiers-du-jeu)
+- [Versions et publications](#versions-et-publications)
+- [Pour aller plus loin](#pour-aller-plus-loin)
 
-## Quick start
+## Démarrage rapide
 
 ```sh
 cd web
@@ -27,28 +27,32 @@ npm run lint && npm run format:check
 npm run build
 ```
 
-- **Your copy of the game** goes in `gamedata/ultima5/` (see
-  [gamedata/README.md](../gamedata/README.md)). It is never committed.
-- **`npm run dev:https`** serves the game over HTTPS on a self-signed
-  certificate (the browser warns once), for another device on the network.
-  A phone's browser lets only a secure page use the clipboard.
-- **Node 26.** The tools run on it; `web/tools/node-ts.mjs` compiles the
-  TypeScript that Node's own type stripping cannot.
+- **Votre exemplaire du jeu** va dans `gamedata/ultima5/` (voir
+  [gamedata/README.md](../gamedata/README.md)). Il n'est jamais versionné.
+- **`npm run dev:https`** sert le jeu en HTTPS avec un certificat auto-signé (le
+  navigateur prévient une fois), pour un autre appareil du réseau. Le navigateur
+  d'un téléphone ne laisse utiliser le presse-papiers qu'à une page sécurisée.
+- **Node 26.** Les outils tournent dessus ; `web/tools/node-ts.mjs` compile le
+  TypeScript que la suppression de types de Node lui-même ne sait pas traiter.
+- **Fork français.** Les textes traduits sont dans `web/src/i18n/` ; `npm run
+  i18n:missing` liste les clés du moteur sans traduction et `npm run i18n:game`
+  donne la couverture des textes du jeu (voir [le README](../README.md#cette-version-française)).
+  Les tests tournent toujours en anglais (`web/tests/vitest.setup.ts`).
 
-## Where things are
+## Où est quoi
 
-| Path | What it holds |
+| Chemin | Ce qu'il contient |
 |---|---|
-| `web/src/data/` | Reads the game's files: maps, tiles, images, DATA.OVL. |
-| `web/src/game/` | The rules, ported routine by routine from [u5d](https://github.com/wonst719/u5d). Comments name the original routine (e.g. `ULTIMA_5910_UpdateFrame`). |
-| `web/src/ui/` | Drawing: the framebuffer, the Enhanced interface's art (`standardArt.ts`), the Remastered tiles (`originals.ts`) and dungeon (`standardPictures.ts`), each look's dungeon and frame (`skins.ts`), the shores, the text layer. |
-| `web/src/install/` | The installer and the known copies' fingerprints. |
-| `web/src/dev/` | The development pages. |
-| `web/tests/` | The tests (vitest, in Node). |
-| `web/tools/` | Art, music, install and simulation tools (see [Tools](#tools)). |
-| `desktop/` | The Electron app ([its README](../desktop/README.md)). |
-| `mobile/` | The Capacitor Android app ([its README](../mobile/README.md)). |
-| `gamedata/` | Your own copy of the game, for the tests and the dev server (git-ignored). |
+| `web/src/data/` | Lit les fichiers du jeu : cartes, tuiles, images, DATA.OVL. |
+| `web/src/game/` | Les règles, portées routine par routine depuis [u5d](https://github.com/wonst719/u5d). Les commentaires nomment la routine d'origine (par exemple `ULTIMA_5910_UpdateFrame`). |
+| `web/src/ui/` | Le dessin : le framebuffer, l'art de l'interface Améliorée (`standardArt.ts`), les tuiles Remastered (`originals.ts`) et le donjon (`standardPictures.ts`), le donjon et le cadre de chaque aspect (`skins.ts`), les rivages, la couche de texte. |
+| `web/src/install/` | L'installeur et les empreintes des exemplaires connus. |
+| `web/src/dev/` | Les pages de développement. |
+| `web/tests/` | Les tests (vitest, sous Node). |
+| `web/tools/` | Outils d'art, de musique, d'installation et de simulation (voir [Outils](#outils)). |
+| `desktop/` | L'appli Electron ([son README](../desktop/README.md)). |
+| `mobile/` | L'appli Android Capacitor ([son README](../mobile/README.md)). |
+| `gamedata/` | Votre propre exemplaire du jeu, pour les tests et le serveur de développement (ignoré par git). |
 
 ## Tests
 
@@ -57,189 +61,191 @@ npm test             # everything; needs gamedata/ultima5/
 npm run test:nodata  # only the tests that need no game files
 ```
 
-- The rules' tests read the game itself, so they need your own copy in
-  `gamedata/ultima5/`. Without it, `npm test` stops and says so.
-- In CI, the site's deploy runs every test when the repository's
-  `GAMEDATA_TOKEN` secret can fetch the game's files from a private
-  repository; without it, only the tests that need none.
+- Les tests des règles lisent le jeu lui-même, ils ont donc besoin de votre
+  exemplaire dans `gamedata/ultima5/`. Sans lui, `npm test` s'arrête et le dit.
+- En CI, le déploiement du site lance tous les tests quand le secret du dépôt
+  `GAMEDATA_TOKEN` peut récupérer les fichiers du jeu dans un dépôt privé ; sans
+  lui, seulement ceux qui n'ont besoin d'aucun.
 
-## Development starts
+## Points de départ de développement
 
-On the dev server, query parameters start the game wherever you need it.
-Each browser origin installs the game once, either with Scan for game
-files... (the dev server serves `gamedata/ultima5/` to it) or with
-`&autoscan=true` on the address, which scans as the installer opens.
+Sur le serveur de développement, des paramètres d'adresse lancent le jeu là où
+il vous le faut. Chaque origine de navigateur installe le jeu une fois, soit
+avec Chercher les fichiers du jeu... (le serveur de développement lui sert
+`gamedata/ultima5/`), soit avec `&autoscan=true` dans l'adresse, qui lance la
+recherche à l'ouverture de l'installeur.
 
-| Parameter | Effect |
+| Paramètre | Effet |
 |---|---|
-| `&play` | Skip the title, into the saved game or a new one. |
-| `&new` | With `&play`, start a new game whatever is saved. |
-| `&peek` | Save nothing. |
-| `&at=...` | Start somewhere (see below). |
-| `&ux=standard` / `&ux=original` | The Enhanced or the Retro interface, for this page alone. |
-| `&tiles=...` | The look, for this page alone: `modern-pc` (Remastered, Enhanced only), `pc-ega`, `pc-cga`, `apple2` (Apple Color), `apple2e`, `apple2c`, `x68k` or `c64`. |
-| `&autoscan=true` | Scan for game files as the installer opens. |
+| `&play` | Saute le titre, vers la partie sauvegardée ou une nouvelle. |
+| `&new` | Avec `&play`, démarre une nouvelle partie quelle que soit celle qui est sauvegardée. |
+| `&peek` | Ne sauvegarde rien. |
+| `&at=...` | Démarre quelque part (voir plus bas). |
+| `&ux=standard` / `&ux=original` | L'interface Améliorée ou Rétro, pour cette seule page. |
+| `&tiles=...` | L'aspect, pour cette seule page : `modern-pc` (Remastered, Améliorée seulement), `pc-ega`, `pc-cga`, `apple2` (Apple Color), `apple2e`, `apple2c`, `x68k` ou `c64`. |
+| `&autoscan=true` | Cherche les fichiers du jeu à l'ouverture de l'installeur. |
 
-**Where `&at=` starts:**
+**Où démarre `&at=` :**
 
-| Value | Where |
+| Valeur | Où |
 |---|---|
-| `world:X,Y` | Britannia, at X, Y. |
-| `under:X,Y` / `under:N` | The Underworld, at X, Y, or beneath dungeon N. |
-| `town:N` / `town:N:X,Y:L` | Town N, optionally at X, Y on level L. |
-| `dungeon:N` / `dungeon:N:under` | Dungeon N, or its last level, as from the Underworld. |
-| `arena:N` | A battle in BRIT.CBT's arena N. |
-| `room:D:R` / `room:D:R:L` | Dungeon D's room R (on level L), entered from its door. |
-| `ending` | The ending. |
+| `world:X,Y` | Britannia, en X, Y. |
+| `under:X,Y` / `under:N` | L'Underworld, en X, Y, ou sous le donjon N. |
+| `town:N` / `town:N:X,Y:L` | La ville N, éventuellement en X, Y au niveau L. |
+| `dungeon:N` / `dungeon:N:under` | Le donjon N, ou son dernier niveau, comme depuis l'Underworld. |
+| `arena:N` | Un combat dans l'arène N de BRIT.CBT. |
+| `room:D:R` / `room:D:R:L` | La salle R du donjon D (au niveau L), entrée par sa porte. |
+| `ending` | La fin. |
 
-For example, `?play&peek&at=dungeon:1&ux=original&tiles=apple2`, or Hythloth in
-the Remastered look, `?play&peek&ux=standard&tiles=modern-pc&at=dungeon:7`.
+Par exemple `?play&peek&at=dungeon:1&ux=original&tiles=apple2`, ou Hythloth dans
+l'aspect Remastered, `?play&peek&ux=standard&tiles=modern-pc&at=dungeon:7`.
 
-**For comparing styles:**
+**Pour comparer des styles :**
 
-| Parameter | Effect |
+| Paramètre | Effet |
 |---|---|
-| `&carve=` | How a dungeon sign's letters are cut: `paint`, `groove`, `vcut` or `fresh`. |
-| `&signscale=` | How much larger than 1988's a sign is carved (1.5 if not given). |
-| `&signplate=off` | The sign cut into the wall, not onto a plate. |
-| `&scale=smooth` | The picture enlarged smoothed and sharpened, rather than by the nearest pixel. |
+| `&carve=` | Comment les lettres d'une pancarte de donjon sont taillées : `paint`, `groove`, `vcut` ou `fresh`. |
+| `&signscale=` | De combien une pancarte est taillée plus grande que celle de 1988 (1,5 si non donné). |
+| `&signplate=off` | La pancarte taillée dans le mur, et non sur une plaque. |
+| `&scale=smooth` | L'image agrandie lissée et accentuée, plutôt qu'au pixel le plus proche. |
 
-The dev server also puts the game on `window.u5`, for the console.
+Le serveur de développement met aussi le jeu dans `window.u5`, pour la console.
 
-## Development pages
+## Pages de développement
 
-`debug.html` links every start above and these pages:
+`debug.html` renvoie vers tous les points de départ ci-dessus et vers ces pages :
 
-| Page | What it shows |
+| Page | Ce qu'elle montre |
 |---|---|
-| `tiles.html` | Every tile in every set, and the game at any place, arena or room. |
-| `appearance.html` | The Avatar's regions and colours. |
-| `grass.html` | Remastered's grass colours, tuned by hue, saturation and value, with everything grass is in redrawn as they change. |
-| `deltas.html` | Every tile Remastered still draws from the Standard art, beside the original and the original as Remastered would draw it, with a choice for each. |
-| `sounds.html` | Every sound the game makes, by name: what it is, when and how often it plays, and where in the code. |
-| `pictures.html` | Every picture in the game's picture files, Original and Standard side by side; `?show=skins`, each look's dungeon pieces, its recoloured ones outlined. |
-| `dungeon.html` | The first-person corridor for every sort of cell a party may face, each dungeon's walls, in the Retro and the Enhanced interface (the Enhanced one the whole square the view fills), Remastered and PC EGA or every look side by side. |
-| `frames.html` | Each look's frame at a place, in the Retro and the Enhanced interface, side by side: the game itself, in a frame of the page. |
-| `mapcells.html` | Every dungeon cell as each dungeon map draws it, and what Look says of it. |
-| `runes.html` | Every dungeon sign carved and read, and printed in the log, with the carve style and face to compare; and every other place runes are printed (the signs Look reads, the words spoken in runes, the Codex, a position, ALAKAZAM, the ending), in either look. |
+| `tiles.html` | Chaque tuile de chaque jeu, et le jeu en n'importe quel lieu, arène ou salle. |
+| `appearance.html` | Les régions et les couleurs de l'Avatar. |
+| `grass.html` | Les couleurs d'herbe de Remastered, réglées par teinte, saturation et valeur, tout ce qui est herbe étant redessiné quand elles changent. |
+| `deltas.html` | Chaque tuile que Remastered tire encore de l'art Standard, à côté de l'original et de l'original tel que Remastered le dessinerait, avec un choix pour chacune. |
+| `sounds.html` | Chaque son que fait le jeu, par son nom : ce que c'est, quand et à quelle fréquence il joue, et où dans le code. |
+| `pictures.html` | Chaque image des fichiers d'images du jeu, Original et Standard côte à côte ; `?show=skins`, les éléments de donjon de chaque aspect, ceux recolorés cernés. |
+| `dungeon.html` | Le couloir en vue subjective pour chaque sorte de cellule que peut affronter un groupe, les murs de chaque donjon, dans les interfaces Rétro et Améliorée (celle-ci avec toute la case que la vue remplit), Remastered et PC EGA ou tous les aspects côte à côte. |
+| `frames.html` | Le cadre de chaque aspect en un lieu, dans les interfaces Rétro et Améliorée, côte à côte : le jeu lui-même, dans un cadre de la page. |
+| `mapcells.html` | Chaque cellule de donjon telle que la dessine chaque carte de donjon, et ce que Regarder en dit. |
+| `runes.html` | Chaque pancarte de donjon taillée et lue, et imprimée dans le journal, avec le style de taille et la police à comparer ; et tous les autres endroits où des runes sont imprimées (les pancartes que lit Regarder, les mots dits en runes, le Codex, une position, ALAKAZAM, la fin), dans l'un ou l'autre aspect. |
 
-## Tools
+## Outils
 
-Run in `web/` unless the path says otherwise.
+À lancer dans `web/` sauf si le chemin dit autrement.
 
-| Command | What it does |
+| Commande | Ce qu'elle fait |
 |---|---|
-| `npm run known` | Rebuilds the known copies' fingerprints from `gamedata/ultima5/`. |
-| `npm run tiles` | Redraws the Standard tile sheet from code (`web/tools/art/`). |
-| `npm run pictures` | Makes the sheet of the game's pictures. |
-| `npm run runes` | Makes the runes sheet. |
-| `npm run apple2 -- <disk>` | Reads the Apple tiles off the Apple II version's Program disk (disk 1 of 8: a `.dsk`, `.po` or its `.zip`): the colour sheet (Apple Color) and the monochrome one (Apple //e, //c). |
-| `npm run cga -- <TILES.4>` | Draws the PC CGA tiles from the MS-DOS game's `TILES.4` into `cga-u5-tiles.png`. |
-| `npm run c64 -- <disk>` | Reads the C64 tiles off the Commodore 64 version's disk 1 (a `.d64`, or the `.zip` of the six). |
-| `npm run x68k -- <world> <npc>` | Makes the Sharp X68k sheet from the Ultima Codex's two X68000 tile images (`Ultima_V_Sharp_X68000_World_Tiles.png`, `..._NPC_Tiles.png`). |
-| `npm run cga-dungeon -- <game folder>` | Draws the PC CGA look's dungeon (`pc-cga-u5-dungeon.png`) from the MS-DOS game's `DNG1-3.4`, `ITEMS.4` and `MON0-7.4`. |
-| `npm run apple2-dungeon -- <disk> <game folder>` | Reads the Apple looks' dungeon (`apple2-u5-dungeon.png`, `apple2-u5-dungeon-mono.png`) off the Apple II version's Dungeon disk (disk 7 of 8: a `.dsk`, `.po` or its `.zip`); the PC game's folder for the pieces the Apple has none of. |
-| `npm run c64-dungeon -- <disk 2> <game folder>` | Reads the C64 look's dungeon (`c64-u5-dungeon.png`) off the Commodore 64 version's disk 2 (a `.d64`); the PC game's folder for its colours and the pieces it has none of. |
-| `npm run x68k-dungeon -- <disk 1> <game folder>` | Reads the Sharp X68k look's dungeon (`x68k-u5-dungeon.png`) off the Sharp X68000 version's disk 1 (a `.dim` image, a Human68k disk): its walls, things and creatures (`MON0-7.DAT`, packed with the PC's LZW), at twice the PC's size; the PC game's folder for the two doorways it has none of. |
-| `npm run music` | Renders the soundtracks (`web/tools/music/`). |
-| `npm run sfx` | Renders the effects suites and checks them (`web/tools/sfx/`). |
-| `npm run saves` | Writes the showcase saves to [`showcase/`](../showcase/README.md): a dozen exported games at the game's interesting places (Britain, the harpsichord, a shrine, the carpet, a frigate, Deceit, the Underworld, Blackthorn's palace, Doom...), each with a party of the level and gear for it. Import them from Settings; they all share one Avatar, Showcase, so each replaces the last. The places and parties are listed in `web/tools/saves/showcase.ts`. |
-| `node tools/icons.mjs` | Redraws the icons. |
-| `node tools/key-art.mjs` | Draws the key art from the box's painting: Steam's library artwork, the boot screen, the README's banner, and each at its native size in `art/`. |
-| `node tools/promo.mjs` | Puts together the README's sheets of screenshots (`promo/`) from the dev server's screenshots in `screenshots/` (the script lists the scenes). |
-| `sips -s format jpeg -s formatOptions 82 -Z 1280` | Makes `docs/screens/`, the pictures in [What is new, in full](features.md), from the same screenshots: JPEGs 1280 wide, one to a section. |
+| `npm run known` | Reconstruit les empreintes des exemplaires connus à partir de `gamedata/ultima5/`. |
+| `npm run tiles` | Redessine la planche de tuiles Standard depuis le code (`web/tools/art/`). |
+| `npm run pictures` | Fabrique la planche des images du jeu. |
+| `npm run runes` | Fabrique la planche des runes. |
+| `npm run apple2 -- <disk>` | Lit les tuiles Apple sur la disquette Program de la version Apple II (disquette 1 sur 8 : un `.dsk`, `.po` ou son `.zip`) : la planche en couleur (Apple Color) et la monochrome (Apple //e, //c). |
+| `npm run cga -- <TILES.4>` | Dessine les tuiles PC CGA à partir du `TILES.4` du jeu MS-DOS dans `cga-u5-tiles.png`. |
+| `npm run c64 -- <disk>` | Lit les tuiles C64 sur la disquette 1 de la version Commodore 64 (un `.d64`, ou le `.zip` des six). |
+| `npm run x68k -- <world> <npc>` | Fabrique la planche Sharp X68k à partir des deux images de tuiles X68000 de l'Ultima Codex (`Ultima_V_Sharp_X68000_World_Tiles.png`, `..._NPC_Tiles.png`). |
+| `npm run cga-dungeon -- <game folder>` | Dessine le donjon de l'aspect PC CGA (`pc-cga-u5-dungeon.png`) à partir des `DNG1-3.4`, `ITEMS.4` et `MON0-7.4` du jeu MS-DOS. |
+| `npm run apple2-dungeon -- <disk> <game folder>` | Lit le donjon des aspects Apple (`apple2-u5-dungeon.png`, `apple2-u5-dungeon-mono.png`) sur la disquette Dungeon de la version Apple II (disquette 7 sur 8 : un `.dsk`, `.po` ou son `.zip`) ; le dossier du jeu PC pour les éléments dont l'Apple n'a aucun. |
+| `npm run c64-dungeon -- <disk 2> <game folder>` | Lit le donjon de l'aspect C64 (`c64-u5-dungeon.png`) sur la disquette 2 de la version Commodore 64 (un `.d64`) ; le dossier du jeu PC pour ses couleurs et les éléments dont elle n'a aucun. |
+| `npm run x68k-dungeon -- <disk 1> <game folder>` | Lit le donjon de l'aspect Sharp X68k (`x68k-u5-dungeon.png`) sur la disquette 1 de la version Sharp X68000 (une image `.dim`, un disque Human68k) : ses murs, objets et créatures (`MON0-7.DAT`, empaquetés avec le LZW du PC), au double de la taille du PC ; le dossier du jeu PC pour les deux passages dont elle n'a aucun. |
+| `npm run music` | Génère les bandes-son (`web/tools/music/`). |
+| `npm run sfx` | Génère les suites d'effets et les vérifie (`web/tools/sfx/`). |
+| `npm run saves` | Écrit les parties d'exemple dans [`showcase/`](../showcase/README.md) : une douzaine de parties exportées aux endroits intéressants du jeu (Britain, le clavecin, un sanctuaire, le tapis, une frégate, Deceit, l'Underworld, le palais de Blackthorn, Doom...), chacune avec un groupe du niveau et l'équipement qui va avec. Importez-les depuis Réglages ; elles partagent toutes un même Avatar, Showcase, si bien que chacune remplace la précédente. Les lieux et les groupes sont listés dans `web/tools/saves/showcase.ts`. |
+| `node tools/icons.mjs` | Redessine les icônes. |
+| `node tools/key-art.mjs` | Dessine l'illustration principale à partir de la peinture de la boîte : le visuel de la bibliothèque Steam, l'écran de démarrage, la bannière du README, chacun à sa taille native dans `art/`. |
+| `node tools/promo.mjs` | Assemble les planches de captures d'écran du README (`promo/`) à partir des captures du serveur de développement dans `screenshots/` (le script liste les scènes). |
+| `sips -s format jpeg -s formatOptions 82 -Z 1280` | Fabrique `docs/screens/`, les images de [Les nouveautés, en détail](features.md), à partir des mêmes captures : des JPEG de 1280 de large, un par section. |
 
-**The pilot** (`web/tools/pilot/`) is a bot that plays the development
-build using only the controller's keys. It played the game along the
-GameFAQs walkthrough, start to proclamation, to find what a controller
-could not do.
+**Le pilote** (`web/tools/pilot/`) est un robot qui joue la version de
+développement en n'utilisant que les touches de la manette. Il a joué le jeu en
+suivant la solution de GameFAQs, du début à la proclamation, pour trouver ce
+qu'une manette ne pouvait pas faire.
 
-**The fight simulator** (`web/tools/sim/`) plays fights headless:
+**Le simulateur de combats** (`web/tools/sim/`) joue des combats sans interface :
 
-- `armour.ts` weighs the rules: parties at four stages of a game against
-  creatures from rats to dragons, many fights each, measuring how often
-  they're won and at what cost.
-- `fuzz.ts` plays thousands of careless fights (random rules, party, arena
-  or room, loot strewn, keys), checking after every key what must hold of
-  a fight:
+- `armour.ts` pèse les règles : des groupes à quatre stades d'une partie contre
+  des créatures allant des rats aux dragons, beaucoup de combats chacun, en
+  mesurant à quelle fréquence ils sont gagnés et à quel prix.
+- `fuzz.ts` joue des milliers de combats insouciants (règles, groupe, arène ou
+  salle aléatoires, butin éparpillé, clés), en vérifiant après chaque touche ce
+  qui doit tenir dans un combat :
 
   ```sh
   node --import ./tools/node-ts.mjs tools/sim/fuzz.ts fights=1000
   ```
 
-## Dev cheats
+## Triches de dev
 
-The cheats that skip the climb and the story, shown in red under Cheats.
-**They can break a game.**
+Les triches qui sautent la montée en niveau et l'histoire, affichées en rouge
+sous Triches. **Elles peuvent abîmer une partie.**
 
-- Raise every level
-- Exit dungeon
-- Auto kill
-- Slay every foe
-- Mix 10 of every spell
-- Unseal the dungeons
-- The quest's items
-- Go to...
-- Go to Underworld...
+- Monter chaque niveau
+- Sortir du donjon
+- Tuer auto
+- Tuer tout ennemi
+- 10 de chaque sort
+- Desceller les donjons
+- Objets de la quête
+- Aller à...
+- Aller à l'Underworld...
 
-The dev server always has them. Any other build turns them on for the
-session in one of three ways:
+Le serveur de développement les a toujours. N'importe quelle autre version les
+active pour la session de l'une de trois façons :
 
-| Where | How |
+| Où | Comment |
 |---|---|
-| The web game | `?dev` (or `?dev=true`) on its address. |
-| The desktop app | Launch with `--dev` (a Steam launch option too). |
-| Anywhere, Android included | The Konami code in the Cheats menu: up, up, down, down, left, right, left, right, B, A. On a keyboard use the arrows or WASD, then the letters B and A. |
+| Le jeu web | `?dev` (ou `?dev=true`) dans son adresse. |
+| L'appli bureau | Lancer avec `--dev` (aussi une option de lancement Steam). |
+| N'importe où, Android compris | Le code Konami dans le menu Triches : haut, haut, bas, bas, gauche, droite, gauche, droite, B, A. Au clavier, utilisez les flèches ou WASD, puis les lettres B et A. |
 
-The log then says "Dev cheats enabled - CAN BREAK YOUR GAME!" and the
-list shows them.
+Le journal dit alors « Triches de dev activées - PEUT CASSER VOTRE PARTIE ! » et la
+liste les montre.
 
-## Finding the game files
+## Trouver les fichiers du jeu
 
-The installer's Scan for game files... looks in different places on each
-platform:
+Chercher les fichiers du jeu... de l'installeur regarde à des endroits différents
+selon la plateforme :
 
-- **Desktop app** (`desktop/scan.cjs`): beside the app, at home, and where
-  GOG and the Linux launchers install games, for folders named like `u5`,
-  `Ultima 5` or `Ultima V™.app`, a few levels down.
-- **Web**: it reads the site's `gamedata/index.json`, a JSON list of the
-  file names in `gamedata/` beside the page, and fetches each (`webCopy` in
+- **Appli bureau** (`desktop/scan.cjs`) : à côté de l'appli, dans le dossier
+  personnel, et là où GOG et les lanceurs Linux installent les jeux, pour des
+  dossiers nommés comme `u5`, `Ultima 5` ou `Ultima V™.app`, quelques niveaux plus
+  bas.
+- **Web** : il lit `gamedata/index.json` du site, une liste JSON des noms de
+  fichiers de `gamedata/` à côté de la page, et récupère chacun (`webCopy` dans
   `web/src/install/sources.ts`).
-  - The dev server makes that index itself from `gamedata/ultima5/`
-    (`devGameData` in `web/vite.config.ts`).
-  - A site hosted elsewhere has one only if whoever hosts it puts the files
-    and the index there ([Hosting it yourself](advanced.md#hosting-it-yourself)).
-- **Android**: Choose folder..., the system's own picker, instead.
+  - Le serveur de développement fabrique lui-même cet index à partir de
+    `gamedata/ultima5/` (`devGameData` dans `web/vite.config.ts`).
+  - Un site hébergé ailleurs n'en a un que si son hébergeur y met les fichiers
+    et l'index ([Héberger soi-même](advanced.md#héberger-soi-même)).
+- **Android** : Choisir le dossier..., le sélecteur propre au système, à la place.
 
-A copy whose every file is a known one is installed at once; anything
-else is named, for the player to decide. Remove game files (Manage Saves,
-on the title menu) forgets the installed copy.
+Une copie dont chaque fichier est connu est installée aussitôt ; tout le reste
+est nommé, pour que le joueur décide. Retirer les fichiers (Sauvegardes, dans le
+menu du titre) oublie la copie installée.
 
-## Builds and releases
+## Versions et publications
 
-`desktop/` (Electron) and `mobile/` (Capacitor, Android) wrap the web
-build; see their READMEs.
+`desktop/` (Electron) et `mobile/` (Capacitor, Android) enveloppent la version
+web ; voir leurs README.
 
-The workflows in `.github/workflows/`:
+Les workflows de `.github/workflows/` :
 
-| Trigger | What happens |
+| Déclencheur | Ce qui se passe |
 |---|---|
-| A push to `main`, or a pull request | Checks only (`ci.yml`): formatting, lint (including `desktop/*.cjs`), the tests and the web build. Nothing is built for players and the site is not deployed. |
-| A push to `release` (`git push origin main:release`) | One release to every platform, in one run: the checks, then every app and the web game built, then the GitHub release published and the site deployed. A failure anywhere stops it before anything is published, and the web game changes only with a release. |
-| Redeploy the latest release, run by hand from the Actions tab | Puts the newest full release back on GitHub Pages (`pages.yml`), for when a release's deploy failed. It builds that release's tag and nothing else. |
-| Desktop and Android builds, run by hand from the Actions tab | Runs the checks, then builds by "kind": `dev-builds` (the default) keeps the builds as artifacts, with nothing published and the Mac app not notarized; `prerelease` publishes a pre-release for testers, without the site; `release` is a release, site included. "Android only" builds just the APK. |
+| Un push sur `main`, ou une pull request | Vérifications seulement (`ci.yml`) : format, lint (`desktop/*.cjs` compris), les tests et le build web. Rien n'est construit pour les joueurs et le site n'est pas déployé. |
+| Un push sur `release` (`git push origin main:release`) | Une version pour toutes les plateformes, en une exécution : les vérifications, puis chaque appli et le jeu web construits, puis la version GitHub publiée et le site déployé. Un échec n'importe où l'arrête avant que rien ne soit publié, et le jeu web ne change qu'avec une version. |
+| Redeploy the latest release, lancé à la main depuis l'onglet Actions | Remet la dernière version complète sur GitHub Pages (`pages.yml`), pour quand le déploiement d'une version a échoué. Il construit l'étiquette de cette version et rien d'autre. |
+| Desktop and Android builds, lancé à la main depuis l'onglet Actions | Lance les vérifications, puis construit selon le « kind » : `dev-builds` (par défaut) garde les builds comme artefacts, sans rien publier et l'appli Mac non notarisée ; `prerelease` publie une préversion pour les testeurs, sans le site ; `release` est une version, site compris. « Android only » ne construit que l'APK. |
 
-## More reading
+## Pour aller plus loin
 
-- [features.md](features.md): everything new, in full, including how the
-  Enhanced interface is drawn.
-- [fixing-1988.md](fixing-1988.md): how the 1988 game's bugs were found and
-  fixed.
-- [text-overlays.md](text-overlays.md): the text layer's overlays.
-- [flatpak-updates.md](flatpak-updates.md): how the Flatpak updates itself
-  through Flatpak's update portal (Game Mode included), as a pattern for
-  other Electron apps shipped as Flatpaks.
-- [standard-originals.md](standard-originals.md): the Remastered tiles,
-  tile by tile.
-- [art-brief.md](art-brief.md) and [key-art-brief.md](key-art-brief.md):
-  briefs for the art.
+- [features.md](features.md) : tout ce qui est nouveau, en détail, y compris la
+  façon dont l'interface Améliorée est dessinée.
+- [fixing-1988.md](fixing-1988.md) : comment les bugs du jeu de 1988 ont été
+  trouvés et corrigés.
+- [text-overlays.md](text-overlays.md) : les surcouches de la couche de texte.
+- [flatpak-updates.md](flatpak-updates.md) : comment le Flatpak se met à jour par
+  le portail de mise à jour de Flatpak (mode Jeu compris), comme modèle pour
+  d'autres applis Electron livrées en Flatpak.
+- [standard-originals.md](standard-originals.md) : les tuiles Remastered, tuile par
+  tuile.
+- [art-brief.md](art-brief.md) et [key-art-brief.md](key-art-brief.md) : cahiers des
+  charges pour l'art.
