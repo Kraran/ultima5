@@ -1412,6 +1412,26 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       JAIL: 'prison',
     },
   },
+  '0:47': {
+    s: {
+      1: 'Katrina, une vieille amie.\n\n{83}{91}',
+      3: "J'attends ici de pouvoir reprendre le combat !",
+      4: 'Adieu, vieil ami, reviens me chercher quand tu le pourras !',
+      8: 'Le combat de la Virtue !',
+      10: "C'est toi, {81} , qui connais les virtues mieux que quiconque !",
+      13: '{81}, tu es revenu !"\n\n{83}"J\'avais entendu des rumeurs de ton arrivée !"\n\n{83}"Je vois qu\'elles étaient vraies !"\n\n{83}"Est-il temps de reprendre le combat ?',
+      14: 'Hélas, je brûle de combattre !',
+      17: 'Dois-je te rejoindre maintenant ?',
+      18: "Je vois, bientôt j'espère !",
+      20: 'Partons !"\n\n{84}',
+    },
+    k: {
+      WAIT: 'attends',
+      BATT: 'combat',
+      VIRT: 'virtues',
+      JOIN: 'rejoindre',
+    },
+  },
   '1:1': {
     s: {
       1: 'une jeune fille hâlée.',
