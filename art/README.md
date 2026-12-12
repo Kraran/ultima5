@@ -1,22 +1,22 @@
-# Key art
+# Illustration principale
 
-The game's key art at its native sizes: each picture as large as the scan
-of the box's painting allows, the painting shown at no more than its own
-size, and never smaller than the size the picture is used at. Drawn by
-`web/tools/key-art.mjs` (`node tools/key-art.mjs` in `web/`), which also
-writes the copies the game uses; `docs/key-art-brief.md` says what the art
-is.
+L'illustration principale du jeu à ses tailles natives : chaque image aussi
+grande que le permet le scan de la peinture de la boîte, la peinture n'étant
+montrée qu'à sa propre taille au plus, et jamais plus petite que la taille à
+laquelle l'image sert. Dessinée par `web/tools/key-art.mjs` (`node tools/key-art.mjs`
+dans `web/`), qui écrit aussi les copies utilisées par le jeu ;
+`docs/key-art-brief.md` dit ce qu'est cette illustration.
 
-| File | Size | What it is | Used at, and where |
+| Fichier | Taille | Ce que c'est | Utilisé à cette taille, et où |
 |---|---|---|---|
-| `capsule.png` | 900 × 1350 | The portrait capsule: the painting, the title below | 600 × 900, Steam's library grid (`desktop/build/steam/`) |
-| `wide.png` | 2201 × 1029 | The wide capsule: the scene left, the title right | 920 × 430, Steam's recent games (`desktop/build/steam/`) |
-| `hero.png` | 3840 × 1240 | The hero: the scene in the middle, no words | 3840 × 1240, across the top of the game's page in Steam (`desktop/build/steam/`) |
-| `logo.png` | 2560 × 1440 | The title and subtitle on nothing (drawn, so at twice its size) | 1280 × 720, laid over the hero (`desktop/build/steam/`) |
-| `boot.png` | 1649 × 1031 | The boot screen: the scene left, the title right | 1600 × 1000, while the game loads (`web/public/boot.jpg`) |
-| `banner.png` | 3840 × 1240 | The README's banner: as the boot screen, wider | 1920 × 620, the top of the README (`docs/banner.png`) |
+| `capsule.png` | 900 × 1350 | La capsule portrait : la peinture, le titre dessous | 600 × 900, la grille de la bibliothèque Steam (`desktop/build/steam/`) |
+| `wide.png` | 2201 × 1029 | La capsule large : la scène à gauche, le titre à droite | 920 × 430, les jeux récents de Steam (`desktop/build/steam/`) |
+| `hero.png` | 3840 × 1240 | Le visuel héros : la scène au milieu, sans texte | 3840 × 1240, en haut de la page du jeu dans Steam (`desktop/build/steam/`) |
+| `logo.png` | 2560 × 1440 | Le titre et le sous-titre sur rien (dessiné, donc au double de sa taille) | 1280 × 720, posé sur le visuel héros (`desktop/build/steam/`) |
+| `boot.png` | 1649 × 1031 | L'écran de démarrage : la scène à gauche, le titre à droite | 1600 × 1000, pendant le chargement du jeu (`web/public/boot.jpg`) |
+| `banner.png` | 3840 × 1240 | La bannière du README : comme l'écran de démarrage, en plus large | 1920 × 620, le haut du README (`docs/banner.png`) |
 
-The hero, at Steam's 3840 × 1240, shows the painting a little larger than
-the scan, and is that size here too. The painting is Denis Loubet's, for
-Origin Systems (1988), from the scan in `web/art/cover/`; it remains its
-owners'.
+Le visuel héros, à la taille Steam de 3840 × 1240, montre la peinture un peu
+plus grande que le scan, et a donc cette taille ici aussi. La peinture est de
+Denis Loubet, pour Origin Systems (1988), d'après le scan de `web/art/cover/` ;
+elle reste à ses ayants droit.

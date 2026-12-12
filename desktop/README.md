@@ -1,9 +1,9 @@
-# Ultima V desktop app
+# Ultima V, appli bureau
 
-A thin Electron shell around the built game in `../web`. See
-[Developer notes](../docs/developer-notes.md) for how it
-fits together, and [The desktop app](../docs/advanced.md#the-desktop-app)
-for how to install the builds on Windows, macOS, Linux and the Steam Deck.
+Une fine enveloppe Electron autour du jeu compilé dans `../web`. Voir
+les [notes pour les développeurs](../docs/developer-notes.md) pour la façon dont
+tout s'assemble, et [L'appli bureau](../docs/advanced.md#lappli-bureau) pour
+savoir comment installer les versions sur Windows, macOS, Linux et la Steam Deck.
 
 ```sh
 npm install
@@ -13,143 +13,142 @@ npm run smoke      # launches it, screenshots the running game, exits 0 on succe
 npm run dist       # installers for this platform into dist/ (dist:linux, dist:win, dist:mac)
 ```
 
-Electron's own binary is downloaded the first time `npm start` or `npm
-run smoke` runs, not at `npm install`. `npm run smoke` fails while a copy
-of the app is already running, since the second copy quits at once (see
-the single-instance lock below). The macOS build needs macOS 13 (Ventura)
-or later. If the page's renderer crashes, the window reloads it, at most
-three times a minute.
+Le binaire d'Electron est téléchargé la première fois que `npm start` ou `npm run smoke`
+tourne, pas à `npm install`. `npm run smoke` échoue tant qu'une copie de l'appli
+tourne déjà, puisque la seconde copie quitte aussitôt (voir le verrou d'instance
+unique plus bas). La version macOS demande macOS 13 (Ventura) ou plus récent. Si le
+moteur de rendu de la page plante, la fenêtre le recharge, trois fois par minute
+au plus.
 
-`--dev` turns on the development build's cheats (shown in red under
-Cheats: levels, leaving a dungeon, the quest's items, going anywhere, Auto
-kill) in any build of the app, from `npm start` to an installed release
-(a Steam launch option included). It is passed on as `?dev`, which does
-the same for the web game added to its address.
+`--dev` active les triches de la version de développement (affichées en rouge sous
+Triches : niveaux, sortie d'un donjon, objets de la quête, aller n'importe où, Auto
+kill) dans n'importe quelle version de l'appli, de `npm start` à une version
+installée (option de lancement Steam comprise). Il est transmis sous la forme
+`?dev`, qui fait de même pour le jeu web quand on l'ajoute à son adresse.
 
-The installer's Scan for game files... finds the game on the disk: `scan.cjs`
-looks beside the app, at home and where GOG and the Linux launchers install
-games (folders named like `u5`, `Ultima 5` or `Ultima V™.app`, a few levels
-down, holding `DATA.OVL`: `brand.cjs`'s pattern and marker), and reads the
-files the page names and those its pattern says (`GameSpec.extra` in
-`web/src/install/gameFiles.ts`: Ultima V's, the Upgrade's `*.XMI`);
-`preload.cjs` is the page's one bridge to it.
+Chercher les fichiers du jeu... de l'installeur trouve le jeu sur le disque :
+`scan.cjs` regarde à côté de l'appli, dans le dossier personnel et là où GOG et les
+lanceurs Linux installent les jeux (des dossiers nommés comme `u5`, `Ultima 5` ou
+`Ultima V™.app`, quelques niveaux plus bas, contenant `DATA.OVL` : le motif et le
+marqueur de `brand.cjs`), et lit les fichiers que la page nomme et ceux que son
+motif dit (`GameSpec.extra` dans `web/src/install/gameFiles.ts` : ceux d'Ultima V,
+les `*.XMI` de l'Upgrade) ; `preload.cjs` est l'unique pont de la page vers lui.
 
-Playing Steam's Ultima V with this engine (see
-[Steam](../docs/steam.md)) is a few modules:
-`steam.cjs` finds Steam, the game's folder in its libraries and the
-account that launched it; `appinfo.cjs` reads and writes Steam's app cache,
-to give the game a Mac launch entry; `steamSaves.cjs` keeps a Steam
-launch's saves as `SAVED.GAM` files for Steam Cloud; `steamSetup.cjs` sets
-Steam up and takes that away again on each system; and `instanceMode.cjs`
-tells a second copy whether the open one is a Steam launch or not.
+Jouer à l'Ultima V de Steam avec ce moteur (voir [Steam](../docs/steam.md)) tient en
+quelques modules : `steam.cjs` trouve Steam, le dossier du jeu dans ses
+bibliothèques et le compte qui l'a lancé ; `appinfo.cjs` lit et écrit le cache
+d'applis de Steam, pour donner au jeu une entrée de lancement Mac ; `steamSaves.cjs`
+garde les sauvegardes d'un lancement Steam sous forme de fichiers `SAVED.GAM` pour
+Steam Cloud ; `steamSetup.cjs` configure Steam et le défait à chaque système ; et
+`instanceMode.cjs` dit à une seconde copie si celle qui est ouverte est un lancement
+Steam ou non.
 
-Builds for all three platforms come from the "Desktop and Android builds"
-workflow under Actions. It runs for a push to the `release` branch, which
-is a release, and when started by hand (Actions > Run workflow), where
-"kind" chooses: `dev-builds` (the default) keeps the builds as workflow
-artifacts to try, with the Mac app signed but not notarized;
-`prerelease` publishes a pre-release for testers; `release` publishes a
-release. A release goes to every platform in one run: the apps and the
-web game are built, then the GitHub release is published and the site
-deployed, so a failure anywhere stops it before anything is published.
-It never runs for a push to `main`, which gets only the checks
-(the "Checks" workflow: formatting, lint, tests and the web build); every
-run of the builds passes those checks first. The version comes from
-`version.cjs`: the major.minor of `version` in `package.json` with the
-run number as the patch in Actions, or a timestamped pre-release
-(`1.0.0-dev.20260915.2214`) for a build made anywhere else;
-`BUILD_VERSION` overrides both. Dev builds use up run numbers as releases
-do, so every build is numbered above the last; the builds must stay in
-this one workflow, as another would count from 1. `npm run dist` hands
-electron-builder a config of its own for the build, so `package.json` is
-never edited: its `build`, filled with the game's names and ids
-(`builderConfig.cjs`) and the version. macOS builds are Apple Silicon only.
+Les versions pour les trois plateformes viennent du workflow « Desktop and Android
+builds » sous Actions. Il tourne pour un push sur la branche `release`, qui est une
+publication, et quand on le lance à la main (Actions > Run workflow), où « kind »
+choisit : `dev-builds` (par défaut) garde les builds comme artefacts du workflow à
+essayer, l'appli Mac étant signée mais pas notarisée ; `prerelease` publie une
+préversion pour les testeurs ; `release` publie une version. Une version part sur
+toutes les plateformes en une seule exécution : les applis et le jeu web sont
+compilés, puis la version GitHub est publiée et le site déployé, si bien qu'un échec
+n'importe où l'arrête avant que rien ne soit publié. Il ne tourne jamais pour un
+push sur `main`, qui n'a que les vérifications (le workflow « Checks » : format,
+lint, tests et build web) ; chaque exécution des builds passe d'abord ces
+vérifications. La version vient de `version.cjs` : le major.minor de `version` dans
+`package.json` avec le numéro d'exécution comme patch dans Actions, ou une
+préversion horodatée (`1.0.0-dev.20260915.2214`) pour un build fait ailleurs ;
+`BUILD_VERSION` l'emporte sur les deux. Les builds de développement consomment des
+numéros d'exécution comme les versions, si bien que chaque build est numéroté
+au-dessus du précédent ; les builds doivent rester dans ce seul workflow, un autre
+comptant depuis 1. `npm run dist` donne à electron-builder une configuration propre
+pour le build, si bien que `package.json` n'est jamais modifié : son `build`, rempli
+avec les noms et identifiants du jeu (`builderConfig.cjs`) et la version. Les
+versions macOS sont pour Apple Silicon seulement.
 
-The game's names and ids are `brand.cjs`'s, in one place: its id (the
-page's storage prefix), name, full title, app id, repository, the global
-its running page sets, the Flatpak's description, its Steam app id,
-install folder and save file, and the scan's folder pattern and marker;
-and the names derived from those as this engine gives them (`Ultima V
-Enhanced Edition`, the AppImage's and the Steam saves' `ultima5-sp`, the
-tool's `ultima5_sp`, the Mac launcher's `Ultima V SP.app` and its bundle
-id, the artifacts' `Ultima-V`, the site's address). Every module reads
-them there, and `builderConfig.cjs` fills electron-builder's app id,
-product name, artifact names, `publish`, Mac usage strings, Linux menu
-entry, AppImage name and Flatpak metainfo from them. Another game on this
-engine changes `brand.cjs`'s values, and `package.json`'s `name`,
-`productName`, `description` and `repository` to match
-(`desktopBrand.test.ts` checks they do; `brandOf` refuses a value that
-would break a file it goes into), and no module here; its art is its own
-to replace (`build/icons/`, `build/steam/` and `steamArt.cjs`'s `SHIPPED`
-fingerprints of it), and the metainfo's category and content rating
-stay a role-playing game's. `desktopBrand.ultima5.test.ts` pins Ultima V's. The workflows take the
-site's path and the artifacts' names from the repository's name. The
-internal names no player sees stay whatever the game: `u5native`,
-`ULTIMA5_SMOKE`, and the `app://ultima5` host (the page's origin, which
-holds a player's storage).
+Les noms et identifiants du jeu sont ceux de `brand.cjs`, en un seul endroit : son
+identifiant (le préfixe de stockage de la page), son nom, son titre complet,
+l'identifiant d'appli, le dépôt, la variable globale que sa page en cours définit,
+la description du Flatpak, son identifiant d'appli Steam, son dossier d'installation
+et son fichier de sauvegarde, et le motif de dossier et le marqueur de la recherche ;
+et les noms qui en dérivent, tels que ce moteur les donne (`Ultima V Enhanced Edition`,
+`ultima5-sp` de l'AppImage et des sauvegardes Steam, `ultima5_sp` de l'outil,
+`Ultima V SP.app` du lanceur Mac et son identifiant de bundle, `Ultima-V` des
+artefacts, l'adresse du site). Chaque module les lit là, et `builderConfig.cjs` remplit
+à partir d'eux l'identifiant d'appli, le nom de produit, les noms d'artefacts,
+`publish`, les textes d'usage Mac, l'entrée de menu Linux, le nom de l'AppImage et les
+métadonnées du Flatpak d'electron-builder. Un autre jeu sur ce moteur change les
+valeurs de `brand.cjs`, et `name`, `productName`, `description` et `repository` de
+`package.json` pour qu'ils correspondent (`desktopBrand.test.ts` vérifie que c'est le
+cas ; `brandOf` refuse une valeur qui casserait un fichier où elle va), et aucun
+module d'ici ; son art lui est propre à remplacer (`build/icons/`, `build/steam/` et les
+empreintes `SHIPPED` de `steamArt.cjs`), et la catégorie et la classification de
+contenu des métadonnées restent celles d'un jeu de rôle.
+`desktopBrand.ultima5.test.ts` fixe celles d'Ultima V. Les workflows prennent le
+chemin du site et les noms des artefacts dans le nom du dépôt. Les noms internes
+qu'aucun joueur ne voit restent ce qu'ils sont, quel que soit le jeu : `u5native`,
+`ULTIMA5_SMOKE`, et l'hôte `app://ultima5` (l'origine de la page, qui détient le
+stockage d'un joueur).
 
-A release's notes are GitHub's generated ones, the compare link with
-the release before it. The release job first runs `release-notes.cjs`,
-which looks in the root README for a section headed with the release's
-version (`### v1.0.27`, or `### v1.0.27, September 18, 2026`) and prints
-it with each wrapped item joined onto one line; the README has no such
-section, so the job warns and the release goes out with the generated
-notes alone. Adding a section headed `### v<version>` to the README
-before the run would put its text above them; since the patch is the run
-number, the heading must name the number the run will get, one more than
-the last run's, which `gh run list --workflow desktop.yml` shows.
+Les notes d'une version sont celles que GitHub génère, le lien de comparaison avec
+la version précédente. Le job de publication lance d'abord `release-notes.cjs`, qui
+cherche dans le README de la racine une section titrée avec la version publiée
+(`### v1.0.27`, ou `### v1.0.27, September 18, 2026`) et l'imprime en rassemblant
+chaque élément replié sur une ligne ; le README n'a aucune telle section, donc le
+job avertit et la version sort avec les seules notes générées. Ajouter une section
+titrée `### v<version>` au README avant l'exécution placerait son texte au-dessus
+d'elles ; le patch étant le numéro d'exécution, le titre doit nommer le numéro que
+l'exécution aura, un de plus que la dernière, que montre `gh run list --workflow desktop.yml`.
 
-Updates are `updates.cjs`: electron-updater for the Windows installer
-and the AppImage, a notice of the release for macOS and the portable
-`.exe`, and for the Flatpak, Flatpak's update portal (`flatpakUpdates.cjs`;
-see [flatpak-updates.md](../docs/flatpak-updates.md)), so the game updates
-itself under Steam's Game Mode, where Discover never runs.
+Les mises à jour sont `updates.cjs` : electron-updater pour l'installeur Windows et
+l'AppImage, un avis de version pour macOS et le `.exe` portable, et, pour le Flatpak,
+le portail de mise à jour de Flatpak (`flatpakUpdates.cjs` ; voir
+[flatpak-updates.md](../docs/flatpak-updates.md)), si bien que le jeu se met à jour
+lui-même sous le mode Jeu de Steam, où Discover ne tourne jamais.
 
-One copy runs at a time (`app.requestSingleInstanceLock()` in
-`main.cjs`): a second launch brings the first window forward and quits,
-since two copies would share one save. Under Flatpak the lock holds across
-launches because electron-builder's wrapper points `TMPDIR`, where
-Chromium keeps the lock's socket, at a directory the instances share. The
-game offers Quit on its title menu when it sees the `app:` scheme the
-window loads it from, and quits by closing that window.
+Une seule copie tourne à la fois (`app.requestSingleInstanceLock()` dans
+`main.cjs`) : un second lancement ramène la première fenêtre au premier plan et
+quitte, puisque deux copies partageraient une sauvegarde. Sous Flatpak, le verrou
+tient entre les lancements parce que le wrapper d'electron-builder fait pointer
+`TMPDIR`, où Chromium garde le socket du verrou, vers un dossier que les instances
+partagent. Le jeu propose Quitter dans son menu du titre quand il voit le schéma
+`app:` d'où la fenêtre le charge, et quitte en fermant cette fenêtre.
 
-Linux gets an AppImage and a Flatpak bundle. The AppImage is published as
-`ultima5-sp-<arch>.AppImage` (`appImage.artifactName`), with no version in
-the name: electron-updater then overwrites the file in place, so its path
-never changes and the Steam compatibility tool can point at it (each start
-with the tool on points it at the AppImage started, `refreshCompatTool`). It is the build the docs recommend for Steam on Linux and the Deck;
-the permanent link is `releases/latest/download/ultima5-sp-x86_64.AppImage`.
-The window title is `Ultima V Enhanced Edition <version>`; the page reads the version
-through `u5native.version()`. The Flatpak is built only
-where `flatpak-builder` and the Freedesktop 25.08 runtime, SDK and
-Electron base app are installed, which the Linux job does (on a Linux
-machine: `flatpak install flathub org.freedesktop.Platform//25.08
-org.freedesktop.Sdk//25.08 org.electronjs.Electron2.BaseApp//25.08`), so
-`npm run dist:linux` elsewhere builds the AppImage alone and the workflow
-asks for both (`--linux AppImage flatpak`). Its permissions are the
-`flatpak` block in `package.json`: display, sound, the home folder for
-Export and Import, every device, and read access to udev's device
-database, which Chromium needs before it lists a gamepad. In Desktop Mode under Wayland
-the app runs on Wayland itself; under gamescope (Steam's Game Mode)
-`main.cjs` still makes the window X11 (XWayland), and turns off GPU
-acceleration, which has hung other Electron apps there. The Chromium sandbox
-can only be turned off on the command line: Chromium starts its zygote before
-`main.cjs` runs, and `--no-sandbox` appended later reached only the page
-processes, which then crashed one after another in the zygote's sandbox (a
-black window in Game Mode). The AppImage's menu entry and the Steam
-compatibility tool pass it on the command line.
+Linux a droit à une AppImage et à un paquet Flatpak. L'AppImage est publiée sous le
+nom `ultima5-sp-<arch>.AppImage` (`appImage.artifactName`), sans version dans le nom :
+electron-updater écrase alors le fichier sur place, si bien que son chemin ne change
+jamais et que l'outil de compatibilité Steam peut le désigner (chaque démarrage avec
+l'outil activé le pointe sur l'AppImage lancée, `refreshCompatTool`). C'est la version
+que la documentation recommande pour Steam sur Linux et la Deck ; le lien permanent
+est `releases/latest/download/ultima5-sp-x86_64.AppImage`. Le titre de la fenêtre est
+`Ultima V Enhanced Edition <version>` ; la page lit la version par
+`u5native.version()`. Le Flatpak n'est construit que là où `flatpak-builder` et le
+runtime Freedesktop 25.08, le SDK et l'application de base Electron sont installés, ce
+que fait le job Linux (sur une machine Linux : `flatpak install flathub
+org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+org.electronjs.Electron2.BaseApp//25.08`), si bien que `npm run dist:linux` ailleurs
+ne construit que l'AppImage et que le workflow demande les deux
+(`--linux AppImage flatpak`). Ses permissions sont le bloc `flatpak` de `package.json` :
+affichage, son, le dossier personnel pour Exporter et Importer, tous les
+périphériques, et l'accès en lecture à la base de périphériques d'udev, dont Chromium
+a besoin avant de lister une manette. En mode Bureau sous Wayland, l'appli tourne
+sous Wayland même ; sous gamescope (le mode Jeu de Steam), `main.cjs` fait encore de
+la fenêtre une fenêtre X11 (XWayland), et coupe l'accélération GPU, qui a bloqué
+d'autres applis Electron là. Le bac à sable de Chromium ne peut être coupé qu'en ligne
+de commande : Chromium démarre son zygote avant que `main.cjs` ne tourne, et
+`--no-sandbox` ajouté plus tard n'atteignait que les processus de page, qui plantaient
+alors l'un après l'autre dans le bac à sable du zygote (une fenêtre noire en mode
+Jeu). L'entrée de menu de l'AppImage et l'outil de compatibilité Steam le passent en
+ligne de commande.
 
-The site also serves the newest release as a Flatpak repository, at
-`/flatpak/` under the Pages address. The release run's site job runs
-`flatpak-repo.sh` on that run's own Flatpak build: it imports the bundle
-into a fresh OSTree repository, signs it with the key in the
-`FLATPAK_GPG_KEY` and `FLATPAK_GPG_KEY_ID` secrets, and writes the
-`.flatpakrepo` and `.flatpakref` files beside it. The site is built, the
-Flatpak repository included, before the release is published, and
-deployed after it in the same run, so the repository follows each
-release; a pruned repository holds one commit, so nothing is kept
-between deploys. "Redeploy the latest release" (`pages.yml`, by hand)
-puts the newest release back on the site, downloading its bundle. The
-service worker leaves `/flatpak/` alone (`navigateFallbackDenylist` in
-`../web/vite.config.ts`), or a browser that had played the game would be
-handed the game instead of the `.flatpakref`.
+Le site sert aussi la dernière version sous forme de dépôt Flatpak, à `/flatpak/` sous
+l'adresse Pages. Le job du site de la publication lance `flatpak-repo.sh` sur le build
+Flatpak propre à cette exécution : il importe le paquet dans un dépôt OSTree neuf, le
+signe avec la clé des secrets `FLATPAK_GPG_KEY` et `FLATPAK_GPG_KEY_ID`, et écrit à côté
+les fichiers `.flatpakrepo` et `.flatpakref`. Le site est construit, dépôt Flatpak
+compris, avant la publication de la version, et déployé après dans la même exécution,
+si bien que le dépôt suit chaque version ; un dépôt élagué ne contient qu'un commit,
+donc rien n'est gardé d'un déploiement à l'autre. « Redeploy the latest release »
+(`pages.yml`, à la main) remet la dernière version sur le site, en téléchargeant son
+paquet. Le service worker laisse `/flatpak/` tranquille (`navigateFallbackDenylist` dans
+`../web/vite.config.ts`), faute de quoi un navigateur qui aurait joué au jeu recevrait le
+jeu à la place du `.flatpakref`.

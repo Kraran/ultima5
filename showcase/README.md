@@ -1,34 +1,38 @@
-# Showcase saves
+# Parties d'exemple
 
-Saved games at some of Ultima V's best sights, each with a party of the
-level, gear, spells and quest items a player would have there. They are for
-trying the game out, taking screenshots and video, and testing.
+Des parties sauvegardées devant quelques-unes des plus belles vues d'Ultima V,
+chacune avec un groupe du niveau, de l'équipement, des sorts et des objets de
+quête qu'un joueur aurait à cet endroit. Elles servent à essayer le jeu, à
+faire des captures d'écran et des vidéos, et à tester.
 
-**To play one:** download its `.json` file, then in the game open
-**Manage Saves → Import saved game → From a file** on the title menu
-(or **Settings → Import saved game** in play) and pick it. Choose
-**Add Showcase** the first time, or **Replace Showcase's game** after
-that, then **Journey Onward**. They all belong to the same Avatar,
-*Showcase*, so they take up one of the game's eight character places, and
-each game replaced is kept among Showcase's earlier saves. They use the
-game's default settings.
+**Pour en jouer une :** téléchargez son fichier `.json`, puis dans le jeu ouvrez
+**Sauvegardes → Importer une partie → From a file** dans le menu du titre (ou
+**Réglages → Importer une partie** en jeu) et choisissez-le. Choisissez
+**Add Showcase** la première fois, ou **Replace Showcase's game** ensuite, puis
+**Poursuivre le voyage**. Toutes appartiennent au même Avatar, *Showcase*, et
+occupent donc l'une des huit places de personnage du jeu, chaque partie
+remplacée étant conservée parmi les sauvegardes antérieures de Showcase. Elles
+utilisent les réglages par défaut du jeu.
 
-| File | Where | The party |
+*(Les écrans d'import — « From a file », « Add Showcase », « Replace Showcase's
+game » — ne sont pas encore traduits dans le jeu : ils restent en anglais.)*
+
+| Fichier | Où | Le groupe |
 |---|---|---|
-| [01-new-game](01-new-game.json) | Iolo's hut: a new game, as 1988 begins it (Shamino is wounded) | as the game starts |
-| [02-britain-market](02-britain-market.json) | Britain at noon, a few steps inside the gate | level 2, leather, 400 gold |
-| [03-buccaneers-den](03-buccaneers-den.json) | Buccaneer's Den, the pirates' town, Dupre along | level 3, 1500 gold for the shops |
-| [04-harpsichord](04-harpsichord.json) | On the stool at Lord British's harpsichord, Lord Kenneth's lesson in the journal: walk south and play | level 3 |
-| [05-lycaeum](05-lycaeum.json) | The Lycaeum, the mages' hall, Mariah along | level 4, chain, reagents, spells mixed |
-| [06-shrine](06-shrine.json) | Beside a Shrine of Virtue, in the morning | level 4 |
-| [07-magic-carpet](07-magic-carpet.json) | Flying the magic carpet by Lord British's castle | level 5 |
-| [08-frigate](08-frigate.json) | Aboard a frigate off Buccaneer's Den, its hull whole | level 5 |
-| [09-dungeon-deceit](09-dungeon-deceit.json) | The top of Deceit, a light spell cast | level 5, a party of six |
-| [10-underworld](10-underworld.json) | The Underworld, out of Deceit's depths | level 6, plate and magic arms |
-| [11-stonegate](11-stonegate.json) | Stonegate, the Shadowlords' keep | level 6 |
-| [12-blackthorns-palace](12-blackthorns-palace.json) | Blackthorn's palace, the Black Badge in hand | level 7 |
-| [13-doom](13-doom.json) | Doom: its first room's fight begins at once | level 8, mystic arms, the quest's items, every spell |
+| [01-new-game](01-new-game.json) | La hutte d'Iolo : une nouvelle partie, comme 1988 la commence (Shamino est blessé) | comme au début du jeu |
+| [02-britain-market](02-britain-market.json) | Britain à midi, quelques pas après la porte | niveau 2, cuir, 400 pièces d'or |
+| [03-buccaneers-den](03-buccaneers-den.json) | Buccaneer's Den, la ville des pirates, Dupre avec vous | niveau 3, 1500 pièces d'or pour les boutiques |
+| [04-harpsichord](04-harpsichord.json) | Sur le tabouret du clavecin de Lord British, la leçon de Lord Kenneth dans le journal : marchez vers le sud et jouez | niveau 3 |
+| [05-lycaeum](05-lycaeum.json) | Le Lycaeum, la salle des mages, Mariah avec vous | niveau 4, cotte de mailles, réactifs, sorts préparés |
+| [06-shrine](06-shrine.json) | Près d'un Sanctuaire de Vertu, au matin | niveau 4 |
+| [07-magic-carpet](07-magic-carpet.json) | Voler sur le tapis volant près du château de Lord British | niveau 5 |
+| [08-frigate](08-frigate.json) | À bord d'une frégate au large de Buccaneer's Den, sa coque intacte | niveau 5 |
+| [09-dungeon-deceit](09-dungeon-deceit.json) | Le haut de Deceit, un sort de lumière lancé | niveau 5, un groupe de six |
+| [10-underworld](10-underworld.json) | L'Underworld, au sortir des profondeurs de Deceit | niveau 6, plaques et armes magiques |
+| [11-stonegate](11-stonegate.json) | Stonegate, le fort des Shadowlords | niveau 6 |
+| [12-blackthorns-palace](12-blackthorns-palace.json) | Le palais de Blackthorn, l'Insigne noir en main | niveau 7 |
+| [13-doom](13-doom.json) | Doom : le combat de sa première salle commence aussitôt | niveau 8, armes mystiques, les objets de la quête, tous les sorts |
 
-They are made by `npm run saves` in `web/`, from a copy of the game's own
-files (see [the developer notes](../docs/developer-notes.md)); the places
-and parties are in `web/tools/saves/showcase.ts`.
+Elles sont fabriquées par `npm run saves` dans `web/`, à partir d'une copie des
+fichiers mêmes du jeu (voir [les notes pour les développeurs](../docs/developer-notes.md)) ;
+les lieux et les groupes sont dans `web/tools/saves/showcase.ts`.

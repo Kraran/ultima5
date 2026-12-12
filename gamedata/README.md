@@ -1,22 +1,22 @@
 # gamedata/
 
-The developer's own copy of Ultima V, for the tests and the dev server.
-The repository carries none of the game: nothing in this folder but this
-README is committed (the root `.gitignore` sees to it).
+L'exemplaire d'Ultima V du développeur, pour les tests et le serveur de
+développement. Le dépôt ne contient rien du jeu : rien dans ce dossier, hormis
+ce README, n'est versionné (le `.gitignore` de la racine y veille).
 
-- **`ultima5/`**: the MS-DOS game's files, loose - `DATA.OVL`,
-  `BRIT.DAT`, `TOWNE.TLK`, `TILES.16` and the rest, as GOG or the
-  Internet Archive have them. The rules' tests read them, and the dev
-  server serves them to the installer's Scan for game files...
-- **`ultima5/upgrade/`**: the Ultima V Upgrade's files, if you have it.
-  The dev server offers its music (`*.XMI`) to the scan with the game;
-  the tests that read the Upgrade look here.
-- **`Ultima_V_-_Warriors_of_Destiny_1988.zip`**: the game zipped, as the
-  Internet Archive has it (the files under `ultima5/`, the Upgrade's under
-  `ultima5/upgrade/`). `web/tests/install.test.ts` reads it to test the
-  installer on a zip.
+- **`ultima5/`** : les fichiers du jeu MS-DOS, en vrac - `DATA.OVL`,
+  `BRIT.DAT`, `TOWNE.TLK`, `TILES.16` et le reste, tels que les fournissent GOG
+  ou l'Internet Archive. Les tests des règles les lisent, et le serveur de
+  développement les propose à Chercher les fichiers du jeu... de l'installeur.
+- **`ultima5/upgrade/`** : les fichiers de l'Ultima V Upgrade, si vous l'avez.
+  Le serveur de développement propose sa musique (`*.XMI`) à la recherche avec le
+  jeu ; les tests qui lisent l'Upgrade regardent ici.
+- **`Ultima_V_-_Warriors_of_Destiny_1988.zip`** : le jeu compressé, tel que
+  l'Internet Archive l'a (les fichiers sous `ultima5/`, ceux de l'Upgrade sous
+  `ultima5/upgrade/`). `web/tests/install.test.ts` le lit pour tester
+  l'installeur sur un zip.
 
-So the folder looks like this:
+Le dossier ressemble donc à ceci :
 
     gamedata/
       README.md
@@ -29,6 +29,10 @@ So the folder looks like this:
           U5THEME.XMI
           ...
 
-Without `ultima5/`, `npm test` stops and says so; `npm run test:nodata`
-runs the tests that need no game files. `npm run known` rebuilds the
-installer's fingerprints of the known copies from what is here.
+Sans `ultima5/`, `npm test` s'arrête et le dit ; `npm run test:nodata` lance les
+tests qui n'ont besoin d'aucun fichier du jeu. `npm run known` reconstruit, à
+partir de ce qui est ici, les empreintes des exemplaires connus pour
+l'installeur.
+
+Dans ce fork français, les textes du jeu traduits (`web/src/i18n/game/`) sont
+appliqués à ces mêmes fichiers : aucun texte original n'est copié dans le dépôt.
