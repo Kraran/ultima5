@@ -1339,6 +1339,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       YIEL: 'récolte',
     },
   },
+  '0:44': {
+    s: {
+      1: 'un jeune homme vif et enjoué.',
+      2: 'Belle journée à vous,{81} .',
+      3: 'Je travaille dur et réfléchis au sens profond des choses.',
+      4: 'Puissiez-vous passer vos jours sur le chemin de la virtue !',
+      10: '{91}',
+      12: 'Les fondements de la virtue sont de bonne intention, mais il faut choisir librement le chemin de la virtue !',
+      16: "Quand des actes d'ordinaire vertueux vous sont imposés, ils perdent cette vertu.\"\n\n{8f}\"Il faut vraiment vouloir faire le bien d'autrui, plutôt qu'y être contraint !",
+      17: 'Êtes-vous un serviteur de Blackthorn ?',
+      18: 'Les Eight Laws sont un bon guide...',
+      20: 'Je trouve que les Eight Laws égarent !',
+    },
+    k: {
+      REFL: 'réfléchis',
+      GREA: 'profond',
+      MEAN: 'sens',
+      MISG: 'égarent',
+      VIRT: 'virtue',
+      PATH: 'chemin',
+    },
+  },
   '1:1': {
     s: {
       1: 'une jeune fille hâlée.',
