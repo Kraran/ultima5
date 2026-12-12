@@ -1425,6 +1425,22 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       LIGH: 'phare',
     },
   },
+  '1:9': {
+    s: {
+      1: 'une femme osseuse au regard vide.',
+      3: 'Je, euh..."\n\n{83}"je ne me rappelle plus.',
+      4: 'Euh, au revoir....',
+      6: 'Me rappeler quoi ?',
+      8: 'Oh, ai-je ?',
+      10: 'Désolée.',
+      12: 'Mmmmm, la boue, mon préféré !',
+    },
+    k: {
+      REME: 'rappeler',
+      STAR: 'regard',
+      MUD: 'boue',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
