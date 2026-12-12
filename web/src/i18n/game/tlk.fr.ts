@@ -415,4 +415,25 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       TRAV: 'parodie',
     },
   },
+  '2:13': {
+    s: {
+      1: 'un homme simple au dos voûté.',
+      3: 'Je soigne les chevaux.',
+      4: 'Adieu.',
+      8: 'Oui, nous avons une belle écurie de pur-sang.',
+      12: 'En effet, la meilleure. Nous avons non seulement les races de labour et de montagne, mais même la race la plus pure des Hautes Steppes."\n\n{8f}"Il ne nous manque que le destrier valorien, que nous cherchons encore !',
+      14: 'Cette race nous manque encore.',
+      20: "Cette race, nous l'avons.",
+    },
+    k: {
+      HORS: 'chevaux',
+      TEND: 'soigne',
+      STAB: 'écurie',
+      THOR: 'pur-sang',
+      VAL: 'valorien',
+      STEP: 'steppes',
+      PLOU: 'labour',
+      MOUN: 'montagne',
+    },
+  },
 };
