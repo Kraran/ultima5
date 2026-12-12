@@ -1,13 +1,13 @@
-# Installing
+# Installation
 
-This page has moved:
+Cette page a déménagé :
 
-- **Installing**: the [Installation](../README.md#installation) checklists
-  in the README, for the web, iPhone and iPad, Windows, macOS, the Steam
-  Deck, Linux and Android.
-- **Steam**: playing from Steam, Steam Cloud saves, and adding the game to
-  Steam are on the game's Steam page, which the README's
-  [More](../README.md#more) links.
-- **Everything else**: command-line options, how updates work, the desktop
-  and Android apps in detail, and hosting the web game yourself are on
-  [Advanced](advanced.md).
+- **Installer** : les listes d'étapes de l'[Installation](../README.md#installation)
+  dans le README, pour le web, iPhone et iPad, Windows, macOS, la Steam Deck,
+  Linux et Android.
+- **Steam** : jouer depuis Steam, les sauvegardes Steam Cloud et l'ajout du jeu
+  à Steam sont sur la page Steam du jeu, que le README renvoie sous
+  [Pour aller plus loin](../README.md#pour-aller-plus-loin).
+- **Tout le reste** : options en ligne de commande, fonctionnement des mises à
+  jour, applis bureau et Android en détail, et hébergement du jeu web chez
+  vous sont dans [Avancé](advanced.md).

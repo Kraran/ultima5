@@ -1,4 +1,4 @@
-# Ultima V clue guide
+# Guide des indices d'Ultima V
 
 ```text
  ____  ____   ___ ___ _     _____ ____  ____  _ 
@@ -8,598 +8,601 @@
 |____/|_|    \___/___|_____|_____|_| \_\____/(_)
 
   +--------------------------------------------+
-  |  WARNING: THIS GUIDE REVEALS THE WHOLE     |
-  |  QUEST. Mantras, Words of Power, Shadowlord|
-  |  names, shard locations and the ending's   |
-  |  secrets are all printed below.            |
+  |  ATTENTION : CE GUIDE DÉVOILE TOUTE LA     |
+  |  QUÊTE. Mantras, Words of Power, noms des  |
+  |  Shadowlords, emplacements des Éclats et   |
+  |  secrets de la fin sont imprimés ci-       |
+  |  dessous.                                  |
   |                                            |
-  |  TURN BACK NOW if you want to discover     |
-  |  Britannia for yourself!                   |
+  |  FAITES DEMI-TOUR si vous voulez découvrir |
+  |  Britannia par vous-même !                 |
   +--------------------------------------------+
 ```
 
-**This is one long spoiler.** It lists all 106 lines the journal counts as clues, who says them, and what to say to hear them.
+**Ceci est un long divulgâcheur.** Il liste les 106 lignes que le journal compte comme indices, qui les dit, et ce qu'il faut dire pour les entendre.
 
-The journal's *Places* page shows a count such as Yew 5/10. The game builds that count by looking for quest words in everything townsfolk can say: Mantra, Word of Power, Shard, Shadowlord, Codex, Crown, Sceptre, Amulet, Sandalwood, Doom, Underworld, Lord British, Resistance, Password, Moonstone, Flame, Glass Sword, Grapple, Shrine, Harpsichord, Phrase and the Shadowlords' names. So some counted lines are small talk, and some vital lines aren't counted (see [What the journal doesn't count](#what-the-journal-doesnt-count)).
+La page *Lieux* du journal affiche un compte tel que Yew 5/10. Le jeu construit ce compte en cherchant des mots de la quête dans tout ce que les habitants peuvent dire : Mantra, Word of Power, Shard, Shadowlord, Codex, Crown, Sceptre, Amulet, Sandalwood, Doom, Underworld, Lord British, Resistance, Password, Moonstone, Flame, Glass Sword, Grapple, Shrine, Harpsichord, Phrase et les noms des Shadowlords. Certaines lignes comptées sont donc du bavardage, et certaines lignes vitales ne sont pas comptées (voir [Ce que le journal ne compte pas](#ce-que-le-journal-ne-compte-pas)).
 
-**★** marks a line that really moves the quest on. The rest are colour, though you still need them for a full count.
+**★** marque une ligne qui fait vraiment avancer la quête. Les autres sont de la couleur locale, mais il vous les faut quand même pour un compte complet.
 
-## How to read a route
+**Une note sur la version française.** Les citations ci-dessous sont les répliques françaises du jeu. Les mots à dire (en majuscules) sont les mots-clés d'origine, en anglais : le jeu ne lit en général que les quatre premières lettres. Dans le jeu en français, le menu *Dire* propose leur équivalent français, et taper le mot anglais fonctionne toujours. Les réponses se donnent en français (Oui, Non).
 
-- **Ask** means say that word at "Your interest?". The game usually reads only the first four letters, so CONVICTED and CONV are the same.
-- **answer** means say it when they've just asked you a question.
-- With a controller, a word appears on the Say list once you've heard it. If it isn't there yet, use Add word or go and hear it first.
-- **Answer any opening question first.** Some people greet you with a question, and it takes your next reply.
-- **Give your real name when asked.** "What is thy name?" can come mid-conversation, and it takes your next reply. A false name gets "If you say so...", and with some people, such as Sutek and Landon, the talk ends there.
-- "Needs" lists words the speaker doesn't lead you to on their own, and where to get them.
+## Comment lire un itinéraire
 
-## The chains
+- **Demander** veut dire dire ce mot à « Votre intérêt ? ». Le jeu ne lit en général que les quatre premières lettres, donc CONVICTED et CONV sont équivalents.
+- **répondre** veut dire le dire quand on vient de vous poser une question.
+- À la manette, un mot apparaît dans la liste Dire une fois que vous l'avez entendu. S'il n'y est pas encore, utilisez Ajouter un mot ou allez d'abord l'entendre.
+- **Répondez d'abord à toute question d'ouverture.** Certains vous accueillent par une question, qui prend votre réponse suivante.
+- **Donnez votre vrai nom quand on vous le demande.** « Comment vous nomme-t-on ? » peut venir au milieu d'une conversation, et prend votre réponse suivante. Un faux nom reçoit « Si vous le dites... », et avec certains, comme Sutek et Landon, la conversation s'arrête là.
+- « Prérequis » liste les mots que l'interlocuteur ne vous amène pas à dire de lui-même, et où les obtenir.
 
-Most clues only take a conversation. These are the ones that send you elsewhere first.
+## Les chaînes
 
-### 1. The Resistance and its password, DAWN
-1. **Terrance, Britain:** ask HARDER, then SHADOWLORDS. He mentions the Resistance.
-2. **Chamfort, Yew:** ask RESISTANCE → answer TERRANCE → Yes. He tells you to see Landon, and that the password is **DAWN**.
-3. **Chamfort:** ask LANDON, then LOCATION or LEADER, to learn about the secret passage through his fireplace.
-4. DAWN then opens **Landon** (Yew), **Felespar** (Yew, Word of Power for Wrong), **Joshua** (North Britanny), **Zachariah** (Moonglow, sends you to Goeth) and **Hassad** (Blackthorn's dungeon, Word of Power for Hythloth).
+La plupart des indices ne demandent qu'une conversation. Voici ceux qui vous envoient d'abord ailleurs.
 
-### 2. The Mantra of Justice
-1. **Jeremy, Yew:** ask 500, GOLD or CROWNS → Yes, paying 30 gold → INFORMATION. He says Chamfort knows a mantra.
-2. **Chamfort:** ask MANTRA → answer JEREMY. The mantra is **BEH**.
+### 1. La Résistance et son mot de passe, DAWN
+1. **Terrance, Britain :** demander HARDER, puis SHADOWLORDS. Il mentionne la Résistance.
+2. **Chamfort, Yew :** demander RESISTANCE → répondre TERRANCE → Oui. Il vous dit de voir Landon, et que le mot de passe est **DAWN**.
+3. **Chamfort :** demander LANDON, puis LOCATION ou LEADER, pour apprendre l'existence du passage secret par sa cheminée.
+4. DAWN ouvre alors **Landon** (Yew), **Felespar** (Yew, Word of Power de Wrong), **Joshua** (North Britanny), **Zachariah** (Moonglow, vous envoie chez Goeth) et **Hassad** (cachot de Blackthorn, Word of Power de Hythloth).
 
-### 3. Infiltrating the Oppression
-1. **Flain, Skara Brae:** answer OPPRESSION → JUDGE or DRYDEN → Yes → name a Great Council member. The password is **Impera**.
-2. **Saduj, Lord British's castle:** ask WATERING → answer anything twice → Yes → IMPERA → No. He reveals his mission, and ask BLACKTHORN for the sandalwood box.
-3. **Elistaria, Windemere:** say IMPERA for the badge. This isn't a counted clue.
+### 2. Le Mantra de Justice
+1. **Jeremy, Yew :** demander 500, GOLD ou CROWNS → Oui, en payant 30 pièces d'or → INFORMATION. Il dit que Chamfort connaît un mantra.
+2. **Chamfort :** demander MANTRA → répondre JEREMY. Le mantra est **BEH**.
 
-### 4. The Word of Power for Covetous
-1. **Annon, Britain:** ask BLACKTHORN at karma 75 or better → Yes. He gives you **VILIS** and points to a sailmaker's child.
-2. **Rew, Minoc:** ask MOTHER. Her mother is Fiona.
-3. **Fiona, Minoc:** follow the route under Minoc below for **AVIDUS**.
+### 3. Infiltrer l'Oppression
+1. **Flain, Skara Brae :** répondre OPPRESSION → JUDGE ou DRYDEN → Oui → nommer un membre du Grand Conseil. Le mot de passe est **Impera**.
+2. **Saduj, château de Lord British :** demander WATERING → répondre n'importe quoi deux fois → Oui → IMPERA → Non. Il révèle sa mission ; demandez BLACKTHORN pour la boîte en bois de santal.
+3. **Elistaria, Windemere :** dire IMPERA pour obtenir l'insigne. Ce n'est pas un indice compté.
 
-### 5. Greymarch and the Sceptre
-**Froed**, hiding in Skara Brae, is Greymarch's son. **Greymarch**, in Yew's jail, answers news of him by telling you about the Sceptre and Sir Simon.
+### 4. Le Word of Power de Covetous
+1. **Annon, Britain :** demander BLACKTHORN avec un karma de 75 ou plus → Oui. Il vous donne **VILIS** et vous renvoie à l'enfant d'une voilière.
+2. **Rew, Minoc :** demander MOTHER. Sa mère est Fiona.
+3. **Fiona, Minoc :** suivez l'itinéraire de Minoc plus bas pour **AVIDUS**.
 
-### 6. The Shards
-- **Joshua** (after DAWN) points to **Sutek**, who explains how to destroy Shards and Shadowlords.
-- **Lady Janell** sends you to the sisters in **Cove** (Falsehood).
-- **Lord Michael** (ask SHADOWLORDS, not counted) sends you to **Sin'Vraal** (Hatred).
-- **Gardner**, at Serpent's Hold, gives the Shard of Cowardice directly.
+### 5. Greymarch et le Sceptre
+**Froed**, caché à Skara Brae, est le fils de Greymarch. **Greymarch**, dans la prison de Yew, répond aux nouvelles de son fils en vous parlant du Sceptre et de Sir Simon.
 
-### 7. The harpsichord
-**Tim**, at Empath Abbey, says Sir Kenneth is travelling. **Lord Kenneth**, at Greyhaven, teaches the phrase.
+### 6. Les Éclats
+- **Joshua** (après DAWN) vous envoie à **Sutek**, qui explique comment détruire les Éclats et les Shadowlords.
+- **Lady Janell** vous envoie aux sœurs de **Cove** (Falsehood).
+- **Lord Michael** (demander SHADOWLORDS, non compté) vous envoie à **Sin'Vraal** (Hatred).
+- **Gardner**, à Serpent's Hold, donne directement le Shard of Cowardice.
 
-### 8. The Spirituality shrine
-**Saul**, Skara Brae → **Kindor**, at the healer's near 6 P.M. → **Lady Janell**, the Lycaeum. Tell **Glinkie** in Paws too.
+### 7. Le clavecin
+**Tim**, à Empath Abbey, dit que Sir Kenneth voyage. **Lord Kenneth**, à Greyhaven, enseigne la phrase.
 
-## Clues by place
+### 8. Le sanctuaire de Spirituality
+**Saul**, Skara Brae → **Kindor**, chez le guérisseur vers 18 h → **Lady Janell**, au Lycaeum. Dites-le aussi à **Glinkie** à Paws.
+
+## Les indices par lieu
 
 ### Moonglow (2)
 
 **Zachariah**
 
-- "There are three comets in the firmament. Likely, each of these represents one of the Shadowlords."
-  - **Route:** Ask **EVIL**
+- "Il y a trois comètes au firmament. Sans doute chacune représente-t-elle l'un des Shadowlords."
+  - **Route :** Demander **EVIL**
 
 **Malifora**
 
-- "I see them lying scattered deep in the underworld!"
-  - **Route:** Ask **SHARD**
-  - **Needs:** SHARD: Sutek and many others speak of the Shards
+- "Les éclats ? Je les vois gisant, éparpillés au plus profond de l'Underworld !"
+  - **Route :** Demander **SHARD**
+  - **Prérequis :** SHARD : Sutek et bien d'autres parlent des Éclats
 
 ### Britain (7)
 
 **Terrance**
 
-- "It's mostly on account of them blasted Shadowlords!"
-  - **Route:** Ask **HARDER**
-- "If it weren't for the Resistance, I'd have nothing left."
-  - **Route:** Ask **SHADOWLORDS**
+- "C'est surtout la faute de ces maudits Shadowlords !"
+  - **Route :** Demander **HARDER**
+- "Sans la Résistance, il ne me resterait rien."
+  - **Route :** Demander **SHADOWLORDS**
 
 **Annon**
 
-- "We derived the eight Words of Power!"
-  - **Route:** Ask **COUNCIL**
-- ★ "The Word is VILIS, and remember, it can be used to open the dungeon Despise! The daughter of another council member works as a sailmaker. Ask the child about her mother for she too knows one of the Words of Power!"
-  - **Route:** Ask **BLACKTHORN** → **Yes**
-  - **Note:** Needs karma 75 or better. Below that he says "I trust not yet thy Virtue!"
+- "Nous avons tiré les huit Words of Power !"
+  - **Route :** Demander **COUNCIL**
+- ★ "Le Word est VILIS, et souvenez-vous qu'il sert à ouvrir le donjon Despise !  La fille d'un autre membre du conseil est voilière. Interrogez l'enfant sur sa mère, car elle aussi connaît l'un des Words of Power !"
+  - **Route :** Demander **BLACKTHORN** → **Oui**
+  - **Note :** Il faut un karma de 75 ou plus. En dessous, il dit « I trust not yet thy Virtue! » (« Je ne fais point encore confiance à votre Vertu ! »)
 
 **Greyson**
 
-- ★ "Only those upon a sacred quest ordained by the mystic Shrines are granted passage unto the Codex of Ultimate Wisdom which lies beyond!"
-  - **Route:** Ask **GIANTS**
-- ★ "One must know first the Mantra for a particular shrine. Meditate there, and be sent upon a sacred quest, then canst thou enter the Shrine of the Codex!"
-  - **Route:** Ask **SACRED**
-- ★ "The Mantra of Compassion is MU!"
-  - **Route:** Ask **MANTRA** → answer **BRITISH** → answer **COMPASSION**
-  - **Needs:** COMPASSION: the virtue whose mantra you want
+- ★ "Seuls ceux qui suivent une quête sacrée ordonnée par les Shrines mystiques peuvent passer jusqu'au Codex of Ultimate Wisdom, qui se trouve au-delà !"
+  - **Route :** Demander **GIANTS**
+- ★ "Il faut d'abord connaître le Mantra d'un Shrine. Méditez-y, recevez une quête sacrée, et alors vous pourrez entrer au Shrine du Codex !"
+  - **Route :** Demander **SACRED**
+- ★ "Le Mantra de Compassion est MU !"
+  - **Route :** Demander **MANTRA** → répondre **BRITISH** → répondre **COMPASSION**
+  - **Prérequis :** COMPASSION : la vertu dont vous voulez le mantra
 
 ### Jhelom (4)
 
 **Trian**
 
-- "He visits the shrines often!"
-  - **Route:** Ask **QUESTS**
-- ★ "Well, if thou must be so foolish as to try that, I can tell thee only this. There is one in this towne who doth search for that which is not there. He knows the Word of Power. But, he has gone quite insane, so if he doth have trouble remembering, saying each word backwards oft is of some help!"
-  - **Route:** Ask **DESTARD** → **Yes**
-  - **Needs:** DESTARD: Thorne asks if you will explore Destard
+- "Il visite souvent les shrines !"
+  - **Route :** Demander **QUESTS**
+- ★ "Eh bien, si vous devez être assez fou pour l'essayer, je ne puis vous dire que ceci. Il est en cette ville quelqu'un qui cherche ce qui n'est pas là. Il connaît le Word of Power. Mais il a perdu la raison, alors s'il a peine à se souvenir, dire chaque mot à l'envers aide souvent !"
+  - **Route :** Demander **DESTARD** → **Oui**
+  - **Prérequis :** DESTARD : Thorne demande si vous explorerez Destard
 
 **Thorne**
 
-- ★ "The Mantra for Valor is RA!"
-  - **Route:** Ask **MANTRA** → answer **BRITISH**
-  - **Needs:** MANTRA: any talk of mantras, such as Greyson's; BRITISH: the rightful ruler: Lord British
-- ★ "In many dungeon rooms there are trips that open secret passages! The more devious ones are those that must be pushed, like wall panels. Some even must be shot at, such as a torch across a chasm! And, remember, thou dost need the Word of Power to enter!"
-  - **Route:** Ask **MANTRA** → answer **BRITISH** → **Yes**
-  - **Needs:** MANTRA: any talk of mantras, such as Greyson's; BRITISH: the rightful ruler: Lord British
+- ★ "Le Mantra de Valor est RA !"
+  - **Route :** Demander **MANTRA** → répondre **BRITISH**
+  - **Prérequis :** MANTRA : toute conversation sur les mantras, comme celle de Greyson ; BRITISH : le souverain légitime : Lord British
+- ★ "Dans maintes salles de donjon, il est des déclencheurs qui ouvrent des passages secrets ! Les plus retors sont ceux qu'il faut pousser, comme des panneaux muraux. Certains doivent même être visés, comme une torche de l'autre côté d'un gouffre ! Et rappelez-vous, il vous faut le Word of Power pour entrer !"
+  - **Route :** Demander **MANTRA** → répondre **BRITISH** → **Oui**
+  - **Prérequis :** MANTRA : toute conversation sur les mantras, comme celle de Greyson ; BRITISH : le souverain légitime : Lord British
 
 ### Yew (10)
 
 **Jeremy**
 
-- ★ "All I can tell thee is that Chamfort knows a Mantra!"
-  - **Route:** Ask **500** → **Yes** → answer **INFORMATION**
-  - **Note:** Costs 30 gold. **KEY** then paying 50 gold also reaches the same question.
+- ★ "Tout ce que je puis vous dire, c'est que Chamfort connaît un Mantra !"
+  - **Route :** Demander **500** → **Oui** → répondre **INFORMATION**
+  - **Note :** Coûte 30 pièces d'or. **KEY** puis payer 50 pièces d'or mène aussi à la même question.
 
 **Jerone**
 
-- "I stated my belief that Lord British was alive!"
-  - **Route:** Ask **CONVICTED**
+- "J'ai affirmé ma conviction que Lord British était vivant !"
+  - **Route :** Demander **CONVICTED**
 
 **Felespar**
 
-- "The Great Council once served His Majesty Lord British and sealed the 8 dungeons!"
-  - **Route:** Ask **GREAT**
-- ★ "Very well, the Word of Power for the dungeon Wrong is MALUM! Use it wisely!"
-  - **Route:** Ask **POWER** → **Yes** → **Yes** → answer **DAWN**
-  - **Needs:** POWER: Annon, Thorne and others speak of the Words of Power; DAWN: the Resistance password; see chain 1
+- "Le Grand Conseil servit jadis Sa Majesté Lord British et scella les 8 donjons !"
+  - **Route :** Demander **GREAT**
+- ★ "Fort bien, le Word of Power du donjon Wrong est MALUM ! Usez-en sagement !"
+  - **Route :** Demander **POWER** → **Oui** → **Oui** → répondre **DAWN**
+  - **Prérequis :** POWER : Annon, Thorne et d'autres parlent des Words of Power ; DAWN : le mot de passe de la Résistance ; voir la chaîne 1
 
 **Landon**
 
-- "Blackthorn uses the powers of the Crown to maintain his reign of tyranny!"
-  - **Route:** Ask **BLACKTHORN**
-  - **Needs:** BLACKTHORN: common knowledge
-  - **Note:** To find Landon, take the secret passage through Chamfort's fireplace.
-- ★ "Well, *your name*, it is rumored that Blackthorn himself has taken Lord British's crown!"
-  - **Route:** Ask **RESISTANCE** → answer **DAWN** → **Yes**
-  - **Needs:** RESISTANCE: Terrance mentions the Resistance in Britain; DAWN: the Resistance password; see chain 1
-  - **Note:** Then ask **POWER** to learn it is kept in a small room atop Blackthorn's castle, and to be sent to Sir Simon. That follow-up line is not counted.
+- "Blackthorn use des pouvoirs de la Couronne pour maintenir son règne de tyrannie !"
+  - **Route :** Demander **BLACKTHORN**
+  - **Prérequis :** BLACKTHORN : connaissance commune
+  - **Note :** Pour trouver Landon, prenez le passage secret par la cheminée de Chamfort.
+- ★ "Eh bien, *votre nom*, la rumeur dit que Blackthorn en personne a pris la couronne de Lord British !"
+  - **Route :** Demander **RESISTANCE** → répondre **DAWN** → **Oui**
+  - **Prérequis :** RESISTANCE : Terrance mentionne la Résistance à Britain ; DAWN : le mot de passe de la Résistance ; voir la chaîne 1
+  - **Note :** Demandez ensuite **POWER** pour apprendre qu'elle est gardée dans une petite pièce au sommet du château de Blackthorn, et pour être envoyé à Sir Simon. Cette ligne de suite n'est pas comptée.
 
 **Chamfort**
 
-- ★ "He is the local leader of the Resistance."
-  - **Route:** Ask **LANDON**
-  - **Needs:** LANDON: Chamfort names Landon once you are in with the Resistance; see chain 1
-- ★ "Ah, yes. The Mantra of Justice is BEH!"
-  - **Route:** Ask **MANTRA** → answer **JEREMY**
-  - **Needs:** MANTRA: any talk of mantras, such as Greyson's; JEREMY: Jeremy in Yew; see chain 2
+- ★ "Il est le chef local de la Résistance."
+  - **Route :** Demander **LANDON**
+  - **Prérequis :** LANDON : Chamfort nomme Landon dès que vous êtes dans la confidence de la Résistance ; voir la chaîne 1
+- ★ "Ah, oui. Le Mantra de Justice est BEH !"
+  - **Route :** Demander **MANTRA** → répondre **JEREMY**
+  - **Prérequis :** MANTRA : toute conversation sur les mantras, comme celle de Greyson ; JEREMY : Jeremy à Yew ; voir la chaîne 2
 
 **Greymarch**
 
-- ★ "I have nothing material, but I will tell ye what I know! When Lord British left for the Underworld he left behind his Sceptre. I was told that the Sceptre had great powers against the forces of evil! Seek out Sir Simon in a keep, perched on the high mountains of an isle west of Spiritwood."
-  - **Route:** Ask **FROED** → **Yes** → **Yes** → answer **SKARA BRAE** → **Yes**
-  - **Needs:** SKARA BRAE: Froed hides in Skara Brae
-  - **Note:** Greymarch is in Yew's jail. He names Froed himself if you ask **SON**.
+- ★ "Je n'ai rien de matériel, mais je vous dirai ce que je sais ! Quand Lord British est parti pour l'Underworld, il a laissé son Sceptre. On m'a dit que le Sceptre avait de grands pouvoirs contre les forces du mal ! Cherchez Sir Simon dans un donjon perché sur les hautes montagnes d'une île à l'ouest de Spiritwood."
+  - **Route :** Demander **FROED** → **Oui** → **Oui** → répondre **SKARA BRAE** → **Oui**
+  - **Prérequis :** SKARA BRAE : Froed se cache à Skara Brae
+  - **Note :** Greymarch est dans la prison de Yew. Il nomme lui-même Froed si vous demandez **SON**.
 
 **Jaana**
 
-- "I have worked here for the Resistance since Blackthorn came to power."
-  - **Route:** Ask **JOB**
+- "Je travaille ici pour la Résistance depuis que Blackthorn a pris le pouvoir."
+  - **Route :** Demander **JOB**
 
 ### Minoc (3)
 
 **Fiona**
 
-- "If only Lord British could return."
-  - **Route:** Ask **TAXATION**
-- ★ "The Word of Power to open the dungeon of Covetous is AVIDUS!"
-  - **Route:** Ask **GREAT** or **COUNCIL** → answer **ANNON** → give your name → answer **WORD**, **POWER** or **COVETOUS**
-  - **Needs:** ANNON: Annon sends you here; see chain 4
+- "Si seulement Lord British pouvait revenir."
+  - **Route :** Demander **TAXATION**
+- ★ "Le Word of Power pour ouvrir le donjon de Covetous est AVIDUS !"
+  - **Route :** Demander **GREAT** ou **COUNCIL** → répondre **ANNON** → donner votre nom → répondre **WORD**, **POWER** ou **COVETOUS**
+  - **Prérequis :** ANNON : Annon vous envoie ici ; voir la chaîne 4
 
 **Rew**
 
-- ★ "I'm told it's a mantra, whatever that is."
-  - **Route:** Ask **CAH**
+- ★ "On m'a dit que c'est un mantra, quoi que ce soit."
+  - **Route :** Demander **CAH**
 
 ### Trinsic (1)
 
 **Gruman**
 
-- "Lord British, of course!"
-  - **Route:** Ask **LORD**
+- "Lord British, bien sûr !"
+  - **Route :** Demander **LORD**
 
 ### Skara Brae (7)
 
 **Flain**
 
-- ★ "Ah, very good, just as we suspected. That one will soon perish! Now, to further thy acceptance in our order, go see Elistaria on the northeastern most isle of Britannia. Say to her the password, 'Impera'."
-  - **Route:** answer **OPPRESSION** → answer **JUDGE** → **Yes** → answer **MALIFORA**
-  - **Needs:** OPPRESSION: Judge Dryden in Yew or Tactus in Minoc; JUDGE: Judge Dryden in Yew or Tactus in Minoc; MALIFORA: any Great Council member will do: Malifora, Annon, Goeth, Felespar, Fiona or Sindar
+- ★ "Ah, fort bien, comme nous le soupçonnions. Celui-là périra bientôt ! Maintenant, pour accroître votre acceptation dans notre ordre, allez voir Elistaria sur l'île la plus au nord-est de Britannia. Dites-lui le mot de passe, 'Impera'."
+  - **Route :** répondre **OPPRESSION** → répondre **JUDGE** → **Oui** → répondre **MALIFORA**
+  - **Prérequis :** OPPRESSION : le juge Dryden à Yew ou Tactus à Minoc ; JUDGE : le juge Dryden à Yew ou Tactus à Minoc ; MALIFORA : n'importe quel membre du Grand Conseil convient : Malifora, Annon, Goeth, Felespar, Fiona ou Sindar
 
 **Kindor**
 
-- "I was... struck by a Shadowlord's magical arrow!"
-  - **Route:** Ask **WOUNDS**
-- "Yes, I know the Mantra of Spirituality."
-  - **Route:** Ask **SHRINE**
-  - **Needs:** SHRINE: Saul says Kindor has news of a shrine
-- ★ "Use it soon, for remember, Blackthorn too searches for the Mantra.... He will use the Mantra to destroy the shrines and remove their power from the world! The Mantra of Spirituality is OM! Guard it well! I had not yet learned the location of the shrine, but I was on my way to see Lady Janell in the Lycaeum. She may know."
-  - **Route:** Ask **SHRINE** → **Yes**
-  - **Needs:** SHRINE: Saul says Kindor has news of a shrine
-  - **Note:** Saul says to find Kindor at the healer's near 6 P.M.
+- "J'ai été... frappé par une flèche magique d'un Shadowlord !"
+  - **Route :** Demander **WOUNDS**
+- "Oui, je connais le Mantra of Spirituality."
+  - **Route :** Demander **SHRINE**
+  - **Prérequis :** SHRINE : Saul dit que Kindor a des nouvelles d'un sanctuaire
+- ★ "Usez-en vite, car souvenez-vous que Blackthorn lui aussi cherche le Mantra.... Il l'emploiera pour détruire les shrines et ôter leur pouvoir au monde ! Le Mantra of Spirituality est OM ! Gardez-le bien ! Je n'avais pas encore appris où se trouve le shrine, mais j'allais voir Lady Janell au Lycaeum. Elle le sait peut-être."
+  - **Route :** Demander **SHRINE** → **Oui**
+  - **Prérequis :** SHRINE : Saul dit que Kindor a des nouvelles d'un sanctuaire
+  - **Note :** Saul dit de trouver Kindor chez le guérisseur vers 18 h.
 
 **Saul**
 
-- "His name is Kindor. He was struck by a Shadowlord's bolt!"
-  - **Route:** Ask **FRIEND**
-- "He resisted the Shadowlord's takeover of his towne!"
-  - **Route:** Ask **KINDOR**
-- ★ "Kindor has some information regarding a shrine that might aid thee. Visit him at the healer's near 6 P.M."
-  - **Route:** Ask **TAKEOVER** → **Yes**
+- "Il s'appelle Kindor. Il a été frappé par un trait de Shadowlord !"
+  - **Route :** Demander **FRIEND**
+- "Il a résisté à la prise de sa ville par les Shadowlords !"
+  - **Route :** Demander **KINDOR**
+- ★ "Kindor a des renseignements sur un shrine qui pourraient vous aider. Rendez-lui visite chez le guérisseur vers 18 h."
+  - **Route :** Demander **TAKEOVER** → **Oui**
 
 ### New Magincia (4)
 
 **Yasuda**
 
-- "The Shadowlords are Blackthorn's enforcers of his self-righteous regime!"
-  - **Route:** Ask **BLACKTHORN**
+- "Les Shadowlords sont les exécuteurs du régime pharisien de Blackthorn !"
+  - **Route :** Demander **BLACKTHORN**
 
 **Kaiko**
 
-- "Hassad came to us from Skara Brae, fleeing Blackthorn's search. A long time he lived among us, for Magincia was near forgotten. But, the Shadowlords found him. Now he lies chained in Blackthorn's dark dungeon. He is to be an example to those who refuse to yield their knowledge for his evil use!"
-  - **Route:** Ask **COUNCIL**
+- "Hassad nous vint de Skara Brae, fuyant les recherches de Blackthorn. Il vécut longtemps parmi nous, car Magincia était presque oubliée. Mais les Shadowlords l'ont trouvé. Maintenant il gît enchaîné dans le sombre cachot de Blackthorn. Il doit servir d'exemple à ceux qui refusent de céder leur savoir pour son mauvais usage !"
+  - **Route :** Demander **COUNCIL**
 
 **Tomoka**
 
-- "Lord British would not have approved."
-  - **Route:** Ask **IMPROVE**
+- "Lord British n'aurait pas approuvé."
+  - **Route :** Demander **IMPROVE**
 
 **Shirita**
 
-- "Sadly, they were not at all humble. Daemons sprang from the earth, engulfing Magincia in flames!"
-  - **Route:** Ask **ENVY**
+- "Hélas, ils n'étaient point humbles du tout. Des démons surgirent de la terre, engloutissant Magincia dans les flammes !"
+  - **Route :** Demander **ENVY**
 
 ### Fogsbane (1)
 
 **Jotham**
 
-- "I've heard rumours of great whirlpools, caused by the collapse of caverns deep below the ocean floor in the Underworld."
-  - **Route:** Ask **DANGEROUS**
+- "J'ai entendu des rumeurs de grands tourbillons, causés par l'effondrement de cavernes profondes sous le fond de l'océan, dans l'Underworld."
+  - **Route :** Demander **DANGEROUS**
 
 ### Greyhaven (2)
 
 **Lord Kenneth**
 
-- ★ "Good! So the first phrase goes 678 987 8767653! Now thou must practice!"
-  - **Route:** Ask **COURT** → **Yes** → answer **DCB** → answer **987**
-  - **Needs:** DCB: read the score: the notes after ABC; 987: the same notes as numbers, given ABC = 678
-  - **Note:** The same exchange points you to the Book of Lore's score for "Stones".
+- ★ "Bien ! Ainsi la première phrase va 678 987 8767653 ! À présent, il vous faut vous exercer !"
+  - **Route :** Demander **COURT** → **Oui** → répondre **DCB** → répondre **987**
+  - **Prérequis :** DCB : lisez la partition : les notes après ABC ; 987 : les mêmes notes en chiffres, ABC valant 678
+  - **Note :** Le même échange vous renvoie à la partition du Book of Lore pour « Stones ».
 
 **Sir Arbuthnot**
 
-- "It was in the symbol of the Codex!"
-  - **Route:** Ask **CURRENT** or **REGIME** → **No** ("I minted a magical coin!") → ask **MAGIC**
+- "Elle portait le symbole du Codex !"
+  - **Route :** Demander **CURRENT** ou **REGIME** → **Non** (« I minted a magical coin! ») → demander **MAGIC**
 
-### Sutek's hut (1)
+### Hutte de Sutek (1)
 
 **Sutek**
 
-- ★ "I have been scrying for the nature of the three Shards! I have learned they were formed at the time of the first Dark Lord. When Mondain's Gem of Immortality was destroyed, its shards still harbored unspeakable evil! They lay festering deep within the earth, but now their malevolent power has been unleashed upon the world. The Shards and the Shadowlords can and must be destroyed! The Shards must be recovered from their resting places in the boundless Underworld, and cast into the Eternal Flames of Truth, Love, and Courage... Even as each respective Shadowlord stands nigh upon the flame of the Principle it opposes. Take now this knowledge and use it well!"
-  - **Route:** **Yes**
+- ★ "J'ai scruté la nature des trois Shards ! J'ai appris qu'ils furent formés au temps du premier Seigneur Noir. Quand la Gem of Immortality de Mondain fut détruite, ses éclats recelaient encore un mal indicible ! Ils gisaient, purulents, au fond de la terre, mais maintenant leur pouvoir malveillant a été lâché sur le monde. Les Shards et les Shadowlords peuvent et doivent être détruits ! Il faut tirer les Shards de leurs lieux de repos dans l'immense Underworld, et les jeter dans les Flammes Éternelles de la Vérité, de l'Amour et du Courage... Alors que chaque Shadowlord se tient tout près de la flamme du Principe qu'il combat. Prenez à présent ce savoir et usez-en bien !"
+  - **Route :** **Oui**
 
-### Sin Vraal's hut (4)
+### Hutte de Sin Vraal (4)
 
 **Sin'Vraal**
 
-- "I once served the mighty Astaroth, but that was long ago."
-  - **Route:** Ask **JOB**
-- "Speak not that name in too loud a voice, lest thou summon the Shadowlord of Hatred!"
-  - **Route:** Ask **ASTAROTH**
-- "I can only tell thee that he has turned me from the ways of darkness, but he'll have no such luck with the Shadowlords!"
-  - **Route:** Ask **VIRTUE**
-- ★ "The accursed Shard of Hatred that spawned my former master lies within the underworld at the location thou wouldst call I′A″, I′A″ Enter through the dungeons by Lost Hope Bay!"
-  - **Route:** Ask **SHARD**
-  - **Needs:** SHARD: Sutek and many others speak of the Shards
+- "Je servis jadis le puissant Astaroth, mais c'était il y a longtemps."
+  - **Route :** Demander **JOB**
+- "Ne prononcez pas ce nom trop haut, de peur d'invoquer le Shadowlord de la Haine !"
+  - **Route :** Demander **ASTAROTH**
+- "Je puis seulement vous dire qu'il m'a détourné des voies des ténèbres, mais il n'aura pas pareille chance avec les Shadowlords !"
+  - **Route :** Demander **VIRTUE**
+- ★ "Le maudit Shard of Hatred qui engendra mon ancien maître gît dans l'Underworld, à l'endroit que vous appelleriez I′A″, I′A″ Entrez par les donjons près de Lost Hope Bay !"
+  - **Route :** Demander **SHARD**
+  - **Prérequis :** SHARD : Sutek et bien d'autres parlent des Éclats
 
-### Lord British's castle (7)
+### Château de Lord British (7)
 
 **Alistair the Bard**
 
-- "When Lord British ruled this land with a firm but just hand."
-  - **Route:** Ask **GOOD**
+- "Quand Lord British gouvernait ce pays d'une main ferme mais juste."
+  - **Route :** Demander **GOOD**
 
 **Treanna**
 
-- "Lord British's stables are home to many of the finest breeds in the land."
-  - **Route:** Ask **STABLE**
+- "Les écuries de Lord British abritent bien des races parmi les meilleures du pays."
+  - **Route :** Demander **STABLE**
 
 **Margaret**
 
-- "We serve mostly guards. Since Lord British left we get few visitors."
-  - **Route:** Ask **FOLKS**
-- "He took an expedition into the newfound Underworld and was killed!"
-  - **Route:** Ask **BRITISH**
-- "The weather's turned quite bitter since those Shadowlords appeared!"
-  - **Route:** Ask **COLD**
+- "Surtout des gardes. Depuis que Lord British est parti, on a peu de visiteurs."
+  - **Route :** Demander **FOLKS**
+- "Il a mené une expédition dans l'Underworld tout juste découvert, et il y a péri !"
+  - **Route :** Demander **BRITISH**
+- "Le temps est devenu bien âpre depuis que ces Shadowlords sont apparus !"
+  - **Route :** Demander **COLD**
 
 **Saduj**
 
-- ★ "I know not what it is, but it rests in a sandalwood box."
-  - **Route:** Ask **BLACKTHORN**
-  - **Needs:** BLACKTHORN: common knowledge
-- ★ "Blackthorn himself sent me here to find an object hidden in Lord British's chambers."
-  - **Route:** Ask **WATERING** → answer anything → answer anything → **Yes** → answer **IMPERA** → **No**
-  - **Needs:** IMPERA: Flain in Skara Brae; see chain 3
+- ★ "J'ignore ce que c'est, mais ça repose dans une boîte en santal."
+  - **Route :** Demander **BLACKTHORN**
+  - **Prérequis :** BLACKTHORN : connaissance commune
+- ★ "Blackthorn en personne m'a envoyé trouver un objet caché dans les appartements de Lord British."
+  - **Route :** Demander **WATERING** → répondre n'importe quoi → répondre n'importe quoi → **Oui** → répondre **IMPERA** → **Non**
+  - **Prérequis :** IMPERA : Flain à Skara Brae ; voir la chaîne 3
 
-### Blackthorn's palace (2)
+### Palais de Blackthorn (2)
 
-**The tortured prisoner**
+**Le prisonnier torturé**
 
-- "Guards, daemons and Shadowlords abound! Thou must leave before it's too late!"
-  - **Route:** Ask **GRAVE**
+- "Les gardes, les démons et les Shadowlords pullulent ! Vous devez partir avant qu'il ne soit trop tard !"
+  - **Route :** Demander **GRAVE**
 
 **Hassad**
 
-- "Until the Shadowlords found me."
-  - **Route:** Ask **LIFE**
+- "Jusqu'à ce que les Shadowlords me trouvent."
+  - **Route :** Demander **LIFE**
 
 ### West Britanny (1)
 
 **Camile**
 
-- "Blackthorn sends the Shadowlords unto many townes, but we lie too close to Lord British's castle."
-  - **Route:** Ask **RAVAGES**
+- "Blackthorn envoie les Shadowlords dans bien des villes, mais nous sommes trop près du château de Lord British."
+  - **Route :** Demander **RAVAGES**
 
 ### North Britanny (2)
 
 **Joshua**
 
-- ★ "I've heard much of the Shadowlords. If faced in combat, thou art drawn into their plane of existance to do battle. It seems that they cannot be killed by normal means, so most who fight them die quickly. A few souls have lived to tell that if a Shadowlord is struck down, it will vanish into thin air! Soon after, its twisted soul shall return anew! One named Sutek knows how to destroy them, he lives on a remote isle in the south of the Great Sea!"
-  - **Route:** Ask **DAWN** → answer **DAWN** → **Yes** → **Yes**
-  - **Needs:** DAWN: the Resistance password; see chain 1
+- ★ "J'ai beaucoup entendu parler des Shadowlords. Si on les affronte au combat, on est attiré dans leur plan d'existence pour y livrer bataille. Il semble qu'on ne puisse les tuer par des moyens ordinaires, aussi la plupart de ceux qui les combattent périssent vite. Quelques âmes ont vécu pour conter que si un Shadowlord est terrassé, il s'évanouit dans les airs ! Peu après, son âme tordue revient de plus belle ! L'un d'eux, nommé Sutek, sait comment les détruire ; il vit sur une île reculée au sud de la Great Sea !"
+  - **Route :** Demander **DAWN** → répondre **DAWN** → **Oui** → **Oui**
+  - **Prérequis :** DAWN : le mot de passe de la Résistance ; voir la chaîne 1
 
 **Vigil**
 
-- "That was before the Shadowlords!"
-  - **Route:** Ask **LEARN**
-  - **Needs:** LEARN: common word; Vigil's own talk of the past leads there
+- "C'était avant les Shadowlords !"
+  - **Route :** Demander **LEARN**
+  - **Prérequis :** LEARN : mot courant ; les propres propos de Vigil sur le passé y mènent
 
 ### Paws (4)
 
 **Glinkie**
 
-- "I am searching for the mystic Shrine of Spirituality, and feel they would be of good use!"
-  - **Route:** Ask **GEMS**
-- ★ "Whilst at the destroyed shrine, yell the word of power. Then meditate upon the Shrine's virtue with the proper Mantra for three cycles."
-  - **Route:** Ask **WORD**
-  - **Needs:** WORD: many people say it
-- ★ "Oh, no wonder I never found it! Well, that one is likely safe then... But, should thou see one destroyed... Remember they can be restored with the Words of Power!"
-  - **Route:** Ask **DESTARD** → **Yes** → answer **MOONGATE** → **Yes** → **Yes**
-  - **Needs:** MOONGATE: Lady Janell in the Lycaeum tells you it is a moongate at midnight
+- "Je cherche le mystique Shrine of Spirituality, et crois qu'elles me seraient fort utiles !"
+  - **Route :** Demander **GEMS**
+- ★ "Une fois au shrine détruit, criez le Word of Power. Puis méditez sur la vertu du Shrine avec le bon Mantra durant trois cycles."
+  - **Route :** Demander **WORD**
+  - **Prérequis :** WORD : beaucoup de gens le disent
+- ★ "Oh, pas étonnant que je ne l'aie jamais trouvé ! Eh bien, celui-là est sans doute à l'abri alors... Mais si vous en voyez un détruit... Rappelez-vous qu'on peut les restaurer avec les Words of Power !"
+  - **Route :** Demander **DESTARD** → **Oui** → répondre **MOONGATE** → **Oui** → **Oui**
+  - **Prérequis :** MOONGATE : Lady Janell au Lycaeum vous dit que c'est une moongate à minuit
 
 **Bandaii**
 
-- ★ "At last! For thy efforts I will tell thee that I gave a magical carpet to Lord British himself! He kept it in his private chamber atop his castle! If thou can get it, I'm sure thou can use it."
-  - **Route:** Ask **SMITH** → **Yes** → **Yes** → **Yes** → answer **IOLO**
-  - **Needs:** IOLO: Smith is at Iolo's hut; Gwenno in Britain and Tim at Empath Abbey mention Iolo
+- ★ "Enfin ! Pour vos efforts, je vous dirai que j'ai donné un tapis magique à Lord British en personne ! Il le gardait dans ses appartements privés, au sommet de son château ! Si vous pouvez le prendre, je suis certain que vous saurez vous en servir."
+  - **Route :** Demander **SMITH** → **Oui** → **Oui** → **Oui** → répondre **IOLO**
+  - **Prérequis :** IOLO : Smith est à la hutte d'Iolo ; Gwenno à Britain et Tim à Empath Abbey mentionnent Iolo
 
 ### Cove (2)
 
 **Leona**
 
-- ★ "In the deep of night, many moons ago, a vision came unto my sister and I... We saw the Shard of Falsehood deep below a dungeon named Deceit. The path that was revealed traveled first southwest across many high peaks, opening to a large system of caverns. Then the way led southwest. At a major intersection it turned northwest, soon branching northeast. After a long journey northward, the passage turned west. Here the path went on to rocky hills to the southwest, then turned northwest. Over a lake it ran, unto a massive series of great falls, ending in a larger lake. Here, upon a small isle, lies the Shard of Falsehood!"
-  - **Route:** Ask **VISION**
-  - **Needs:** VISION: Lady Janell sends you to the sisters
+- ★ "Dans la profondeur de la nuit, voilà bien des lunes, une vision nous vint, à ma soeur et à moi... Nous vîmes le Shard of Falsehood, loin sous un donjon nommé Deceit. Le chemin révélé allait d'abord au sud-ouest à travers maints hauts sommets, s'ouvrant sur un vaste réseau de cavernes. Puis la voie menait au sud-ouest. À un carrefour majeur, elle tournait au nord-ouest, puis bifurquait bientôt au nord-est. Après un long trajet vers le nord, le passage tournait à l'ouest. Là, le chemin gagnait des collines rocheuses au sud-ouest, puis tournait au nord-ouest. Il passait sur un lac, jusqu'à une immense suite de grandes chutes, s'achevant en un lac plus grand. Là, sur une petite île, gît le Shard of Falsehood !"
+  - **Route :** Demander **VISION**
+  - **Prérequis :** VISION : Lady Janell vous envoie aux sœurs
 
 **Ambrose**
 
-- ★ "Within the Underworld, where the Abyss once was, the lava still flows, north of the underground entrance of Hythloth. 'Tis there, northward across cavernous peaks from the dungeon, amidst the boiling lava, that the mystic arms are said to lie!"
-  - **Route:** Ask **SEARCH**
+- ★ "Dans l'Underworld, où se trouvait jadis l'Abyss, la lave coule encore, au nord de l'entrée souterraine de Hythloth. C'est là, vers le nord à travers les pics caverneux depuis le donjon, parmi la lave bouillonnante, que reposeraient les armes mystiques !"
+  - **Route :** Demander **SEARCH**
 
 ### Buccaneer's Den (2)
 
 **Bidney**
 
-- "Grapple of Rum! Hic!"
-  - **Route:** Ask **MOUNTAIN**
-  - **Note:** A word-match accident: this is a drink, not the climbing tool.
+- "Grappin de Rhum ! Hic !"
+  - **Route :** Demander **MOUNTAIN**
+  - **Note :** Un hasard de correspondance de mots : c'est une boisson, pas l'outil d'escalade.
 
 **Geoffrey**
 
-- "With Blackthorn and the Shadowlords!"
-  - **Route:** Ask **TROUBLES**
+- "Avec Blackthorn et les Shadowlords !"
+  - **Route :** Demander **TROUBLES**
 
 ### Ararat (2)
 
 **Johne**
 
-- "I fear the Shadowlords!"
-  - **Route:** Ask **JOB**
-- "Years ago, my ship was swallowed by a massive whirlpool. The remains of my ship washed up on this isle with myself and three others. When I recovered, I explored my surroundings, and found a great gem broken into three shards. The Shards, full of evil, drove me to kill my three companions, and from their blood sprang the three Shadowlords. Taking the Shards deep into this underworld, they entrapped Lord British, and hold Blackthorn in their power. They spare me only to taunt me with such news until my dying day."
-  - **Route:** Ask **FEAR**
+- "Je crains les Shadowlords !"
+  - **Route :** Demander **JOB**
+- "Il y a des années, mon navire fut englouti par un énorme tourbillon. Les restes de mon navire s'échouèrent sur cette île avec moi-même et trois autres. Quand je repris mes esprits, j'explorai les alentours, et trouvai une grande gemme brisée en trois shards. Les Shards, emplis de mal, me poussèrent à tuer mes trois compagnons, et de leur sang jaillirent les trois Shadowlords. Emportant les Shards au fond de cet underworld, ils emprisonnèrent Lord British, et tiennent Blackthorn en leur pouvoir. Ils ne m'épargnent que pour me railler de telles nouvelles jusqu'à mon dernier jour."
+  - **Route :** Demander **FEAR**
 
 ### Bordermarch (5)
 
 **Sir Simon**
 
-- "The land has not been the same since the loss of Lord British. A good friend. I wish I knew of a way to help him."
-  - **Route:** Ask **BLACKTHORN**
-- ★ "All I know is that his crown jewels, the Crown, the Sceptre and the Amulet must be recovered."
-  - **Route:** Ask **BRITISH**
-- "A powerful artifact. Lord British once told me of its ability."
-  - **Route:** Ask **CROWN**
-- ★ "A mighty item of immense power. It is said that when used it can disperse all magical barriers, even in the ethereal plane. I hear 'tis held by the Shadowlords themselves, in their earthly fortress!"
-  - **Route:** Ask **SCEPTRE**
+- "Le pays n'est plus le même depuis la perte de Lord British. Un bon ami. Que ne connais-je un moyen de l'aider."
+  - **Route :** Demander **BLACKTHORN**
+- ★ "Tout ce que je sais, c'est que ses joyaux de la couronne, la Crown, le Sceptre et l'Amulet, doivent être retrouvés."
+  - **Route :** Demander **BRITISH**
+- "Un puissant artefact. Lord British m'a jadis parlé de son pouvoir."
+  - **Route :** Demander **CROWN**
+- ★ "Un objet puissant, d'une immense force. On dit qu'employé, il peut dissiper toutes les barrières magiques, même sur le plan éthéré. J'ai ouï dire qu'il est détenu par les Shadowlords eux-mêmes, dans leur forteresse terrestre !"
+  - **Route :** Demander **SCEPTRE**
 
 **Sentri**
 
-- "We live here in Bordermarch to escape the Shadowlords!"
-  - **Route:** Ask **JOB**
+- "Nous vivons ici à Bordermarch pour échapper aux Shadowlords !"
+  - **Route :** Demander **JOB**
 
-### The Lycaeum (10)
+### Le Lycaeum (10)
 
 **Lady Janell**
 
-- ★ "Seek out the twin sisters in the hidden city of Cove, and ask them of the Shard of Falsehood!"
-  - **Route:** Ask **ARTIFACT**
-- ★ "Enter one of the mystic moongates at precisely midnight. Then shalt thou find the Shrine!"
-  - **Route:** Ask **ARTIFACT** → **Yes** → **Yes**
+- ★ "Cherchez les sœurs jumelles dans la cité cachée de Cove, et interrogez-les sur le Shard of Falsehood !"
+  - **Route :** Demander **ARTIFACT**
+- ★ "Entrez dans l'une des moongates mystiques à minuit précis. Alors vous trouverez le Shrine !"
+  - **Route :** Demander **ARTIFACT** → **Oui** → **Oui**
 
 **Lord Shalineth**
 
-- "Through the exercise of great magic and scrying, I have gleaned the name of the Shadowlord of Falsehood."
-  - **Route:** Ask **MERCY**
-- ★ "The Name of this dread lord is FAULINEI. Speak it not, for only at thy bidding can he enter our hallowed Keep."
-  - **Route:** Ask **MERCY** → **Yes**
+- "Par l'exercice de la grande magie et de la divination, j'ai glané le nom du Shadowlord de la Falsehood."
+  - **Route :** Demander **MERCY**
+- ★ "Le Nom de ce seigneur redoutable est FAULINEI. Ne le prononcez point, car ce n'est qu'à votre ordre qu'il peut entrer en notre saint Keep."
+  - **Route :** Demander **MERCY** → **Oui**
 
 **Sir Sean**
 
-- "I am the Keeper of the Eternal Flame of Truth."
-  - **Route:** Ask **JOB**
-- "The Shadowlords!"
-  - **Route:** Ask **EVIL**
-- ★ "Sail first thy ship unto the southernmost part of Lost Hope Bay. Travel so far as thy skiff will take thee. Some speak of a special implement that can be used to cross the mountains. Find first this equipment! Then climb thyway through the mountains to the south. There thou shalt find the black keep Stonegate, guarded by Balinor, foulest of daemons! This is the earthly domain of the three Shadowlords, from which few have returned!"
-  - **Route:** Ask **STONEGATE** → **No**
-  - **Needs:** STONEGATE: Greyson, Goeth or Leof mention it
+- "Je suis le Gardien de la Flamme Éternelle de la Truth."
+  - **Route :** Demander **JOB**
+- "Les Shadowlords !"
+  - **Route :** Demander **EVIL**
+- ★ "Naviguez d'abord votre navire jusqu'à la partie la plus méridionale de Lost Hope Bay. Voyagez aussi loin que votre esquif vous portera. Certains parlent d'un instrument spécial qui permet de franchir les montagnes. Trouvez d'abord cet équipement ! Puis escaladez les montagnes vers le sud. Là vous trouverez le noir donjon de Stonegate, gardé par Balinor, le plus immonde des démons ! C'est le domaine terrestre des trois Shadowlords, d'où peu sont revenus !"
+  - **Route :** Demander **STONEGATE** → **Non**
+  - **Prérequis :** STONEGATE : Greyson, Goeth ou Leof le mentionnent
 
 **Rollo**
 
-- "'Tis here that the journal of Lord British's expedition into the underworld was authenticated!"
-  - **Route:** Ask **BRITANNIAN**
+- "C'est ici que le journal de l'expédition de Lord British dans l'underworld fut authentifié !"
+  - **Route :** Demander **BRITANNIAN**
 
 **Mariah**
 
-- "The healers here, in the Lycaeum, canst heal even the wound of a Shadowlord quickly."
-  - **Route:** Ask **ILL**
-- "Then we are doomed."
-  - **Route:** Ask **SHADOWLORD** → **No**
+- "Les guérisseurs d'ici, au Lycaeum, savent guérir vite même la blessure d'un Shadowlord."
+  - **Route :** Demander **ILL**
+- "Alors nous sommes perdus."
+  - **Route :** Demander **SHADOWLORD** → **Non**
 
 ### Empath Abbey (12)
 
 **Lord Michael**
 
-- "Since the disappearance of Lord British, evil has reared its foul head, and now the three Castles of Virtue stand alone."
-  - **Route:** Ask **PRINCIPLE**
-- "The Shadowlords dare not desecrate this holy place, not even the Shadowlord of Hate!"
-  - **Route:** Ask **THREE**
-- ★ "I have the grapple used to climb mountains. Though it allows passage through many mountains, there are some peaks which still cannot be crossed! And, one can still fall whilst using it if one is not nimble enough!"
-  - **Route:** Ask **MOUNTAIN**
-  - **Needs:** MOUNTAIN: Bidney's rum joke in Buccaneer's Den, among others
-  - **Note:** Answer **Yes** when he offers, and he gives you the grapple.
+- "Depuis la disparition de Lord British, le mal a levé sa tête hideuse, et à présent les trois Châteaux de la Virtue se dressent seuls."
+  - **Route :** Demander **PRINCIPLE**
+- "Les Shadowlords n'osent point profaner ce saint lieu, pas même le Shadowlord de la Hate !"
+  - **Route :** Demander **THREE**
+- ★ "J'ai le grappin servant à gravir les montagnes. Bien qu'il permette de franchir maintes montagnes, il est des pics qu'on ne peut toujours pas passer ! Et l'on peut toujours chuter en s'en servant si l'on n'est pas assez agile !"
+  - **Route :** Demander **MOUNTAIN**
+  - **Prérequis :** MOUNTAIN : la plaisanterie sur le rhum de Bidney à Buccaneer's Den, entre autres
+  - **Note :** Répondez **Oui** quand il le propose, et il vous donne le grappin.
 
 **Cory**
 
-- "Ever since Lord British disappeared, the entire kingdom has gone to ruin. Blackthorn only hinders matters."
-  - **Route:** Ask **TURMOIL**
+- "Depuis la disparition de Lord British, tout le royaume est allé à la ruine. Blackthorn ne fait qu'empirer les choses."
+  - **Route :** Demander **TURMOIL**
 
 **Hardluck**
 
-- "Blackthorn once was a fine ol' man. Upon fine principles he would stand. But then came the Shadowlords, full of evil. Blackthorn's soul they came to steal. All at once the Tyranny began. All because of Fate's dark hand!"
-  - **Route:** Ask **SING**
-- "Thou may have noticed that it points out that Blackthorn himself is not responsible for the evils he imposes. Rather, he is trapped, as we are, under the control of the truly evil Shadowlords, only more so. A pity."
-  - **Route:** Ask **SING** → **Yes**
+- "Blackthorn fut jadis un brave vieil homme. Sur de nobles principes il se tenait. Mais vinrent les Shadowlords, pleins de mal. L'âme de Blackthorn, ils vinrent la voler. Soudain la Tyrannie commença. Tout cela par la main noire du Destin !"
+  - **Route :** Demander **SING**
+- "Vous aurez peut-être remarqué qu'elle souligne que Blackthorn lui-même n'est pas responsable des maux qu'il impose. Plutôt, il est piégé, comme nous, sous la domination des Shadowlords véritablement mauvais, et même davantage. Quel dommage."
+  - **Route :** Demander **SING** → **Oui**
 
 **Barbra**
 
-- "I am keeper of the flame of Love."
-  - **Route:** Ask **JOB**
-- "I tend and protect the sacred flame of Love, to show the world that all hope is not yet lost!"
-  - **Route:** Ask **KEEPER**
-- "Since the loss of Lord British, evil, especially in the form of the three Shadowlords, has infested this land."
-  - **Route:** Ask **HOPE**
+- "Je suis gardienne de la flamme de l'Amour."
+  - **Route :** Demander **JOB**
+- "Je veille sur la flamme sacrée de l'Amour et la protège, pour montrer au monde que tout espoir n'est pas encore perdu !"
+  - **Route :** Demander **KEEPER**
+- "Depuis la perte de Lord British, le mal, surtout sous la forme des trois Shadowlords, a infesté cette terre."
+  - **Route :** Demander **HOPE**
 
 **Tim**
 
-- ★ "Recently he gave a recital in Trinsic, and then headed south. He often teaches a piece by Iolo and Gweno. 'Tis a favorite of Lord British."
-  - **Route:** Ask **LESSONS**
-- ★ "Since Lord British's disappearance, his Court Composer Sir Kenneth is said to be traveling throughout Britannia."
-  - **Route:** Ask **PLAY** → **Yes**
+- ★ "Récemment il a donné un récital à Trinsic, puis s'est dirigé vers le sud. Il enseigne souvent un morceau d'Iolo et Gweno. C'est un favori de Lord British."
+  - **Route :** Demander **LESSONS**
+- ★ "Depuis la disparition de Lord British, son Compositeur de la Cour, Sir Kenneth, voyagerait par toute Britannia."
+  - **Route :** Demander **PLAY** → **Oui**
 
 **Julia**
 
-- "I live here at the Abbey, a refuge from the Shadowlords!"
-  - **Route:** Ask **JOB**
+- "Je vis ici à l'Abbey, un refuge contre les Shadowlords !"
+  - **Route :** Demander **JOB**
 
 ### Serpent's Hold (11)
 
 **Lord Malone**
 
-- "This area of the kingdom was entrusted to my ancestors by Lord British in payment for their deeds of Valor."
-  - **Route:** Ask **CASTLE**
-- "I fear that Lord British is no more. He has been missing for some time. I feel sure if he still lived he would deal with the impostor Blackthorn!"
-  - **Route:** Ask **LORD**
-- "This castle, a bastion of Courage, is one of the last redoubts against the evil of the Shadowlords!"
-  - **Route:** Ask **IMPOSTOR**
-- "Even Nosfentor dares not cross the sacred threshold of Serpent's Hold!"
-  - **Route:** Ask **EVIL**
-- "Speak not that name too loudly, for 'tis the name of the Shadowlord of Cowardice!"
-  - **Route:** **No**
+- "Cette région du royaume fut confiée à mes ancêtres par Lord British en paiement de leurs hauts faits de Valor."
+  - **Route :** Demander **CASTLE**
+- "Je crains que Lord British ne soit plus. Il a disparu depuis quelque temps. Je suis sûr que s'il vivait encore il s'occuperait de l'imposteur Blackthorn !"
+  - **Route :** Demander **LORD**
+- "Ce château, bastion du Courage, est l'un des derniers retranchements contre le mal des Shadowlords !"
+  - **Route :** Demander **IMPOSTOR**
+- "Même Nosfentor n'ose franchir le seuil sacré de Serpent's Hold !"
+  - **Route :** Demander **EVIL**
+- "Ne prononcez pas ce nom trop haut, car c'est le nom du Shadowlord de la Lâcheté !"
+  - **Route :** **Non**
 
 **Kristi**
 
-- "There are many now that Lord British is gone."
-  - **Route:** Ask **LANDON**
-  - **Needs:** LANDON: Chamfort names Landon once you are in with the Resistance; see chain 1
+- "Il y en a beaucoup, maintenant que Lord British est parti."
+  - **Route :** Demander **LANDON**
+  - **Prérequis :** LANDON : Chamfort nomme Landon dès que vous êtes dans la confidence de la Résistance ; voir la chaîne 1
 
 **Gardner**
 
-- "I am the keeper of the Flame of Courage."
-  - **Route:** Ask **JOB**
-- "I tend this Flame of Virtue against the darkness of Blackthorn and the Shadowlords."
-  - **Route:** Ask **COURAGE**
-- "Within the flames I often see visions!"
-  - **Route:** Ask **DARKNESS**
-- "Avatar, I can offer thee my vision of the Shard of Cowardice to aid thee on thy quest."
-  - **Route:** Ask **VISION**
-- ★ "Upon the Isle of the Avatar, there lies a dungeon. At its bottom lies a small, cavernous room of the Underworld. However, there are many more such small chambers, near enough to be reached by one with the proper magic! With many uses of such magic, and a great deal of exploration, one may find the Shard of Cowardice. It lies at the location which upon the surface would be recorded as L′A″, L′I″."
-  - **Route:** Ask **SHARD**
+- "Je suis le gardien de la Flame of Courage."
+  - **Route :** Demander **JOB**
+- "J'entretiens cette Flame of Virtue contre les ténèbres de Blackthorn et des Shadowlords."
+  - **Route :** Demander **COURAGE**
+- "Dans les flammes, je vois souvent des visions !"
+  - **Route :** Demander **DARKNESS**
+- "Avatar, je puis vous offrir ma vision du Shard of Cowardice pour vous aider dans votre quête."
+  - **Route :** Demander **VISION**
+- ★ "Sur l'Isle of the Avatar, se trouve un donjon. À son fond se trouve une petite salle caverneuse de l'Underworld. Or il y a bien d'autres petites chambres semblables, assez proches pour qu'on les atteigne avec la magie qu'il faut ! Par de nombreux usages d'une telle magie, et beaucoup d'exploration, on peut trouver le Shard of Cowardice. Il gît à l'endroit qui, à la surface, serait noté L′A″, L′I″."
+  - **Route :** Demander **SHARD**
 
-### Places with no counted clues
+### Lieux sans indice compté
 
-Stormcrow, Waveguide, Iolo's Hut, Grendel's hut, East Britanny, Farthing, Windemere, Stonegate. People here can still say useful things; they just don't use the journal's words.
+Stormcrow, Waveguide, la hutte d'Iolo, la hutte de Grendel, East Britanny, Farthing, Windemere, Stonegate. Les gens d'ici peuvent quand même dire des choses utiles ; ils n'emploient simplement pas les mots du journal.
 
-## What the journal doesn't count
+## Ce que le journal ne compte pas
 
-These secrets are said in words the journal doesn't look for, or the line that names them isn't flagged, so hearing them won't always raise a place's count.
+Ces secrets sont dits avec des mots que le journal ne cherche pas, ou la ligne qui les nomme n'est pas marquée, si bien que les entendre ne fera pas toujours monter le compte d'un lieu.
 
 ### Mantras
 
-| Virtue | Mantra | Who | Route | Counted? |
+| Vertu | Mantra | Qui | Itinéraire | Compté ? |
 |---|---|---|---|---|
-| Honesty | AHM | Malifora, Moonglow | Ask MANTRA | No |
-| Compassion | MU | Greyson, Britain | Ask MANTRA → BRITISH → COMPASSION | Yes |
-| Valor | RA | Thorne, Jhelom | Ask MANTRA or SHRINE → BRITISH | Yes |
-| Justice | BEH | Chamfort, Yew | Ask MANTRA → JEREMY | Yes |
-| Sacrifice | CAH | Rew, Minoc | Ask SEVEN → Yes → Yes (the song) | No, though asking CAH is |
-| Honor | SUMM | Gruman, Trinsic | Ask MANTRA or HONOR → Yes, at karma 50 or better | No |
-| Spirituality | OM | Kindor, Skara Brae | Ask SHRINE → Yes | Yes |
-| Humility | LUM | Wartow, New Magincia | Ask HUMILITY → BRITISH → No (to hating Blackthorn) → Yes | No |
+| Honesty | AHM | Malifora, Moonglow | Demander MANTRA | Non |
+| Compassion | MU | Greyson, Britain | Demander MANTRA → BRITISH → COMPASSION | Oui |
+| Valor | RA | Thorne, Jhelom | Demander MANTRA ou SHRINE → BRITISH | Oui |
+| Justice | BEH | Chamfort, Yew | Demander MANTRA → JEREMY | Oui |
+| Sacrifice | CAH | Rew, Minoc | Demander SEVEN → Oui → Oui (la chanson) | Non, mais demander CAH l'est |
+| Honor | SUMM | Gruman, Trinsic | Demander MANTRA ou HONOR → Oui, avec un karma de 50 ou plus | Non |
+| Spirituality | OM | Kindor, Skara Brae | Demander SHRINE → Oui | Oui |
+| Humility | LUM | Wartow, New Magincia | Demander HUMILITY → BRITISH → Non (à haïr Blackthorn) → Oui | Non |
 
 ### Words of Power
 
-| Dungeon | Word | Who | Route | Counted? |
+| Donjon | Mot | Qui | Itinéraire | Compté ? |
 |---|---|---|---|---|
-| Deceit | FALLAX | Malifora, Moonglow | Ask WORD | No |
-| Despise | VILIS | Annon, Britain | Ask BLACKTHORN → Yes, at karma 75 or better | Yes |
-| Destard | INOPIA | Goeth, Jhelom | Ask DROW → DRATSED. He says it backwards, as AIPONI | No |
-| Wrong | MALUM | Felespar, Yew | Ask POWER → Yes → Yes → DAWN | Yes |
-| Covetous | AVIDUS | Fiona, Minoc | See Minoc | Yes |
-| Shame | INFAMA | Sindar, Trinsic | Ask WORD; ask DUNGEON for which | No |
-| Hythloth | IGNAVUS | Hassad, Blackthorn's dungeon | Ask POWER, WORD or COUNCIL → KAIKO or DAWN → Yes | No |
-| Doom | VERAMOCOR | The Codex of Ultimate Wisdom | Read it at the Codex when the last of the eight shrine quests is answered | No |
+| Deceit | FALLAX | Malifora, Moonglow | Demander WORD | Non |
+| Despise | VILIS | Annon, Britain | Demander BLACKTHORN → Oui, avec un karma de 75 ou plus | Oui |
+| Destard | INOPIA | Goeth, Jhelom | Demander DROW → DRATSED. Il le dit à l'envers, AIPONI | Non |
+| Wrong | MALUM | Felespar, Yew | Demander POWER → Oui → Oui → DAWN | Oui |
+| Covetous | AVIDUS | Fiona, Minoc | Voir Minoc | Oui |
+| Shame | INFAMA | Sindar, Trinsic | Demander WORD ; demander DUNGEON pour savoir lequel | Non |
+| Hythloth | IGNAVUS | Hassad, cachot de Blackthorn | Demander POWER, WORD ou COUNCIL → KAIKO ou DAWN → Oui | Non |
+| Doom | VERAMOCOR | Le Codex of Ultimate Wisdom | Le lire au Codex quand la dernière des huit quêtes de sanctuaire est accomplie | Non |
 
-No townsperson says the word for Doom. The Codex gives it, along with directions, when it answers the eighth quest. To use it, reach the isle at the heart of the Underworld from Shame's exit and cross the peaks with Blink (In Por). Wear Lord British's Amulet to walk through the darkness, then yell the word next to the mouth at the centre. The gate attacks you and keeps you out until all three Shadowlords are destroyed.
+Aucun habitant ne dit le mot de Doom. Le Codex le donne, avec des indications, quand il répond à la huitième quête. Pour l'utiliser, gagnez l'île au cœur de l'Underworld depuis la sortie de Shame et franchissez les pics avec Blink (In Por). Portez l'Amulet de Lord British pour marcher dans les ténèbres, puis criez le mot à côté de la bouche au centre. La porte vous attaque et vous interdit l'entrée tant que les trois Shadowlords ne sont pas détruits.
 
-The Codex answers only the first active quest, in shrine order, so return to that shrine before seeking the next answer.
+Le Codex ne répond qu'à la première quête active, dans l'ordre des sanctuaires : retournez donc à ce sanctuaire avant de chercher la réponse suivante.
 
-### Other things worth hearing
+### Autres choses à entendre
 
-- **Goeth, Jhelom:** ask NOOM, ETAG, SETA, SENO or ENOT for the moonstone secret: search under a moongate after it wanes to find a stone, then bury the stone elsewhere and the gate appears there.
-- **Saul, Skara Brae:** ask MANDRAKE or NIGHTSHADE → Yes for where they grow.
-- **Sir Simon, Bordermarch:** ask ABILITY for what the Crown does.
-- **Lord Michael, Empath Abbey:** ask SHADOWLORD or HATRED to be sent to the daemon in the eastern desert.
-- **Malik, Moonglow:** ask GLASS or SWORD for the man who may be in Buccaneer's Den.
+- **Goeth, Jhelom :** demander NOOM, ETAG, SETA, SENO ou ENOT pour le secret de la moonstone : cherchez sous une moongate après sa décroissance pour trouver une pierre, puis enterrez la pierre ailleurs et la porte apparaît là.
+- **Saul, Skara Brae :** demander MANDRAKE ou NIGHTSHADE → Oui pour savoir où elles poussent.
+- **Sir Simon, Bordermarch :** demander ABILITY pour ce que fait la Crown.
+- **Lord Michael, Empath Abbey :** demander SHADOWLORD ou HATRED pour être envoyé au démon du désert de l'est.
+- **Malik, Moonglow :** demander GLASS ou SWORD pour l'homme qui est peut-être à Buccaneer's Den.
 
 ---
 
-*Taken from the game's own conversation files. All 106 routes were replayed through the game's conversation code at high karma with plenty of gold, confirming that each marks its clue as heard. Lord Shalineth's two were confirmed on a first meeting only. Where someone stands and when is not covered, except where a townsperson says so.*
+*Tiré des fichiers de conversation du jeu lui-même. Les 106 itinéraires ont été rejoués dans le code de conversation du jeu avec un karma élevé et beaucoup d'or, confirmant que chacun marque son indice comme entendu. Les deux de Lord Shalineth n'ont été confirmés qu'à une première rencontre. L'endroit où se tient quelqu'un et le moment ne sont pas couverts, sauf quand un habitant le dit.*

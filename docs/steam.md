@@ -1,266 +1,257 @@
 # Steam
 
-The desktop app works with Steam in two ways:
+L'appli bureau fonctionne avec Steam de deux façons :
 
-- **You own [Ultima V on Steam](https://store.steampowered.com/app/3067520/)**:
-  Steam's Play button can start this engine instead of the 1988 DOS game,
-  using Steam's copy of the game files, with your saves in Steam Cloud. This
-  is a beta, off until you turn it on in the title screen's Steam (beta)
-  menu.
-- **Your copy is from GOG or elsewhere**: add the app to Steam as a
-  Non-Steam game, to play it from your library and in a Steam Deck's Game
-  Mode.
+- **Vous possédez [Ultima V sur Steam](https://store.steampowered.com/app/3067520/)** :
+  le bouton Jouer de Steam peut lancer ce moteur à la place du jeu DOS de 1988,
+  avec les fichiers du jeu de Steam et vos sauvegardes dans Steam Cloud. C'est une
+  bêta, désactivée tant que vous ne l'activez pas dans le menu Steam (beta) de
+  l'écran-titre.
+- **Votre exemplaire vient de GOG ou d'ailleurs** : ajoutez l'appli à Steam comme
+  jeu hors Steam, pour y jouer depuis votre bibliothèque et dans le mode Jeu d'une
+  Steam Deck.
 
-The web game and the Android app have no Steam support.
+Le jeu web et l'appli Android n'ont aucune prise en charge de Steam.
 
-## At a glance
+## En un coup d'œil
 
-| System | Build | Play from Steam | Cloud saves |
+| Système | Version | Jouer depuis Steam | Sauvegardes Cloud |
 | --- | --- | --- | --- |
-| Windows | Installer | Paste the launch line the app gives you into Steam's Launch Options | Yes, reaching a Mac too (see macOS Sync below) |
-| Windows | Portable `.exe` | Not available (no fixed place for Steam to start) | - |
-| macOS | App in Applications | The app adds a Mac launch to Steam's settings, closing Steam to do it | Yes |
-| SteamOS and Linux | AppImage | The compatibility tool, Ultima V Enhanced Edition, chosen in Steam's Compatibility settings | Yes, reaching a Mac too (see macOS Sync below) |
-| SteamOS and Linux | Flatpak | Works, but the AppImage is recommended: it reaches SD-card libraries, and its saves reach a Mac | Yes, but saves made here don't reach a Mac |
+| Windows | Installeur | Collez la ligne de lancement que l'appli vous donne dans les Options de lancement de Steam | Oui, qui atteignent aussi un Mac (voir Sync macOS plus bas) |
+| Windows | `.exe` portable | Impossible (aucun emplacement fixe où Steam puisse la lancer) | - |
+| macOS | Appli dans Applications | L'appli ajoute un lancement Mac aux réglages de Steam, en fermant Steam pour cela | Oui |
+| SteamOS et Linux | AppImage | L'outil de compatibilité, Ultima V Enhanced Edition, choisi dans les réglages de Compatibilité de Steam | Oui, qui atteignent aussi un Mac (voir Sync macOS plus bas) |
+| SteamOS et Linux | Flatpak | Fonctionne, mais l'AppImage est recommandée : elle atteint les bibliothèques sur carte SD, et ses sauvegardes atteignent un Mac | Oui, mais les sauvegardes faites ici n'atteignent pas un Mac |
 
-## macOS Sync
+## Sync macOS
 
-Steam only sends a game's Cloud saves to the systems its cloud rules name,
-and EA's rules for Ultima V name Windows alone. On Windows and Linux (where
-Steam runs the game as its Windows version), saves uploaded without a fix
-never reach a Mac. A Mac's own Play from Steam fixes its own rules, so a
-Mac's saves reach every system.
+Steam n'envoie les sauvegardes Cloud d'un jeu qu'aux systèmes que nomment ses règles
+cloud, et celles d'EA pour Ultima V ne nomment que Windows. Sous Windows et Linux
+(où Steam lance le jeu comme sa version Windows), les sauvegardes envoyées sans
+correctif n'atteignent jamais un Mac. Le Jouer via Steam d'un Mac corrige ses propres
+règles, si bien que les sauvegardes d'un Mac atteignent tous les systèmes.
 
-**macOS Sync** (Steam (beta) menu) checks this. It is on by default, and
-takes effect once Play from Steam is on. With it on, the app looks at two
-things each time:
+**Sync macOS** (menu Steam (beta)) vérifie cela. Elle est activée par défaut, et
+prend effet une fois Jouer via Steam activé. Quand elle est activée, l'appli regarde
+deux choses à chaque fois :
 
-- **Steam's settings for Ultima V on this computer:** do the cloud rules
-  include macOS? If Steam's settings can't be read, it says so instead of
-  assuming all is well.
-- **What Steam actually did:** how many of your Cloud saves Steam sent to
-  Windows alone. On a Mac, it counts the saves made elsewhere that can't
-  reach it.
+- **Les réglages de Steam pour Ultima V sur cet ordinateur :** les règles cloud
+  incluent-elles macOS ? Si les réglages de Steam sont illisibles, elle le dit au lieu
+  de supposer que tout va bien.
+- **Ce que Steam a réellement fait :** combien de vos sauvegardes Cloud Steam a
+  envoyées à Windows seul. Sur un Mac, elle compte les sauvegardes faites ailleurs qui
+  ne peuvent pas l'atteindre.
 
-While something is wrong, the title says so **every time you play**, and
-offers **Fix now** where the fix can be made. The Steam (beta) menu shows
-**Fix Cloud for Mac** under macOS Sync. The fix:
+Tant que quelque chose ne va pas, le titre le dit **chaque fois que vous jouez**, et
+propose **Corriger maintenant** là où le correctif peut être fait. Le menu Steam (beta)
+montre **Réparer Cloud Mac** sous Sync macOS. Le correctif :
 
-- adds macOS to Steam's cloud rules for Ultima V. Steam has to be closed for
-  that, so it only works with the app started outside Steam (on a Steam
-  Deck, in Desktop Mode); the app asks first, then closes and reopens Steam.
-  The Flatpak can't close Steam: use the AppImage.
-- marks the saves Steam already sent to Windows alone so that Steam uploads
-  them again, for a Mac too, when Ultima V next closes in Steam. Where the
-  rules already include macOS, this is all the fix does, and it works
-  anywhere, Game Mode included.
+- ajoute macOS aux règles cloud de Steam pour Ultima V. Steam doit être fermé pour
+  cela, donc cela ne marche qu'avec l'appli lancée hors de Steam (sur une Steam Deck,
+  en mode Bureau) ; l'appli demande d'abord, puis ferme et rouvre Steam. Le Flatpak ne
+  peut pas fermer Steam : utilisez l'AppImage.
+- marque les sauvegardes que Steam a déjà envoyées à Windows seul pour que Steam les
+  renvoie, pour un Mac aussi, à la prochaine fermeture d'Ultima V dans Steam. Là où les
+  règles incluent déjà macOS, c'est tout ce que fait le correctif, et il marche
+  partout, mode Jeu compris.
 
-Steam may undo the rules change when it refreshes Ultima V's details; the
-app puts it back the next time it starts outside Steam with Steam closed,
-and warns until then. Turn macOS Sync off to stop the checks and warnings.
-Copy report shows what it found.
+Steam peut défaire le changement de règles quand il actualise les détails d'Ultima V ;
+l'appli le remet au prochain démarrage hors de Steam avec Steam fermé, et avertit
+d'ici là. Désactivez Sync macOS pour arrêter les vérifications et les avertissements.
+Copier rapport montre ce qu'elle a trouvé.
 
-## As a Non-Steam game
+## Comme jeu hors Steam
 
-1. Install the app (see [Installation](../README.md#installation)).
-2. In Steam: Add a Game → Add a Non-Steam Game, tick Ultima V (or Browse
-   to it) and choose Add Selected Programs.
-3. On a Steam Deck, if the controls don't respond, open the shortcut's
-   controller settings and pick a Gamepad template.
+1. Installez l'appli (voir l'[Installation](../README.md#installation)).
+2. Dans Steam : Ajouter un jeu → Ajouter un jeu non-Steam, cochez Ultima V (ou
+   Parcourir jusqu'à lui) et choisissez Ajouter les programmes sélectionnés.
+3. Sur une Steam Deck, si les commandes ne répondent pas, ouvrez les réglages de
+   contrôleur du raccourci et choisissez un modèle Manette.
 
-The first time you play it from Steam, the game gives its library entry its
-own artwork (cover, banner and logo), which Steam shows the next time it
-starts. Artwork you set yourself is never replaced; when an update brings
-new artwork, only the pictures the game put there are updated. Started by
-Steam, the app always starts full screen, and switches to controller mode
-at the first press. In Game Mode it also turns off GPU acceleration, which
-has hung other Electron apps under gamescope.
+La première fois que vous y jouez depuis Steam, le jeu donne à son entrée de
+bibliothèque son propre visuel (jaquette, bannière et logo), que Steam montre au
+démarrage suivant. Un visuel que vous avez défini vous-même n'est jamais remplacé ;
+quand une mise à jour apporte un nouveau visuel, seules les images que le jeu y a
+mises sont mises à jour. Lancée par Steam, l'appli démarre toujours en plein écran, et
+passe en mode manette à la première pression. En mode Jeu, elle coupe aussi
+l'accélération GPU, qui a bloqué d'autres applis Electron sous gamescope.
 
-## Play from Steam
+## Jouer via Steam
 
-If you own Ultima V on Steam, the desktop app can be what Steam's Play
-starts, in place of the 1988 DOS game. This is a beta: it lives in the
-title screen's **Steam (beta)** entry (desktop builds only; the web and
-Android have none). Play from Steam is **off until you turn it on**, and
-until it is on the app writes nothing for Ultima V in Steam's folders and keeps
-its saves in its own store. Cloud Saves comes on by itself the first time Steam
-starts the game (see Cloud saves below). Turning an option off undoes it.
+Si vous possédez Ultima V sur Steam, l'appli bureau peut être ce que lance le Jouer de
+Steam, à la place du jeu DOS de 1988. C'est une bêta : elle vit dans l'entrée **Steam
+(beta)** de l'écran-titre (versions bureau seulement ; le web et Android n'en ont pas).
+Jouer via Steam est **désactivé tant que vous ne l'activez pas**, et tant qu'il ne l'est
+pas, l'appli n'écrit rien pour Ultima V dans les dossiers de Steam et garde ses
+sauvegardes dans son propre stockage. Cloud Steam s'active tout seul la première fois
+que Steam lance le jeu (voir Sauvegardes Cloud plus bas). Désactiver une option la
+défait.
 
-The menu always shows the same seven lines: Back, **Play from Steam**,
-**Cloud Saves**, **macOS Sync**, **Copy report**, **Report an issue** and
-**Paths**, with **Fix Cloud for Mac** under macOS Sync while there is
-something to fix (see [macOS Sync](#macos-sync)). The
-note at the foot says what the line under the bar does and, for an option
-that is on, how it stands. A line that can't be used here is greyed (the
-bar still rests on it, and its note says why). **Paths** shows where the app
-found Steam, Ultima V and its Steam saves, and this copy's launch line; they
-are shown only when you choose it. On a Mac, Play from Steam is the option
-itself. On Windows it opens its own menu, Launch line and Copy launch line;
-on Linux, Compat. tool (and on the Flatpak, Get the AppImage).
+Le menu montre toujours les mêmes sept lignes : Retour, **Jouer via Steam**,
+**Cloud Steam**, **Sync macOS**, **Copier rapport**, **Signaler un bug** et
+**Chemins**, avec **Réparer Cloud Mac** sous Sync macOS tant qu'il y a quelque chose à
+réparer (voir [Sync macOS](#sync-macos)). La note au bas dit ce que fait la ligne
+sous la barre et, pour une option activée, où elle en est. Une ligne inutilisable ici
+est grisée (la barre peut s'y poser, et sa note dit pourquoi). **Chemins** montre où
+l'appli a trouvé Steam, Ultima V et ses sauvegardes Steam, et la ligne de lancement de
+cette copie ; ils ne sont montrés que si vous le choisissez. Sur un Mac, Jouer via
+Steam est l'option elle-même. Sous Windows, il ouvre son propre menu, Ligne lanc. et
+Copier la ligne ; sous Linux, Outil compat. (et, avec le Flatpak, Obtenir l'AppImage).
 
-While a Play from Steam option is on, the title screen expects the game to
-be started from Steam: run outside Steam, it shows **Launch From Steam**,
-greyed, in place of Journey Onward, Create New Character and Settings, so
-there is one place to play from. Manage Saves and Steam (beta) stay, so the
-option can be turned off there. Cloud saves alone does not change the title.
+Tant qu'une option Jouer via Steam est activée, l'écran-titre s'attend à ce que le jeu
+soit lancé depuis Steam : lancé hors de Steam, il montre **Lancer depuis Steam**, grisé,
+à la place de Poursuivre le voyage, Créer un personnage et Réglages, si bien qu'il n'y
+a qu'un endroit d'où jouer. Sauvegardes et Steam (beta) restent, pour que l'option puisse
+y être désactivée. Cloud Steam seul ne change pas le titre.
 
-The options differ by system:
+Les options diffèrent selon le système :
 
-| System | Option | On | Off |
+| Système | Option | Activée | Désactivée |
 | --- | --- | --- | --- |
-| Windows | Play from Steam → Launch line | Shows the launch line to copy | Tells you to clear the line in Steam |
-| Linux | Play from Steam → Launch line, kept from 1.1.196–1.1.198 | No longer offered | Tells you to clear the line in Steam |
-| Linux | Play from Steam → Compat. tool | Installs the compatibility tool, Ultima V Enhanced Edition | Removes it |
-| macOS | Play from Steam | Warns that it closes Steam and asks you to confirm, then edits Steam's settings | Asks to quit Steam if it is running, then puts Steam's settings back |
-| All | Cloud Saves | Copies this computer's saves into Steam's folder | Copies Steam's saves back |
+| Windows | Jouer via Steam → Ligne lanc. | Montre la ligne de lancement à copier | Vous dit de vider la ligne dans Steam |
+| Linux | Jouer via Steam → Ligne lanc., conservée de 1.1.196–1.1.198 | N'est plus proposée | Vous dit de vider la ligne dans Steam |
+| Linux | Jouer via Steam → Outil compat. | Installe l'outil de compatibilité, Ultima V Enhanced Edition | Le retire |
+| macOS | Jouer via Steam | Avertit qu'elle ferme Steam et demande confirmation, puis modifie les réglages de Steam | Demande de quitter Steam s'il tourne, puis remet les réglages de Steam |
+| Tous | Cloud Steam | Copie les sauvegardes de cet ordinateur dans le dossier de Steam | Recopie les sauvegardes de Steam |
 
-- **Windows**: Play from Steam edits none of Steam's files (only macOS
-  Sync's fix does, when you choose it), and Steam must have
-  installed Ultima V first. In Play from Steam, turn Launch line on and choose Copy launch
-  line, then in Steam open Ultima V → ⚙ → Properties → Launch Options and
-  paste. This needs the installed app: the portable `.exe` has no fixed
-  place for Steam to point at, so it has no line.
-- **Linux and SteamOS**: the AppImage is the build to use (see [The AppImage](#the-appimage-for-steam-on-linux-and-the-deck)); the
-  Flatpak works less well with Steam, and its Steam (beta) menu says so and
-  links the AppImage's download. Compat. tool installs a compatibility tool
-  named Ultima V Enhanced Edition. Restart Steam, then in Ultima V → ⚙ → Properties →
-  Compatibility, choose it, and leave Launch Options empty: Steam downloads
-  the game if it has not yet, and Play starts this engine, in Desktop Mode
-  and in a Steam Deck's Game Mode. The tool runs the engine as Steam's own
-  launch of the game, which is how Game Mode knows its window is the game's,
-  and starts it without Steam's runtime libraries and overlay, which hung
-  and crashed it. Each start of the app brings the tool up to date. Linux
-  has no launch line any more: pasted into Launch Options, it ran the engine
-  outside Steam's launch, and Game Mode never showed its window. A line
-  turned on in 1.1.196–1.1.198 is still listed, to be turned off; clear
-  Launch Options in Steam too.
+- **Windows** : Jouer via Steam ne modifie aucun fichier de Steam (seul le correctif de
+  Sync macOS le fait, quand vous le choisissez), et Steam doit avoir installé Ultima V
+  d'abord. Dans Jouer via Steam, activez Ligne lanc. et choisissez Copier la ligne,
+  puis dans Steam ouvrez Ultima V → ⚙ → Propriétés → Options de lancement et collez.
+  Cela demande l'appli installée : le `.exe` portable n'a aucun emplacement fixe où
+  Steam puisse pointer, donc n'a aucune ligne.
+- **Linux et SteamOS** : l'AppImage est la version à utiliser (voir
+  [L'AppImage](#lappimage-pour-steam-sur-linux-et-la-deck)) ; le Flatpak marche moins
+  bien avec Steam, et son menu Steam (beta) le dit et renvoie au téléchargement de
+  l'AppImage. Outil compat. installe un outil de compatibilité nommé Ultima V Enhanced
+  Edition. Redémarrez Steam, puis dans Ultima V → ⚙ → Propriétés → Compatibilité,
+  choisissez-le, et laissez les Options de lancement vides : Steam télécharge le jeu
+  s'il ne l'a pas encore, et Jouer lance ce moteur, en mode Bureau et dans le mode Jeu
+  d'une Steam Deck. L'outil lance le moteur comme le propre lancement du jeu par
+  Steam, ce qui est la façon dont le mode Jeu sait que sa fenêtre est celle du jeu, et
+  le démarre sans les bibliothèques d'exécution et la surcouche de Steam, qui le
+  bloquaient et le faisaient planter. Chaque démarrage de l'appli met l'outil à jour.
+  Linux n'a plus de ligne de lancement : collée dans les Options de lancement, elle
+  faisait tourner le moteur hors du lancement de Steam, et le mode Jeu ne montrait
+  jamais sa fenêtre. Une ligne activée en 1.1.196–1.1.198 est toujours listée, pour être
+  désactivée ; videz aussi les Options de lancement dans Steam.
 
-  Steam marks each Cloud save it uploads with the systems it may go to, from
-  the game's cloud rules, and EA's rules for Ultima V name Windows alone. On
-  Linux, Steam runs the game as its Windows version, so without a change,
-  saves uploaded from here never reach a Mac. From 1.1.205, Compat. tool also
-  adds macOS to those rules in Steam's own settings. Steam must be closed for
-  that, so the app asks first, closes Steam and opens it again, which also
-  makes Steam see the tool. Saves already uploaded from here are changed
-  slightly, without changing what they hold, so that Steam sends them again
-  marked for a Mac too.
+  Steam marque chaque sauvegarde Cloud qu'il envoie avec les systèmes où elle peut aller,
+  d'après les règles cloud du jeu, et celles d'EA pour Ultima V ne nomment que Windows.
+  Sous Linux, Steam lance le jeu comme sa version Windows, donc sans changement, les
+  sauvegardes envoyées d'ici n'atteignent jamais un Mac. Depuis la 1.1.205, Outil compat.
+  ajoute aussi macOS à ces règles dans les propres réglages de Steam. Steam doit être
+  fermé pour cela, si bien que l'appli demande d'abord, ferme Steam et le rouvre, ce qui
+  fait aussi que Steam voit l'outil. Les sauvegardes déjà envoyées d'ici sont légèrement
+  modifiées, sans changer ce qu'elles contiennent, pour que Steam les renvoie marquées
+  pour un Mac aussi.
 
-  With the tool already on from an earlier version, or if Steam undoes the
-  change, macOS Sync warns and offers Fix Cloud for Mac (see
-  [macOS Sync](#macos-sync)).
+  Avec l'outil déjà activé par une version antérieure, ou si Steam défait le changement,
+  Sync macOS avertit et propose Réparer Cloud Mac (voir [Sync macOS](#sync-macos)).
 
-  On a Steam Deck, Steam's own controller layout for Ultima V is keyboard
-  and mouse, made for the DOS game, and the buttons then do nothing here:
-  press the Steam button, open the controller settings and choose the
-  Gamepad template, once. The game says so the first time Steam starts it
-  on a Deck, until a gamepad has reached it.
+  Sur une Steam Deck, la disposition de contrôleur propre à Steam pour Ultima V est clavier
+  et souris, faite pour le jeu DOS, et les boutons ne font alors rien ici : appuyez sur le
+  bouton Steam, ouvrez les réglages de contrôleur et choisissez le modèle Manette, une fois.
+  Le jeu le dit la première fois que Steam le lance sur une Deck, jusqu'à ce qu'une manette
+  l'ait atteint.
 
-  Steam installed as a Flatpak
-  cannot run the game's Flatpak until it is allowed to, with one line in a
-  terminal, after which Steam needs a restart:
+  Steam installé en Flatpak ne peut pas lancer le Flatpak du jeu tant qu'on ne le lui permet
+  pas, avec une ligne dans un terminal, après quoi Steam demande un redémarrage :
 
       flatpak override --user --talk-name=org.freedesktop.Flatpak com.valvesoftware.Steam
 
-- **macOS**: Steam has no Mac launch for Ultima V, so Play from Steam gives
-  it one. The app must be in Applications and opened from there: it refuses
-  a copy still in Downloads, or a development run. Before it does anything
-  it warns that it closes Steam and changes Steam's own settings for Ultima
-  V, that Steam may undo the change when EA updates the game (the app puts
-  it back), and that turning the option off puts Steam's settings back as
-  they were; nothing happens unless you confirm, and confirming lets it
-  close Steam. Turning it off edits Steam's files too, so if Steam is
-  running the app asks to quit it first. In a game Steam started it can't
-  be turned off (quitting Steam would end the game): quit, and turn it off
-  from outside Steam. Steam then downloads the game if it has not yet, and
-  Play starts this engine. If Play ever says "Invalid
-  platform", Steam has refreshed Ultima V's settings: open the app once
-  with Steam closed (or let it quit Steam) and it puts them back. EA seldom
-  updates Ultima V, so this is rarely needed.
+- **macOS** : Steam n'a aucun lancement Mac pour Ultima V, donc Jouer via Steam lui en donne
+  un. L'appli doit être dans Applications et ouverte de là : elle refuse une copie encore
+  dans Téléchargements, ou un lancement de développement. Avant de rien faire, elle avertit
+  qu'elle ferme Steam et modifie les propres réglages de Steam pour Ultima V, que Steam peut
+  défaire le changement quand EA met le jeu à jour (l'appli le remet), et que désactiver
+  l'option remet les réglages de Steam comme ils étaient ; rien ne se passe sans votre
+  confirmation, et confirmer lui permet de fermer Steam. La désactiver modifie aussi les
+  fichiers de Steam, donc si Steam tourne, l'appli demande de le quitter d'abord. Dans un jeu
+  lancé par Steam, on ne peut pas la désactiver (quitter Steam mettrait fin au jeu) :
+  quittez, et désactivez-la hors de Steam. Steam télécharge alors le jeu s'il ne l'a pas
+  encore, et Jouer lance ce moteur. Si Jouer dit un jour « Invalid platform », Steam a
+  actualisé les réglages d'Ultima V : ouvrez l'appli une fois avec Steam fermé (ou laissez-la
+  quitter Steam) et elle les remet. EA met rarement Ultima V à jour, donc c'est rarement
+  nécessaire.
 
-Steam names the game "Ultima V" wherever the app cannot rename it, which is
-the Windows launch line. The app says which edition it is itself:
-the window title shows **Ultima V Enhanced Edition** and its version, and
-Settings ends with the same, greyed, a line each. The Linux
-compatibility tool is named Ultima V Enhanced Edition in Steam, and so is the
-Mac launch entry made from now on (one made before keeps its old name, Ultima V
-SP, as rewriting it would mean quitting Steam). On a Mac, Play starts a small
-launcher app in the game's folder (`Ultima V SP.app`, its file name kept so an
-earlier setup is found again), which carries the app's own icon, so the Dock
-shows Ultima V's while Steam plays it. Saves and the app's own folders keep
-their names (`ultima5-sp`).
+Steam nomme le jeu « Ultima V » partout où l'appli ne peut pas le renommer, c'est-à-dire la
+ligne de lancement Windows. L'appli dit elle-même de quelle édition il s'agit : le titre de la
+fenêtre montre **Ultima V Enhanced Edition** et sa version, et Réglages se termine par la
+même chose, grisée, une ligne chacune. L'outil de compatibilité Linux s'appelle Ultima V
+Enhanced Edition dans Steam, et l'entrée de lancement Mac faite désormais aussi (celle faite
+avant garde son ancien nom, Ultima V SP, car la réécrire obligerait à quitter Steam). Sur un
+Mac, Jouer lance une petite appli de lancement dans le dossier du jeu (`Ultima V SP.app`, son nom
+de fichier gardé pour qu'une installation antérieure soit retrouvée), qui porte l'icône propre
+de l'appli, si bien que le Dock montre celle d'Ultima V pendant que Steam y joue. Les sauvegardes
+et les dossiers propres de l'appli gardent leurs noms (`ultima5-sp`).
 
-**Checking the launch line.** Where Play uses a pasted line (Windows), the
-menu reads back what Steam has saved for Ultima V
-(it only ever reads that file) and, in the option's note, says one of: found and right; missing;
-out of date (it starts an engine somewhere else, such as an older AppImage
-name or a moved app); pasted twice; or not seen yet. Steam writes the line
-when it closes, so one pasted moments ago may not be there yet, and the menu
-says "not seen yet" rather than "wrong". Each comes with what to do, and
-Copy launch line. In a game Steam started, the line is known to work.
+**Vérifier la ligne de lancement.** Là où Jouer utilise une ligne collée (Windows), le menu relit
+ce que Steam a enregistré pour Ultima V (il ne fait jamais que lire ce fichier) et, dans la note
+de l'option, dit l'une de ces choses : trouvée et correcte ; absente ; périmée (elle lance un
+moteur ailleurs, comme un ancien nom d'AppImage ou une appli déplacée) ; collée deux fois ; ou pas
+encore vue. Steam écrit la ligne à sa fermeture, si bien qu'une ligne collée il y a un instant
+peut ne pas y être encore, et le menu dit « pas encore vue » plutôt que « fausse ». Chacune vient
+avec ce qu'il faut faire, et Copier la ligne. Dans un jeu lancé par Steam, la ligne est connue pour
+fonctionner.
 
-**Cloud saves.** It comes on by itself at the title the first time Steam
-starts the game for a Steam account, on a computer first set up for Steam with 1.1.203 or
-later: this computer's saves are copied into Steam's folder, and a box says
-so. Where a character was played both here and in Steam apart, the box
-offers it instead: Turn on keeps the newer save of each as the last save and
-the other as an earlier save, so nothing is lost; Leave off copies nothing.
-Turned off, here or in the menu, it stays off. A computer set up before
-then keeps Cloud saves as it was. The option can be switched only in a game Steam
-started (Steam's folder is known only then), with Ultima V's folder present and
-the Steam account known; on a Mac it is turned on only with Play from
-Steam on, but can always be turned off. Turning it
-on copies this computer's saves into Steam's folder
-(`ultima5-sp/<your Steam account id>/` inside the game's folder, each save a
-subfolder holding one `SAVED.GAM`), and saves made in a Steam launch then stay
-with Steam, which syncs them with Steam Cloud. Turning it off copies them
-back. If a character was played here and in Steam apart, the app shows both
-versions and asks which to keep; Cancel leaves everything as it was, and
-if any copy fails the option stays as it was. The option is kept per Steam
-account; the other options are kept per machine. Export and Import carry a
-game between Steam and other launches while the option is on. If a game
-Steam started can't tell which account is playing while Cloud saves is on
-for one, or Steam's folder can't be read or written, the app uses this
-computer's saves for that launch and says so (the menu shows Cloud saves
-as Unknown where the account isn't known). Turning a Play option off while
-Cloud saves is on asks first: saves made from Steam stay with Steam until
-Cloud saves is turned off from a game Steam started.
+**Sauvegardes Cloud.** Elles s'activent toutes seules au titre la première fois que Steam lance le
+jeu pour un compte Steam, sur un ordinateur d'abord configuré pour Steam avec la 1.1.203 ou plus
+récente : les sauvegardes de cet ordinateur sont copiées dans le dossier de Steam, et une boîte le
+dit. Là où un personnage a été joué à la fois ici et dans Steam séparément, la boîte propose à la
+place : Activer garde la plus récente sauvegarde de chacun comme dernière sauvegarde et l'autre
+comme sauvegarde antérieure, si bien que rien n'est perdu ; Laisser désactivé ne copie rien.
+Désactivées, ici ou dans le menu, elles le restent. Un ordinateur configuré avant cela garde les
+sauvegardes Cloud comme elles étaient. L'option ne peut être basculée que dans un jeu lancé par
+Steam (le dossier de Steam n'est connu qu'alors), avec le dossier d'Ultima V présent et le compte
+Steam connu ; sur un Mac, elle ne s'active qu'avec Jouer via Steam activé, mais peut toujours être
+désactivée. L'activer copie les sauvegardes de cet ordinateur dans le dossier de Steam
+(`ultima5-sp/<votre identifiant de compte Steam>/` dans le dossier du jeu, chaque sauvegarde un
+sous-dossier contenant un `SAVED.GAM`), et les sauvegardes faites dans un lancement Steam restent
+alors avec Steam, qui les synchronise avec Steam Cloud. La désactiver les recopie. Si un personnage
+a été joué ici et dans Steam séparément, l'appli montre les deux versions et demande laquelle
+garder ; Annuler laisse tout comme c'était, et si une copie échoue l'option reste comme elle était.
+L'option est conservée par compte Steam ; les autres options le sont par machine. Exporter et
+Importer font passer une partie entre Steam et les autres lancements tant que l'option est
+activée. Si un jeu lancé par Steam ne peut pas dire quel compte joue alors que les sauvegardes
+Cloud sont activées pour l'un d'eux, ou que le dossier de Steam ne peut pas être lu ou écrit,
+l'appli utilise les sauvegardes de cet ordinateur pour ce lancement et le dit (le menu montre
+Cloud Steam comme Inconnu là où le compte n'est pas connu). Désactiver une option Jouer alors que
+les sauvegardes Cloud sont activées demande d'abord : les sauvegardes faites depuis Steam restent
+avec Steam jusqu'à ce que les sauvegardes Cloud soient désactivées depuis un jeu lancé par Steam.
 
-Testers: the menu ends with **Copy report**, a plain-text report of what was
-found (system, build, Steam, the game, the launch line, the options) to
-paste into an issue, and **Report an issue**, which opens
-[the issues page](https://github.com/synthwave-pixel/ultima5/issues) in your
-browser.
+Pour les testeurs : le menu se termine par **Copier rapport**, un rapport en texte brut de ce qui a
+été trouvé (système, version, Steam, le jeu, la ligne de lancement, les options) à coller dans un
+ticket, et **Signaler un bug**, qui ouvre [la page des tickets](https://github.com/synthwave-pixel/ultima5/issues)
+dans votre navigateur.
 
-The game is played from its folder in Steam, wherever its library is: a
-second drive or an external disk (an SD card too, with the AppImage; the
-Flatpak does not reach SD-card libraries yet,
-[#16](https://github.com/synthwave-pixel/ultima5/issues/16)). Only one copy
-runs at a time, so starting one while another is open says which is open and
-quits. A Steam launch never restarts itself into an update: the Windows
-installer's copy and the AppImage download it in the background and install
-it when the game quits; the Flatpak installs it through Flatpak's update
-service, and you start the new version from Steam again; the other builds
-say a newer release is out.
+Le jeu se joue depuis son dossier dans Steam, où que soit sa bibliothèque : un second disque ou un
+disque externe (une carte SD aussi, avec l'AppImage ; le Flatpak n'atteint pas encore les
+bibliothèques sur carte SD, [#16](https://github.com/synthwave-pixel/ultima5/issues/16)). Une seule
+copie tourne à la fois, donc en lancer une quand une autre est ouverte dit laquelle est ouverte et
+quitte. Un lancement Steam ne se relance jamais de lui-même dans une mise à jour : l'installeur
+Windows et l'AppImage la téléchargent en arrière-plan et l'installent quand le jeu quitte ; le
+Flatpak l'installe par le service de mise à jour de Flatpak, et vous lancez la nouvelle version
+depuis Steam de nouveau ; les autres versions disent qu'une version plus récente est sortie.
 
-### The AppImage, for Steam on Linux and the Deck
+### L'AppImage, pour Steam sur Linux et la Deck
 
-For Steam on a Steam Deck or any Linux, use the AppImage. It updates itself
-quietly, it reaches libraries on an SD card, and the compatibility tool
-points straight at its file, which keeps one name and place across updates. The Flatpak stays the easy store install for those who
-prefer it. Against the AppImage: you download it in Desktop Mode, mark it
-executable and add it to the application menu by hand.
+Pour Steam sur une Steam Deck ou n'importe quel Linux, utilisez l'AppImage. Elle se met à jour
+discrètement, elle atteint les bibliothèques sur carte SD, et l'outil de compatibilité pointe
+directement sur son fichier, qui garde un seul nom et un seul emplacement d'une mise à jour à
+l'autre. Le Flatpak reste l'installation facile par la logithèque pour ceux qui la préfèrent.
+Contre l'AppImage : vous la téléchargez en mode Bureau, la rendez exécutable et l'ajoutez à la
+main au menu des applications.
 
-Download
+Téléchargez
 [`ultima5-sp-x86_64.AppImage`](https://github.com/synthwave-pixel/ultima5/releases/latest/download/ultima5-sp-x86_64.AppImage)
-(this link always gives the newest), save it somewhere permanent, such as
-`~/Applications`, and make it executable (right-click → Properties →
-Permissions → Is executable, or `chmod +x`). Run it, open Steam (beta) on
-the title screen and turn on Play from Steam → Compat. tool. Move the file
-afterwards and start it once from its new place: each start points the tool
-at the file that was started.
+(ce lien donne toujours la plus récente), enregistrez-la quelque part de permanent, comme
+`~/Applications`, et rendez-la exécutable (clic droit → Propriétés → Permissions → Est exécutable,
+ou `chmod +x`). Lancez-la, ouvrez Steam (beta) sur l'écran-titre et activez Jouer via Steam →
+Outil compat. Déplacez le fichier ensuite et lancez-le une fois depuis son nouvel emplacement :
+chaque démarrage pointe l'outil sur le fichier qui a été lancé.
 
-The file has no version in its name, so an update replaces it in place and
-its path never changes. If you already use the AppImage under its old,
-versioned name, your next update brings the new name by itself (the old file
-is removed); after that every update overwrites it in place, and the
-compatibility tool follows it.
+Le fichier n'a pas de version dans son nom, si bien qu'une mise à jour le remplace sur place et que
+son chemin ne change jamais. Si vous utilisez déjà l'AppImage sous son ancien nom versionné, votre
+prochaine mise à jour apporte d'elle-même le nouveau nom (l'ancien fichier est supprimé) ; après
+cela, chaque mise à jour l'écrase sur place, et l'outil de compatibilité le suit.
