@@ -874,6 +874,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       IMPO: 'imposition',
     },
   },
+  '0:30': {
+    s: {
+      1: 'un mendiant pauvre et démuni.\n\n{8c}{91}{94}',
+      4: 'À bientôt, mon bon monsieur !',
+      7: "Salutations, {81}, vous pouvez sûrement épargner quelques couronnes d'or pour un ami dans le besoin ?",
+      8: 'Mais, {81}, comment vais-je manger...',
+      10: '{85}003Merci, mon bon monsieur !"\n\n{83}"Ah, et au fait..."\n\n{83}"J\'ai vu un truc que vous voudrez peut-être savoir depuis notre dernière rencontre..."\n\n{83}{92}',
+      11: 'Voulez-vous le savoir ?',
+      12: "D'accord.",
+      14: "Eh bien, j'ai remarqué que Shenstone l'armurier rôde en ville vers midi !\"\n\n{8f}{93}",
+      15: "Sûrement, {81}, cette nouvelle vaut un peu d'or, n'est-ce pas ?",
+      16: 'Radin !',
+      18: "{85}003Dieu vous bénisse, votre bonté n'a d'égale que votre vertu !",
+      19: 'Ayez pitié, ayez pitié de moi, je ne suis qu\'un pauvre mendiant démuni !"\n\n{83}"Vous pouvez sûrement épargner quelques couronnes d\'or ?',
+      20: 'Radin !',
+      22: '{85}003Dieu vous bénisse !"\n\n{8c}{95}{88}"\n\n{8c}{95}{82}',
+      23: 'Vous verrez que je suis un bon investissement ! Plus tard, je vous le prouverai !"\n{82}',
+    },
+    k: {
+      BEG: 'mendiant',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
