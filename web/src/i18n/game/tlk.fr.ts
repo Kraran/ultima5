@@ -1441,6 +1441,16 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       MUD: 'boue',
     },
   },
+  '1:10': {
+    s: {
+      1: 'un jeune mage solennel.\n\n{91}',
+      5: 'Salutations, je suis Sutek."\n\n{88}"\n\n{8c}{92}{82}',
+      6: "Êtes-vous l'Avatar de la légende ?",
+      7: 'Oh."\n{82}',
+      9: 'J\'ai scruté la nature des trois Shards !"\n\n{8f}"J\'ai appris qu\'ils furent formés au temps du premier Seigneur Noir."\n\n{8f}"Quand la Gem of Immortality de Mondain fut détruite, ses éclats recelaient encore un mal indicible !"\n\n{8f}"Ils gisaient, purulents, au fond de la terre, mais maintenant leur pouvoir malveillant a été lâché sur le monde."\n\n{8f}"Les Shards et les Shadowlords peuvent et doivent être détruits !"\n\n{8f}"Il faut tirer les Shards de leurs lieux de repos dans l\'immense Underworld, et les jeter dans les Flammes Éternelles de la Vérité, de l\'Amour et du Courage..."\n\n{8f}"Alors que chaque Shadowlord se tient tout près de la flamme du Principe qu\'il combat."\n\n{8f}"Prenez à présent ce savoir et usez-en bien !"\n{82}',
+    },
+    k: {},
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
