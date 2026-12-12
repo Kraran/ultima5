@@ -370,6 +370,32 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SHAD: 'shadowlords',
     },
   },
+  '2:5': {
+    s: {
+      1: 'une fillette ébouriffée.',
+      3: "J'aide ma grand-mère à préparer les repas !",
+      4: 'À plus !',
+      6: "Elle s'appelle Margaret, et son bouillon est le meilleur.",
+      10: "C'est dur, car on nourrit beaucoup de bouches affamées.",
+      16: "Ces gardes mangent comme des puits sans fond... Mais aucun n'est aussi terrible que Lord Stuart the Hungry !",
+      20: "Il va de ville en château, et mange, mange, jusqu'à ce qu'on le jette dehors !\"\n\n{8f}\"On dit qu'il travaille à un sort magique pour créer de la nourriture !",
+      28: "Il n'est pas encore au point, paraît-il. Il n'en crée qu'une petite quantité, bien trop peu pour lui !",
+    },
+    k: {
+      GRAN: 'grand-mère',
+      PREP: 'préparer',
+      MEAL: 'repas',
+      FEED: 'nourrit',
+      HUNG: 'affamées',
+      MOUT: 'bouches',
+      LORD: 'lord',
+      STU: 'stuart',
+      MAGI: 'magique',
+      SPEL: 'sort',
+      CREA: 'créer',
+      FOOD: 'nourriture',
+    },
+  },
   '2:6': {
     s: {
       1: 'une âme négligée et pitoyable au regard lointain.\n\n{91}',
