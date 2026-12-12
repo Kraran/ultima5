@@ -1479,6 +1479,32 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SHAR: 'shard',
     },
   },
+  '1:12': {
+    s: {
+      1: 'un rat géant !\n\n"Couic..."\n\n{83}{88}"\n\n"Couic..."\n\n{83}"Que voulez-vous ?"\n\n{ff}',
+      3: "J'étais jadis un grand alchimiste !",
+      4: 'Couic !',
+      6: 'Couic..."\n\n{83}"C\'était avant mon accident !',
+      8: 'Couic..."\n\n{83}"Je travaillais à un sort appelé :\n{8e}VAS REL XEN BET{8e}\nÇa a un peu dégénéré.',
+      14: 'Ce devait être un enchantement pour changer les ennemis en rats.',
+      16: 'Couic..."\n\n{83}"Lors d\'une première expérience, je fus transformé en rat !"\n\n{83}"J\'en ai depuis perfectionné une version moindre.',
+      22: 'Je l\'appelle{8e} REL XEN BET{8e}. Il est du Sixième Cercle, et changera un être en rat pour un temps raisonnable !"\n\n{8f}{91}',
+      23: 'Voulez-vous la formule ?',
+      24: "D'accord.",
+      26: 'Il faut mêler une part de soie d\'araignée à une pincée de cendre sulfureuse..."\n\n{8f}"...avec une racine de mandragore écrasée et des spores raclées d\'un chapeau de belladone.',
+    },
+    k: {
+      ALCH: 'alchimiste',
+      ACCI: 'accident',
+      SPEL: 'sort',
+      HAND: 'dégénéré',
+      VAS: 'vas',
+      RAT: 'rats',
+      LESS: 'moindre',
+      VERS: 'version',
+      PERF: 'perfectionné',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
