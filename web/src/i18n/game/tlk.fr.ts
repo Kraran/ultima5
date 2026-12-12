@@ -1206,6 +1206,31 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SIND: '',
     },
   },
+  '0:39': {
+    s: {
+      1: 'un barde faible et maladif.',
+      2: 'Bonjour..."\n\n{83}"{81}.',
+      3: 'Je..."\n\n{83}"suis ici pour me rétablir.',
+      4: 'Adieu !',
+      6: 'Pour..."\n\n{83}"laisser mes blessures guérir !',
+      10: 'J\'ai été..."\n\n{83}"frappé par une flèche magique d\'un Shadowlord !',
+      14: 'Je crains..."\n\n{83}"de mourir !',
+      16: '{83}Ne pas savoir est le pire, pourtant.',
+      18: '{83}Oui, je connais le Mantra of Spirituality."\n\n{8f}{91}',
+      19: "Si je vous le donne, l'emploierez-vous pour aider à débarrasser le pays des vils Shadowlords ?",
+      20: 'Alors je ne vous le donnerai pas !',
+      22: 'Usez-en vite, car souvenez-vous que Blackthorn lui aussi cherche le Mantra...."\n\n{8f}"Il l\'emploiera pour détruire les shrines et ôter leur pouvoir au monde !"\n\n{8f}"Le Mantra of Spirituality est{8e} OM{8e} ! Gardez-le bien !"\n\n{8f}"Je n\'avais pas encore appris où se trouve le shrine, mais j\'allais voir Lady Janell au Lycaeum. Elle le sait peut-être."\n{82}',
+    },
+    k: {
+      CONV: 'rétablir',
+      WOUN: 'blessures',
+      HEAL: 'guérir',
+      SHAD: 'shadowlord',
+      ARRO: 'flèche',
+      DIE: 'mourir',
+      SHRI: 'shrine',
+    },
+  },
   '1:1': {
     s: {
       1: 'une jeune fille hâlée.',
