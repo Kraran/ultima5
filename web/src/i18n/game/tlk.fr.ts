@@ -1178,6 +1178,32 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       GREY: 'greymarch',
     },
   },
+  '1:1': {
+    s: {
+      1: 'une jeune fille hâlée.',
+      3: "J'habite ici et j'aide grand-père avec le phare.",
+      4: 'Bonne nuit à vous !',
+      6: 'Il est vieux, mais très sage.',
+      8: 'Nous gardons le phare allumé dans les tempêtes et les ténèbres pour guider les navires à bon port.',
+      12: 'Beaucoup périraient si ce phare ne brillait plus.',
+      14: 'Le port de Britanny.',
+      16: "Au nord et à l'est d'ici, vous trouverez sa jetée.",
+      18: 'Il fut jadis un grand marin !',
+      20: 'Il a voyagé à travers toute la Great Sea.',
+      22: 'Vous devriez lui parler de ses voyages !',
+    },
+    k: {
+      GRAN: 'grand-père',
+      LIGH: 'phare',
+      STOR: 'tempêtes',
+      DARK: 'ténèbres',
+      PORT: 'port',
+      BRIT: 'britanny',
+      WISE: 'sage',
+      MARI: 'marin',
+      SEA: 'great sea',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
