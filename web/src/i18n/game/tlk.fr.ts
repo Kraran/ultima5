@@ -1529,6 +1529,27 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       TELL: 'dire',
     },
   },
+  '1:14': {
+    s: {
+      1: 'un gentilhomme érudit.',
+      3: 'Je suis le Compositeur de la Cour.',
+      4: 'Salut.',
+      8: 'Je voyage à travers Britannia pour enseigner mon art."\n\n{91}',
+      9: 'Souhaitez-vous apprendre le clavecin ?',
+      10: 'Hélas.',
+      13: "Ouvrez le Book of Lore à la section Musique et étudiez la partition du morceau 'Stones'.\"\n\n{8f}{94}",
+      14: "Les notes sont comme une série de marques carrées sur une portée de quatre lignes. Leur position, sur une ligne ou entre deux lignes, marque leur hauteur.\"\n\n{8f}\"Une lettre C marque la deuxième ligne de la portée comme la hauteur 'C'. Les 3 premières notes sont 'ABC'.\"\n\n{8f}Quelles sont les 3 suivantes ?",
+      15: 'Non, essayez encore."\n\n{8f}{94}',
+      17: 'Bien !"\n\n{95}',
+      18: 'Beaucoup de claviers sont marqués de chiffres, de sorte que ABC serait 678. Quelles seraient les 3 suivantes ?',
+      19: 'Non, essayez encore."\n\n{8f}{95}',
+      21: 'Bien ! Ainsi la première phrase va 678 987 8767653 ! À présent, il vous faut vous exercer !"\n{82}',
+    },
+    k: {
+      COUR: 'cour',
+      COMP: 'compositeur',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
