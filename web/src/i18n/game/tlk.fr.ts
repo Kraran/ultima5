@@ -379,4 +379,18 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
     },
     k: {},
   },
+  '2:11': {
+    s: {
+      1: 'un barbare aux muscles puissants.\n\n{91}',
+      4: 'Prenez garde.',
+      5: 'Ah, loué soit Brohm ! Une âme pour partager ma cellule !"\n\n{83}"Avec moi pour une évasion ?',
+      6: 'Imbécile !"\n{82}',
+      9: "Si j'vous aide, m'emmènerez-vous avec vous ?",
+      10: 'Hmmm."\n{82}',
+      13: 'J\'me suis évadé maintes fois, et rattrapé autant. Je connais ce château comme le dos de mes mains !"\n\n{8f}{94}',
+      14: 'En pleine nuit, faut sortir par une porte secrète qu\'est ici derrière moi."\n\n{8f}"Grimper sur le toit et descendre en douce par l\'échelle du nord."\n\n{8f}"Dans la chambre de Blackthorn, passer par une porte secrète, descendre l\'échelle de l\'autre côté."\n\n{8f}"Par la porte secrète au nord, encore une échelle, et sortir par les grilles de derrière !"\n\n{8f}"Attendre là jusqu\'au matin que le pont-levis soit baissé, et fuir pour sauver nos vies !"\n\n{8f}"Vous avez tout retenu ?',
+      17: 'Prenez les clés que j\'ai cachées dans le brasero et filons !"\n\n{84}',
+    },
+    k: {},
+  },
 };
