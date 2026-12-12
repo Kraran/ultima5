@@ -75,7 +75,7 @@ module.exports = brandOf({
   /** The app id on every system: the Mac bundle, the Windows installer, the Flatpak. */
   appId: 'com.synthwavepixel.ultima5',
   /** The GitHub repository the releases (and updates) and issues are on, as the page's REPO. */
-  repo: 'synthwave-pixel/ultima5',
+  repo: 'Kraran/ultima5',
   /** The global a running game sets on the page (web/src/main.ts), which the smoke test waits for. */
   global: 'u5',
   /** The Flatpak's description, a paragraph each, as Discover and GNOME Software show it. */

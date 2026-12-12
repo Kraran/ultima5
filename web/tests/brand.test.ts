@@ -33,8 +33,8 @@ describe('the identifiers (brand.ts)', () => {
   });
   it('name the export and the repository as before', () => {
     expect(exportName(new Date(2026, 8, 26, 14, 35), 'Shalom')).toBe('ultima5-Shalom-20260926-1435.json');
-    expect(REPO).toBe('synthwave-pixel/ultima5');
-    expect(RELEASES).toBe('https://github.com/synthwave-pixel/ultima5/releases/latest');
-    expect(ISSUES).toBe('https://github.com/synthwave-pixel/ultima5/issues');
+    expect(REPO).toBe('Kraran/ultima5');
+    expect(RELEASES).toBe('https://github.com/Kraran/ultima5/releases/latest');
+    expect(ISSUES).toBe('https://github.com/Kraran/ultima5/issues');
   });
 });

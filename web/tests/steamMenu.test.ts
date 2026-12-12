@@ -596,7 +596,7 @@ describe('the Steam (beta) menu', () => {
     g.hooks.steam = f.hook;
     const { said } = await drive(g, p, ['Copy report', 'Report an issue']);
     expect(f.calls).toEqual(['copyReport', `open ${ISSUES}`]);
-    expect(ISSUES).toBe('https://github.com/synthwave-pixel/ultima5/issues');
+    expect(ISSUES).toBe('https://github.com/Kraran/ultima5/issues');
     expect(said).toContain(sq('Copied.'));
   });
 

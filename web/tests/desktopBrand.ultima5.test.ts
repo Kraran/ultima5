@@ -22,7 +22,7 @@ describe("Ultima V's desktop brand", () => {
       name: 'Ultima V',
       title: 'Ultima V: Warriors of Destiny',
       appId: 'com.synthwavepixel.ultima5',
-      repo: 'synthwave-pixel/ultima5',
+      repo: 'Kraran/ultima5',
       global: 'u5',
       edition: 'Ultima V Enhanced Edition',
       summary: 'A new engine for Ultima V: Warriors of Destiny',
@@ -30,9 +30,9 @@ describe("Ultima V's desktop brand", () => {
       appImage: 'ultima5-sp',
       portableData: 'Ultima V Data',
       launcherId: 'com.synthwavepixel.ultima5.steam',
-      owner: 'synthwave-pixel',
+      owner: 'Kraran',
       repoName: 'ultima5',
-      site: 'https://synthwave-pixel.github.io/ultima5/',
+      site: 'https://Kraran.github.io/ultima5/',
     });
     expect(brand.steam).toEqual({
       appId: '3067520',
@@ -71,7 +71,7 @@ describe("Ultima V's desktop brand", () => {
     expect(c.nsis.artifactName).toBe('Ultima-V-${version}-${os}-${arch}-setup.${ext}');
     expect(c.portable).toEqual({ artifactName: 'Ultima-V-${version}-${os}-${arch}-portable.${ext}' });
     expect(c.appImage).toEqual({ artifactName: 'ultima5-sp-${arch}.${ext}' });
-    expect(c.publish).toEqual([{ provider: 'github', owner: 'synthwave-pixel', repo: 'ultima5', releaseType: 'release' }]);
+    expect(c.publish).toEqual([{ provider: 'github', owner: 'Kraran', repo: 'ultima5', releaseType: 'release' }]);
     expect(c.linux.desktop).toEqual({ entry: { Name: 'Ultima V', Comment: 'Ultima V: Warriors of Destiny' } });
     expect(c.flatpak.files).toEqual([
       ['build-meta/com.synthwavepixel.ultima5.metainfo.xml', '/share/metainfo/com.synthwavepixel.ultima5.metainfo.xml'],
@@ -95,15 +95,15 @@ describe("Ultima V's desktop brand", () => {
       "<p>A new engine for the 1988 role-playing game Ultima V: Warriors of Destiny. It plays your own copy of the MS-DOS game, which it does not include: point it at a GOG installation, the game's folder or a .zip of its files.</p>",
     );
     expect(xml).toContain('<launchable type="desktop-id">com.synthwavepixel.ultima5.desktop</launchable>');
-    expect(xml).toContain('<url type="homepage">https://synthwave-pixel.github.io/ultima5/</url>');
-    expect(xml).toContain('<url type="bugtracker">https://github.com/synthwave-pixel/ultima5/issues</url>');
-    expect(xml).toContain('<url type="vcs-browser">https://github.com/synthwave-pixel/ultima5</url>');
-    expect(xml).toContain('<image>https://raw.githubusercontent.com/synthwave-pixel/ultima5/main/promo/features.jpg</image>');
-    expect(xml).toContain('<url type="details">https://github.com/synthwave-pixel/ultima5/releases/tag/v1.1.241</url>');
+    expect(xml).toContain('<url type="homepage">https://Kraran.github.io/ultima5/</url>');
+    expect(xml).toContain('<url type="bugtracker">https://github.com/Kraran/ultima5/issues</url>');
+    expect(xml).toContain('<url type="vcs-browser">https://github.com/Kraran/ultima5</url>');
+    expect(xml).toContain('<image>https://raw.githubusercontent.com/Kraran/ultima5/main/promo/features.jpg</image>');
+    expect(xml).toContain('<url type="details">https://github.com/Kraran/ultima5/releases/tag/v1.1.241</url>');
   });
 
   it("writes the Flatpak repository's files as before", () => {
-    const site = 'https://synthwave-pixel.github.io/ultima5';
+    const site = 'https://Kraran.github.io/ultima5';
     const files = flatpakRepoFiles({ site, id: 'com.synthwavepixel.ultima5', branch: 'master', key: 'KEY' });
     expect(files.title).toBe('Ultima V');
     expect(files.repo).toEqual({

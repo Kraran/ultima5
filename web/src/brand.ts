@@ -26,7 +26,7 @@ export const STORE = {
 };
 
 /** The GitHub repository the releases and issues are on. */
-export const REPO = 'synthwave-pixel/ultima5';
+export const REPO = 'Kraran/ultima5';
 
 /** A storage key of this game's: `${GAME_ID}.${rest}`. */
 export const storageKey = (rest: string): string => `${GAME_ID}.${rest}`;
