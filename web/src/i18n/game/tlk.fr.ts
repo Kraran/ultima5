@@ -3632,4 +3632,27 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SHAD: 'shadowlords',
     },
   },
+  '3:23': {
+    s: {
+      1: 'un homme grand et cynique.',
+      3: "Je suis le maître d'armes.",
+      4: 'Au revoir !',
+      8: "Je suis le meilleur ! Enfant, j'ai appris l'escrime auprès de mon père, qui fut précepteur du roi d'une terre lointaine.",
+      12: "J'y ai vécu mon enfance, et suis venu à Britannia sur un tapis magique !",
+      16: 'Ah, une histoire intéressante. Malheureusement, je l\'ai vendu peu après mon arrivée à Britannia."\n\n{8f}"Je ne savais pas qu\'ils étaient si rares ici, sinon je ne l\'aurais pas vendu."\n\n{8f}{91}',
+      17: 'Monsieur, cherchez-vous à découvrir le sort de Lord British ?',
+      18: 'Oh.',
+      20: '{92}',
+      21: 'Peut-être alors mon tapis magique serait-il de quelque utilité ?',
+      22: 'Je l\'ai vendu à un mage nommé Bandaii. Il vivait en un village nommé Paws."\n\n{8f}"Drôle de type, il cherchait un cheval parlant !"\n\n{8f}"Si vous pouvez le trouver, il consentirait peut-être à vous vendre mon tapis !',
+    },
+    k: {
+      FENC: 'escrime',
+      MAST: 'maître',
+      LAND: 'terre',
+      DIST: 'lointaine',
+      MAGI: 'magique',
+      CARP: 'tapis',
+    },
+  },
 };
