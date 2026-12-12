@@ -365,4 +365,18 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       DRUD: '',
     },
   },
+  '2:10': {
+    s: {
+      1: 'le Seigneur Noir en personne !\n\n{83}{8c}{91}{95}',
+      5: 'Salutations, {81}, quel plaisir inattendu !"\n\n{83}"Comptez-vous demeurer longtemps parmi nous ?',
+      6: 'Permettez que je diffère !"\n\n{83}"Comme il est aimable à vous de vous livrer à moi !"\n\n{83}"Préparez-vous à rencontrer votre destin !{8b}"\n{82}',
+      9: "Vous êtes-vous joint à nous dans l'Oppression ?",
+      10: 'Comme il est prévenant à vous de vous livrer..."\n\n{83}"Gardes ! Saisissez cet infidèle !{8b}"\n{82}',
+      13: 'Alors, assurément, vous connaissez notre mot de passe...."\n\n{83}"Quel est-il ?',
+      14: 'Non, je crains que ce ne soit pas cela..."\n\n{83}"Gardes ! Saisissez cet infidèle !{8b}"\n{82}',
+      16: 'Fort bien ! Avec vous à nos côtés, nous serons invincibles !"\n\n{83}"Je vous en prie, parcourez à votre guise mon château et ses terres !"\n{82}',
+      17: 'Qui ose approcher le puissant Blackthorn ?"\n\n{88}"\n\n{8c}{91}{83}"Je ne crois pas, essayons de nouveau !"\n\n{83}{95}',
+    },
+    k: {},
+  },
 };
