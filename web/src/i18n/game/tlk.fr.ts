@@ -1051,6 +1051,31 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       JOIN: 'rejoindre',
     },
   },
+  '0:36': {
+    s: {
+      1: 'un guerrier cruellement battu.',
+      3: "Je cherchais jadis l'aventure dans les grands espaces !",
+      4: 'Bonne chance !',
+      10: 'Je suis assis dans cette cellule depuis un bon moment, sans nouvelles de mon fils.',
+      12: "Je crains que Froed n'ait été tué par les gardes perfides qui m'ont jeté ici !",
+      13: "Mon fils ! L'avez-vous vu ?",
+      14: 'Alors pourquoi me narguer ?',
+      17: 'Et il va bien ?',
+      18: 'Non, non, ce n\'est pas possible !"\n{82}',
+      21: "Où l'avez-vous vu ?",
+      22: 'Hmmm...',
+      24: 'Aha, il doit s\'être caché dans les bois !"\n\n{83}{94}',
+      25: "Vous me laisserez sûrement vous rendre la pareille d'une façon ou d'une autre ?",
+      26: 'Hmmm....',
+      28: 'Je n\'ai rien de matériel, mais je vous dirai ce que je sais !"\n\n{8f}"Quand Lord British est parti pour l\'Underworld, il a laissé son Sceptre."\n\n{8f}"On m\'a dit que le Sceptre avait de grands pouvoirs contre les forces du mal !"\n\n{8f}"Cherchez Sir Simon dans un donjon perché sur les hautes montagnes d\'une île à l\'ouest de Spiritwood.',
+    },
+    k: {
+      FROE: '',
+      RANG: 'espaces',
+      ADVE: 'aventure',
+      SON: 'fils',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
