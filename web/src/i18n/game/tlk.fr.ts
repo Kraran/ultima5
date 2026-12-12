@@ -840,4 +840,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       POWE: 'puissance',
     },
   },
+  '2:27': {
+    s: {
+      1: 'un jeune garçon aux yeux ronds\n\n{8c}{ff}{91}',
+      3: 'Je suis apprenti chez Maître Hawkins !',
+      4: 'Revenez nous voir de temps à autre !',
+      6: 'Hawkins, maître charpentier naval de la troisième génération !',
+      12: 'Son grand-père a dessiné le HMS Cape, le navire le plus rapide qui ait jamais navigué ! Maintenant Maître Hawkins et ses gens pratiquent le métier familial.',
+      18: 'La construction navale !',
+      22: 'Maître Hawkins a égaré ses plans depuis longtemps, et rien n\'a été aussi rapide depuis. Pourtant, nous essayons bien des idées neuves !"\n\n{8f}{ff}',
+      24: 'Demandez à Sir Adam !',
+      25: 'Dites, vous semblez fort voyagé. Quelles nouvelles du monde apportez-vous ?',
+      26: "Ah, ce sont les mêmes nouvelles que tout le monde. On nous apprend à l'école que tout est pour le bien commun. Je suppose qu'il faut croire ce qu'on nous enseigne.\"\n\n{8f}{88}\"\n\n{ff}",
+    },
+    k: {
+      HAWK: 'hawkins',
+      SHIP: 'naval',
+      MAST: 'maître',
+      APPR: 'apprenti',
+      TRAD: 'métier',
+      SERV: 'gens',
+      FAMI: 'familial',
+      IDEA: 'idées',
+    },
+  },
 };
