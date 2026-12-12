@@ -1505,6 +1505,30 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       PERF: 'perfectionné',
     },
   },
+  '1:13': {
+    s: {
+      1: 'un cheval étrangement familier.\n\n{8c}{94}{91}',
+      3: 'Eh bien..."\n\n{83}"Je mange du foin.',
+      4: 'Revenez me voir. Vraiment !',
+      8: 'Ouais."\n\n{83}"Oh, je suis aussi ici pour vous demander quelque chose.',
+      14: 'Ouais..."\n\n{8f}"La réponse..."\n\n{8f}"C\'était..."\n\n{8f}"{8e}INFINITY{8e} !',
+      15: 'Hé..."\n\n{83}"Vous me semblez familier, nous sommes-nous déjà rencontrés ?',
+      19: 'Oh..."\n\n{88}"\n\n{ff}',
+      20: 'Je le pensais bien..."\n\n{88}"\n\n{ff}',
+      21: 'Bonjour, {81}..."\n\n{8f}"Vous savez quoi ?',
+      22: 'Il y a bien longtemps..."\n\n{8f}"Très, très longtemps..."\n\n{8f}"J\'ai oublié de vous dire quelque chose !',
+      23: 'Lord British voulait que je vous demande si ce jeu vous plaît ?',
+      26: 'Eh bien, si vous avez des réclamations, écrivez-lui chez Origin. Il aimerait vraiment le savoir.',
+      28: 'Il sera si heureux de l\'apprendre..."\n\n{8f}"Bien sûr, il ne le saura jamais à moins que vous ne lui écriviez chez Origin pour le lui dire."\n\n{8f}"Je sais de source sûre que cela lui plairait.',
+    },
+    k: {
+      EAT: 'mange',
+      HAY: 'foin',
+      ASK: 'demander',
+      FORG: 'oublié',
+      TELL: 'dire',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
