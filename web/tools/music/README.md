@@ -1,52 +1,52 @@
-# The music render
+# Le rendu de la musique
 
-`npm run music` renders the Ultima V Upgrade's sixteen tunes (`web/public/music/*.XMI`) in every arrangement a
-soundtrack plays (`web/src/audio/soundtracks.ts`) to `web/public/music/<arrangement>/`, and writes
-`web/src/audio/musicManifest.json` (where each file's loop lies). Run it when an arrangement's sound changes, or
-the soundtracks' picks do, and commit what it writes.
+`npm run music` génère les seize airs de l'Ultima V Upgrade (`web/public/music/*.XMI`) dans chaque arrangement que joue une
+bande-son (`web/src/audio/soundtracks.ts`) vers `web/public/music/<arrangement>/`, et écrit
+`web/src/audio/musicManifest.json` (où se trouve la boucle de chaque fichier). Lancez-le quand le son d'un arrangement change, ou
+que les choix des bandes-son changent, et validez ce qu'il écrit.
 
 ```bash
-npm run music                                  # every tune, every arrangement
-npm run music -- remastered                    # one arrangement
+npm run music                                  # chaque air, chaque arrangement
+npm run music -- remastered                    # un arrangement
 npm run music -- strings piano BRITLAND.XMI STONES.XMI
 ```
 
-**A game's own tunes.** What is rendered is a game's tune set (`web/src/audio/tuneSet.ts` `TuneSet`): its tunes'
-names, where each one's notes are (a file in its folder, and which of the file's sequences: an XMI may hold several),
-the ones heard once, its picks, its folder under `web/public/` and its manifest's path. A tune it lists as `copied`
-(Ultima V's `U4TOWNS`, Ultima IV's Towns at character creation) is another game's render with its files copied in: the
-render leaves it be, and naming it is an error. `npm run music` renders
-Ultima V's (`game/music.ts` `ULTIMA5_TUNES`); another game's render is a script of a few lines passing its own set to
-`renderTunes` (`render.ts`), with the same arguments.
+**Les airs propres à un jeu.** Ce qui est généré est l'ensemble d'airs d'un jeu (`TuneSet` dans `web/src/audio/tuneSet.ts`) : les noms
+de ses airs, où sont les notes de chacun (un fichier dans son dossier, et laquelle des séquences du fichier : un XMI peut en contenir
+plusieurs), ceux entendus une seule fois, ses choix, son dossier sous `web/public/` et le chemin de son manifeste. Un air qu'il liste
+comme `copied` (`U4TOWNS` d'Ultima V, Towns d'Ultima IV à la création du personnage) est le rendu d'un autre jeu dont les fichiers sont
+copiés : le rendu le laisse tranquille, et le nommer est une erreur. `npm run music` génère ceux d'Ultima V (`ULTIMA5_TUNES` dans
+`game/music.ts`) ; le rendu d'un autre jeu est un script de quelques lignes qui passe son propre ensemble à `renderTunes`
+(`render.ts`), avec les mêmes arguments.
 
-The styles (`styles/`: `orchestrate.ts` for the sampled ones, `engine.ts` for the synthesized, `arrange.ts` for how
-each tune is treated) are Electronic's and Classical's; `node --import ./tools/node-ts.mjs tools/music/styles/render.ts` renders any of
-them to `screenshots/styles-v2/` to listen to, and `fatigue.ts` measures every render for what tires the ear.
+Les styles (`styles/` : `orchestrate.ts` pour les échantillonnés, `engine.ts` pour les synthétisés, `arrange.ts` pour la façon dont
+chaque air est traité) sont ceux d'Électronique et de Classique ; `node --import ./tools/node-ts.mjs tools/music/styles/render.ts`
+en génère n'importe lequel vers `screenshots/styles-v2/` pour l'écouter, et `fatigue.ts` mesure chaque rendu pour ce qui fatigue
+l'oreille.
 
-**Original** needs MuseScore General (MIT; 40 MB) in `tools/music/.cache/` (git-ignored, never shipped):
+**Original** a besoin de MuseScore General (MIT ; 40 Mo) dans `tools/music/.cache/` (ignoré par git, jamais livré) :
 
 ```bash
 mkdir -p tools/music/.cache && curl -L -o tools/music/.cache/MuseScore_General.sf3 https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf3
 ```
 
-It plays each tune's events through SpessaSynth (`spessasynth_core`, a dev dependency) - `original.ts`.
+Il joue les événements de chaque air via SpessaSynth (`spessasynth_core`, une dépendance de développement) - `original.ts`.
 
-**Remastered** is `web/src/audio/remaster.ts` (its voices, the room, the arrangement table: what to change to change
-its sound), rendered on an offline Web Audio context in Node (`node-web-audio-api`) - `remastered.ts`.
+**Remastered** est `web/src/audio/remaster.ts` (ses voix, la salle, la table d'arrangement : ce qu'il faut changer pour changer
+son son), généré sur un contexte Web Audio hors ligne dans Node (`node-web-audio-api`) - `remastered.ts`.
 
-Every arrangement then goes through `pcm.ts`: the tail of the last notes folded onto the loop's start (a tune heard
-once - `HEARD_ONCE` - first given five seconds' rest after it), the loop set at one loudness
-(-20 dBFS RMS, peaks under -1 dBFS), and laid out as a file: the first four seconds as they sound the first time
-through (the end of the last turn not yet ringing under them), then the loop on round, its marked span half a second
-in from the file's head and half a second short of its end (so a decoder's priming or padding never makes a seam). It is
-encoded by ffmpeg (Homebrew) as 48 kbps Opus and named for a hash of its bytes (`BRITLAND.3fa9c01d.ogg`), so a tune
-rendered again is a new URL to every player and the service worker never serves the old; the old file of the tune is
-deleted, and the manifest says where each file is.
+Chaque arrangement passe ensuite par `pcm.ts` : la queue des dernières notes repliée sur le début de la boucle (un air entendu une fois -
+`HEARD_ONCE` - reçoit d'abord cinq secondes de repos après lui), la boucle réglée à un seul volume (-20 dBFS RMS, crêtes sous -1 dBFS),
+et disposée en fichier : les quatre premières secondes telles qu'elles sonnent la première fois (la fin du dernier tour ne résonnant pas
+encore dessous), puis la boucle qui repart, sa portée marquée à une demi-seconde de la tête du fichier et une demi-seconde avant sa fin
+(pour que l'amorce ou le remplissage d'un décodeur ne fasse jamais de raccord). Il est encodé par ffmpeg (Homebrew) en Opus à 48 kbit/s et
+nommé d'après un hachage de ses octets (`BRITLAND.3fa9c01d.ogg`), si bien qu'un air généré de nouveau est une nouvelle URL pour chaque
+joueur et que le service worker ne sert jamais l'ancien ; l'ancien fichier de l'air est supprimé, et le manifeste dit où se trouve chaque
+fichier.
 
-## The effects suites
+## Les suites d'effets
 
-`npm run sfx` renders the effects of the Classical, Electronic and Ambient suites (`tools/sfx/scores.ts`, one score
-an effect, played by each suite's own renderer) to `web/public/sfx/<suite>.<hash>.ogg`, with `web/src/audio/sfxManifest.json`
-saying where each sound lies, and checks every effect for loudness and harshness against its soundtrack's music
-(`tools/sfx/check.ts`), the report in `screenshots/sfx-check.md`. `npm run sfx -- ambient` renders one suite. Classical
-needs MuseScore General, as above.
+`npm run sfx` génère les effets des suites Classique, Électronique et Ambiance (`tools/sfx/scores.ts`, une partition par effet, jouée
+par le moteur propre à chaque suite) vers `web/public/sfx/<suite>.<hash>.ogg`, avec `web/src/audio/sfxManifest.json` disant où se trouve
+chaque son, et vérifie chaque effet pour le volume et la dureté contre la musique de sa bande-son (`tools/sfx/check.ts`), le rapport dans
+`screenshots/sfx-check.md`. `npm run sfx -- ambient` génère une seule suite. Classique a besoin de MuseScore General, comme ci-dessus.

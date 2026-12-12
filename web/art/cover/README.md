@@ -1,13 +1,13 @@
-# The box painting
+# La peinture de la boîte
 
-Scans of Denis Loubet's painting for the box of Ultima V (Origin Systems,
-1988), for the key art (`docs/key-art-brief.md`, `web/tools/key-art.mjs`).
-The painting remains its owners'.
+Scans de la peinture de Denis Loubet pour la boîte d'Ultima V (Origin Systems,
+1988), pour l'illustration principale (`docs/key-art-brief.md`, `web/tools/key-art.mjs`).
+La peinture reste à ses propriétaires.
 
-| File                         | Size       | What it is                                                                                                                                                                                                                                     |
-| ---------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `box-front-crop-800x520.png` | 800 × 520  | The box's front, its top half: the finest scan of the Shadowlords and the knight, framed tightly (it cuts off the fallen friend, whom the key art keeps). The box's red edges down each side and "By Lord British" at the top right are in it. |
-| `cover-clean-528x704.png`    | 528 × 704  | The whole painting with no frame; the box's title lettered over its top.                                                                                                                                                                       |
-| `box-front-583x800.png`      | 583 × 800  | The whole box front: frame, title, "By Lord British", the platform label.                                                                                                                                                                      |
-| `cover-fmtowns-556x800.png`  | 556 × 800  | The FM Towns release's cover: the same painting between Japanese bands.                                                                                                                                                                        |
-| `cover-hires-900x1301.png`   | 900 × 1301 | The finest scan and the most of the painting (both sides, the foot), the box's title lettered over its top; colours warmer than the box scans', and sharpened. The source of the key art.                                                      |
+| Fichier                      | Taille     | Ce que c'est                                                                                                                                                                                                                                                        |
+| ---------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `box-front-crop-800x520.png` | 800 × 520  | Le devant de la boîte, sa moitié haute : le plus fin scan des Shadowlords et du chevalier, cadré serré (il coupe l'ami tombé, que l'illustration principale garde). Les bords rouges de la boîte de chaque côté et « By Lord British » en haut à droite y figurent. |
+| `cover-clean-528x704.png`    | 528 × 704  | Toute la peinture sans cadre ; le titre de la boîte lettré en haut.                                                                                                                                                                                                 |
+| `box-front-583x800.png`      | 583 × 800  | Tout le devant de la boîte : cadre, titre, « By Lord British », l'étiquette de la plateforme.                                                                                                                                                                       |
+| `cover-fmtowns-556x800.png`  | 556 × 800  | La jaquette de la version FM Towns : la même peinture entre des bandes japonaises.                                                                                                                                                                                  |
+| `cover-hires-900x1301.png`   | 900 × 1301 | Le plus fin scan et le plus de la peinture (les deux côtés, le bas), le titre de la boîte lettré en haut ; couleurs plus chaudes que celles des scans de la boîte, et accentuées. La source de l'illustration principale.                                           |

@@ -1,13 +1,12 @@
-# Ultima III art
+# Art d'Ultima III
 
-These atlases and their manifests are copied from the ultima3 port,
-[synthwave-pixel/ultima3](https://github.com/synthwave-pixel/ultima3):
-its Standard figures (`figures.*`), its character classes (`classes.*`)
-and its painted grounds (`terrain.*`). `npm run tiles` reads them
-(`web/tools/art/u3.ts` and `paint.ts`) and draws from them the Modern
-look's figures and grounds where Ultima V has the same thing as Ultima
-III, so they reach the game through
-`web/public/graphics/standard-tiles.png`.
+Ces atlas et leurs manifestes sont copiés du portage ultima3,
+[synthwave-pixel/ultima3](https://github.com/synthwave-pixel/ultima3) :
+ses silhouettes Standard (`figures.*`), ses classes de personnage (`classes.*`)
+et ses sols peints (`terrain.*`). `npm run tiles` les lit
+(`web/tools/art/u3.ts` et `paint.ts`) et en tire les silhouettes et sols de
+l'aspect Moderne là où Ultima V a la même chose qu'Ultima III, si bien qu'ils
+parviennent au jeu par `web/public/graphics/standard-tiles.png`.
 
-One other sheet comes from the same port, served as it is:
-`web/public/graphics/standard-caps.png` (its Standard border's caps).
+Une autre planche vient du même portage, servie telle quelle :
+`web/public/graphics/standard-caps.png` (les embouts de sa bordure Standard).
