@@ -3486,4 +3486,26 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       LORD: 'british',
     },
   },
+  '3:18': {
+    s: {
+      1: 'un homme jovial.',
+      3: "Je suis le bouffon de l'Abbey !",
+      4: 'Que le destin vous sourie !',
+      6: 'Je jongle et chante de belles chansons !',
+      10: 'Blackthorn fut jadis un brave vieil homme."\n\n{8f}"Sur de nobles principes il se tenait."\n\n{8f}"Mais vinrent les Shadowlords, pleins de mal."\n\n{8f}"L\'âme de Blackthorn, ils vinrent la voler."\n\n{8f}"Soudain la Tyrannie commença."\n\n{8f}"Tout cela par la main noire du Destin !"\n\n{8f}{91}',
+      12: 'Empath Abbey !',
+      14: 'Hé, vous devriez être bouffon aussi !',
+      16: "Bof, pas d'humeur.",
+      17: 'Vous plaît-elle ?',
+      18: 'Oh.',
+      20: 'Vous aurez peut-être remarqué qu\'elle souligne que Blackthorn lui-même n\'est pas responsable des maux qu\'il impose."\n\n{8f}"Plutôt, il est piégé, comme nous, sous la domination des Shadowlords véritablement mauvais, et même davantage."\n\n{8f}"Quel dommage.',
+    },
+    k: {
+      SING: 'chante',
+      SONG: 'chansons',
+      ABBE: 'abbey',
+      EMPA: 'empath',
+      JUG: 'jongle',
+    },
+  },
 };
