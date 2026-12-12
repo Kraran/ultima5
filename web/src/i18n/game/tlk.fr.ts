@@ -1316,6 +1316,29 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       FLAM: 'flammes',
     },
   },
+  '0:43': {
+    s: {
+      1: 'un noble fermier.',
+      2: 'Bienvenue, {81}, en quoi puis-je vous aider ?',
+      3: 'Je suis fermier.',
+      4: 'Adieu, et que le soleil brille sur votre avenir !',
+      6: 'Nous avons travaillé très dur ici pour rebâtir Magincia.',
+      10: 'Ce fut une tâche très longue et laborieuse, mais nous touchons au but.',
+      12: "Nous aurions fini si ce n'étaient les démons noirs qui viennent prendre bien la moitié de notre récolte !",
+      18: 'Les Shadowlords sont les exécuteurs du régime pharisien de Blackthorn !',
+      20: "Ce n'est pas grand-chose, je vous assure !",
+    },
+    k: {
+      FARM: 'fermier',
+      REBU: 'rebâtir',
+      MAGI: 'magincia',
+      COMP: 'but',
+      SHAD: 'shadowlords',
+      BLAC: 'blackthorn',
+      DEVI: 'démons',
+      YIEL: 'récolte',
+    },
+  },
   '1:1': {
     s: {
       1: 'une jeune fille hâlée.',
