@@ -3685,4 +3685,27 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       KEYS: '',
     },
   },
+  '3:25': {
+    s: {
+      1: 'un homme sincère.',
+      3: 'Je suis le gardien de la Flame of Courage.',
+      4: 'Portez-vous bien !',
+      10: "J'entretiens cette Flame of Virtue contre les ténèbres de Blackthorn et des Shadowlords.",
+      16: 'Dans les flammes, je vois souvent des visions !',
+      18: 'Avatar, je puis vous offrir ma vision du Shard of Cowardice pour vous aider dans votre quête.',
+      24: "Sur l'Isle of the Avatar, se trouve un donjon. À son fond se trouve une petite salle caverneuse de l'Underworld.\"\n\n{8f}\"Or il y a bien d'autres petites chambres semblables, assez proches pour qu'on les atteigne avec la magie qu'il faut !\"\n\n{8f}\"Par de nombreux usages d'une telle magie, et beaucoup d'exploration, on peut trouver le Shard of Cowardice.\"\n\n{8f}\"Il gît à l'endroit qui, à la surface, serait noté{8e} L{8e}'{8e}A{8e}\",{8e}L{8e}'{8e}I{8e}\".",
+    },
+    k: {
+      COUR: 'courage',
+      FLAM: 'flame',
+      KEEP: 'gardien',
+      DARK: 'ténèbres',
+      BLAC: 'blackthorn',
+      SHAD: 'shadowlords',
+      VISI: 'visions',
+      SHAR: 'shard',
+      COWA: 'cowardice',
+      QUES: 'quête',
+    },
+  },
 };
