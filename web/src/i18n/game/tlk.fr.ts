@@ -6,6 +6,39 @@ export interface TalkFr {
 
 /** The conversations in French, by file and townsman ("0:8": TOWNE.TLK's 8th). */
 export const TLK_FR: Readonly<Record<string, TalkFr>> = {
+  '0:1': {
+    s: {
+      1: "un homme imposant aux cheveux blancs, chargé d'années.",
+      2: 'Bienvenue, {81}, en ces sombres temps.',
+      3: "J'étudie les étoiles, au télescope.",
+      4: 'Bons voyages.',
+      8: "J'observe les signes parmi les planètes !",
+      12: 'Des comètes sont venues ! Un signe du mal !',
+      16: "Il y a trois comètes au firmament. Sans doute chacune représente-t-elle l'un des Shadowlords.",
+      18: "Il semble que lorsqu'une comète s'aligne sur une planète, la cité de cette vertu subit une attaque !",
+      24: "Si seulement l'Avatar revenait !",
+      29: "Êtes-vous l'Avatar de la légende ?",
+      30: 'Hélas.',
+      32: 'Vraiment ?"\n\n{8c}{92}{88}"\n\n{8c}{92}{82}',
+      33: 'Quel est le mot de passe de notre Résistance ?',
+      34: 'Je ne vous crois point encore !"\n{82}',
+      36: 'J\'ai des nouvelles qui pourraient vous aider..."\n\n{8f}"Il est un mage nommé Goeth qui connaît un pouvoir des moongates nouvellement découvert."\n\n{8f}"Cherchez-le à Jhelom. Prenez garde, d\'aucuns le disent devenu fou !"\n{82}',
+    },
+    k: {
+      TELE: 'télescope',
+      STAR: 'étoiles',
+      SIGN: 'signes',
+      PLAN: 'planètes',
+      EVIL: 'mal',
+      COME: 'comètes',
+      SHAD: 'shadowlords',
+      CITY: 'cité',
+      VIRT: 'vertu',
+      ATTA: 'attaque',
+      AVAT: 'avatar',
+      RETU: 'revenait',
+    },
+  },
   '0:6': {
     s: {
       1: 'un noble barde guerrier.',
