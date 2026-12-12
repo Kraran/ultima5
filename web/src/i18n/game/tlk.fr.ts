@@ -3877,4 +3877,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SHAD: 'spectres',
     },
   },
+  '3:32': {
+    s: {
+      1: 'une rétameuse bienveillante.\n\n{91}',
+      3: "Je vis ici à l'Abbey, un refuge contre les Shadowlords !",
+      4: 'Adieu, bon Avatar !',
+      6: "Ils traquent tous ceux d'entre nous qui t'ont aidé dans la quête. Blackthorn nous craint !",
+      10: 'Il craignait que nous trouvions un moyen de te ramener. Ce qui est, bien sûr, exactement ce que nous avons fait !"\n\n{8f}{92}',
+      12: '{93}',
+      13: "{81}, c'est toi, n'est-ce pas ?",
+      14: 'Oh, pardon.',
+      16: "Enfin ! Nous pensions ton retour hors d'espoir !",
+      17: '{81}, est-il temps de reprendre les armes ?',
+      18: 'Je le voudrais.',
+      20: '{93}',
+      21: 'Dois-je me joindre à toi maintenant ?',
+      22: 'Fais-moi simplement signe.',
+      24: 'Enfin, nous recommençons !"\n\n{84}',
+    },
+    k: {
+      SHAD: 'shadowlords',
+      BLAC: 'blackthorn',
+      FEAR: 'craint',
+    },
+  },
 };
