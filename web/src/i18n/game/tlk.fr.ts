@@ -1385,6 +1385,33 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       BELI: 'croient',
     },
   },
+  '0:46': {
+    s: {
+      1: 'une femme timide et réservée.',
+      3: 'Je travaille à faire pousser les cultures de notre ville.',
+      4: 'Puissiez-vous trouver ce que vous cherchez !',
+      6: 'New Magincia !',
+      8: 'Sans notre labeur, beaucoup mourraient de faim, et pourtant nous ne cherchons que notre humble gain, contrairement au nouveau Roi !',
+      10: "Blackthorn, l'usurpateur !",
+      14: 'Il prend la moitié de notre récolte, et emprisonne ceux qui détiennent le savoir des anciens !',
+      20: "L'un des nôtres était du Conseil, et fut jeté en prison par le Roi alors qu'il n'avait jamais levé le petit doigt contre le trône !",
+      28: 'Hassad nous vint de Skara Brae, fuyant les recherches de Blackthorn."\n\n{8f}"Il vécut longtemps parmi nous, car Magincia était presque oubliée."\n\n{8f}"Mais les Shadowlords l\'ont trouvé. Maintenant il gît enchaîné dans le sombre cachot de Blackthorn."\n\n{8f}"Il doit servir d\'exemple à ceux qui refusent de céder leur savoir pour son mauvais usage !',
+    },
+    k: {
+      TOWN: 'ville',
+      CROP: 'cultures',
+      KING: 'roi',
+      USUR: 'usurpateur',
+      BLAC: 'blackthorn',
+      ANCI: 'anciens',
+      IMPR: 'emprisonne',
+      KNOW: 'savoir',
+      COUN: 'conseil',
+      LEAD: '',
+      THRO: 'trône',
+      JAIL: 'prison',
+    },
+  },
   '1:1': {
     s: {
       1: 'une jeune fille hâlée.',
