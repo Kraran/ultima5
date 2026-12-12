@@ -1,442 +1,540 @@
-# Ultima V: Warriors of Destiny
+# Ultima V: Warriors of Destiny — version française
 
-![Ultima V: Warriors of Destiny, 1988 to 2026 - the Avatar standing over his fallen friend, three Shadowlords looming over them, from the box's painting](docs/banner.png)
+![Ultima V: Warriors of Destiny, 1988 à 2026 - l'Avatar debout au-dessus de son ami tombé, trois Shadowlords dressés au-dessus d'eux, d'après la peinture de la boîte](docs/banner.png)
 
-*A new engine for the 1988 MS-DOS game, in TypeScript, for the browser,
-the desktop, the Steam Deck and Android. Like OpenMW for Morrowind, it
-ships none of the PC game: it plays your own copy.*
+*Un nouveau moteur pour le jeu MS-DOS de 1988, en TypeScript, pour le
+navigateur, le bureau, la Steam Deck et Android. Comme OpenMW pour
+Morrowind, il ne contient rien du jeu PC : il fait tourner votre propre
+exemplaire.*
 
-**Play it:** <https://synthwave-pixel.github.io/ultima5/>
+**Jouer (version originale, en anglais) :** <https://synthwave-pixel.github.io/ultima5/>
 
-The page itself carries three things of the game's: the Ultima V
-Upgrade's music in `web/public/music/`; the other machines' looks - the
-PC version's CGA tiles and dungeon pictures, and the Apple II's, the
-C64's and the Sharp X68k's tiles and dungeon pictures, with the PC's
-dungeon pictures recoloured where a machine has none of its own to be
-had; and the box's painting, for the key art.
+> **Ce dépôt est un fork français.** Il s'agit de
+> [Kraran/ultima5](https://github.com/Kraran/ultima5), la traduction française
+> du moteur [synthwave-pixel/ultima5](https://github.com/synthwave-pixel/ultima5)
+> (licence MIT). Tout le mérite du moteur, de l'art et du travail de
+> reconstitution revient à son auteur, synthwave-pixel : voir
+> [Crédits](#crédits). La branche `fr` de ce fork porte la traduction ;
+> la branche `main` reste identique à l'amont. Voir
+> [Cette version française](#cette-version-française).
 
-![The Enhanced interface: a town, talk with the reply above and the words you have learned below, combat aboard a ship, a dungeon in first person and mapped whole, the journal, the cloth map, the Avatar at the mirror and the gypsy's questions](promo/features.jpg)
+La page elle-même embarque trois choses du jeu : la musique de l'Ultima V
+Upgrade dans `web/public/music/` ; les aspects des autres machines - les
+tuiles CGA et les images de donjon de la version PC, ainsi que les tuiles et
+images de donjon de l'Apple II, du C64 et du Sharp X68k, les images de donjon
+du PC étant recolorées là où une machine n'a pas les siennes à offrir - ; et
+la peinture de la boîte, pour l'illustration principale.
 
-![Eight looks, newest first - Remastered, Sharp X68k, C64, PC EGA and PC CGA, each in the Enhanced interface in the world, a town, combat, a dungeon in first person and the dungeon's whole-level map](promo/looks.jpg)
+![L'interface Améliorée : une ville, une conversation avec la réplique en haut et les mots appris en bas, un combat à bord d'un navire, un donjon en vue subjective et cartographié en entier, le journal, la carte en tissu, l'Avatar au miroir et les questions de la gitane](promo/features.jpg)
 
-![The Apple II's looks - Apple Color, Apple //e and Apple //c in the Enhanced interface - and the Retro interface, the 1988 screen, with PC EGA and Apple Color, each in the world, a town, combat and a dungeon](promo/looks-2.jpg)
+![Huit aspects, du plus récent au plus ancien - Remastered, Sharp X68k, C64, PC EGA et PC CGA, chacun dans l'interface Améliorée : le monde, une ville, un combat, un donjon en vue subjective et la carte complète du donjon](promo/looks.jpg)
 
-- [Installation](#installation) The web, iPhone and iPad, Windows,
-  macOS, the Steam Deck, Linux and Android.
-- [New to Ultima V?](#new-to-ultima-v) Get it running and find your feet.
-- [Played it in 1988?](#played-it-in-1988) What is the same and what
-  is new.
-- [Design notes](#design-notes) The thinking behind the changes, for the
-  curious and for game designers.
-- [Advanced](docs/advanced.md) Command-line options and how updates
-  work, for players who want more control.
-- [Developer notes](docs/developer-notes.md) Building, testing and
-  finding your way round the code.
-- [Credits](#credits) Whose work the port is built on.
+![Les aspects de l'Apple II - Apple Color, Apple //e et Apple //c dans l'interface Améliorée - et l'interface Rétro, l'écran de 1988, avec PC EGA et Apple Color, chacun dans le monde, une ville, un combat et un donjon](promo/looks-2.jpg)
+
+- [Cette version française](#cette-version-française) Ce que traduit le
+  fork, et comment passer le jeu en français.
+- [Installation](#installation) Le web, iPhone et iPad, Windows, macOS, la
+  Steam Deck, Linux et Android.
+- [Premiers pas avec Ultima V](#premiers-pas-avec-ultima-v) Lancer le jeu et
+  trouver ses repères.
+- [Vous y jouiez en 1988](#vous-y-jouiez-en-1988) Ce qui est identique et ce
+  qui est nouveau.
+- [Notes de conception](#notes-de-conception) La réflexion derrière les
+  changements, pour les curieux et les concepteurs de jeux.
+- [Avancé](docs/advanced.md) Options en ligne de commande et fonctionnement
+  des mises à jour, pour les joueurs qui veulent garder la main.
+- [Notes pour les développeurs](docs/developer-notes.md) Compiler, tester et
+  s'y retrouver dans le code.
+- [Crédits](#crédits) Sur le travail de qui le portage repose.
+
+## Cette version française
+
+Ce fork ajoute au moteur une traduction française complète, sans toucher
+aux règles du jeu :
+
+- **L'interface du moteur** : menus, réglages, Pause, Aide, Astuces, Triches,
+  Journal, carte, installeur, écran-titre, création du personnage, mises à
+  jour, Steam. Les commandes gardent leurs lettres anglaises (K pour
+  grimper, par exemple : « K : grimper (Klimb) »).
+- **Tous les textes du jeu**, lus dans vos fichiers du jeu et remplacés à
+  la volée par la traduction (aucun texte original n'est copié dans le dépôt) :
+  - les **135 dialogues** des fichiers `.TLK` (`TOWNE.TLK` 48/48,
+    `DWELLING.TLK` 15/15, `CASTLE.TLK` 40/40, `KEEP.TLK` 32/32) ;
+  - les fichiers `.DAT` : `LOOK2`, `KARMA`, `MISCMSG`, `STORY`, `QUESTION`,
+    `END`, `ENDMSG`, `SHOPPE` ;
+  - les panneaux runiques de `SIGNS.DAT` ;
+  - `DATA.OVL` (1246 chaînes sur 1319 ; le reste est surtout des noms propres,
+    des runes, des codes internes et l'image de titre, qui reste en anglais).
+- **Les accents** : l'interface *Améliorée* les dessine tous (é, è, ê, à, ç,
+  œ...). L'interface *Rétro* utilise la police DOS de 1988, qui n'a pas
+  d'accents : le texte y est ramené à l'ASCII (« é » devient « e »).
+- **Ce qui reste en anglais**, parce que le jeu l'attend tel quel : les noms
+  propres, les vertus, les mantras, les Mots de pouvoir, les mots de passe et
+  les syllabes des sorts.
+- **Les mots-clés des conversations** : en français, vous pouvez taper
+  « nom », « travail » (ou « métier »), « adieu », « oui » ou « non » ; le
+  menu des mots appris s'affiche lui aussi en français, et les mots de la
+  réplique restent surlignés.
+
+**Passer en français.** La langue par défaut est l'anglais. Dans le jeu, ouvrez
+le menu Pause (Échap, Start, ou le bouton de pause de l'écran tactile),
+puis Réglages, Jeu, Langue, et choisissez *Français*. Sur l'écran-titre,
+les réglages Jeu sont aussi accessibles : on peut donc changer de langue avant
+même de commencer. Le choix est gardé avec les réglages de chaque personnage.
+
+**Compiler et jouer cette version.** Les liens de ce README (la page de jeu,
+les Releases, le Flatpak) renvoient aux versions de l'amont, en anglais. Pour
+jouer en français, lancez ce fork depuis les sources :
+
+    git clone -b fr https://github.com/Kraran/ultima5
+    cd ultima5/web
+    npm install
+    npm run dev
+
+puis ouvrez <http://localhost:5173/> et installez votre exemplaire du jeu
+(Chercher les fichiers du jeu...). Les détails sont dans les
+[notes pour les développeurs](docs/developer-notes.md).
+
+**Suivre l'amont.** Les changements apportés aux fichiers de l'amont sont
+réduits au minimum, pour que les fusions restent faciles :
+`git fetch upstream && git merge upstream/main`. Les tables françaises sont
+dans `web/src/i18n/` (`fr.ts` pour le moteur, `game/` pour les textes du jeu) ;
+`cd web && npm run i18n:missing` liste les clés du moteur sans traduction,
+`cd web && npm run i18n:game` donne la couverture des textes du jeu.
+
+> **À propos des droits.** Le code du moteur est sous licence MIT. Le jeu,
+> ses textes et son art restent la propriété de leurs ayants droit ; ce fork
+> ne distribue ni le jeu ni son texte anglais d'origine, seulement des tables
+> de traduction à appliquer à votre propre exemplaire. Traduire le texte
+> d'un jeu protégé relève d'une zone grise du droit d'auteur.
 
 ## Installation
 
-Every version needs your own copy of the 1988 game, from GOG's
-[Ultima 4+5+6](https://www.gog.com/en/game/ultima_456),
-[Ultima V on Steam](https://store.steampowered.com/app/3067520/), or the
-Internet Archive. The first time, it asks for the game's folder, its files
-or a `.zip`, and the files stay on your device. On the desktop, Scan for
-game files... finds them for you, and Steam's copy is found by itself.
+Chaque version a besoin de votre propre exemplaire du jeu de 1988, tiré de
+[Ultima 4+5+6](https://www.gog.com/en/game/ultima_456) de GOG, de
+[Ultima V sur Steam](https://store.steampowered.com/app/3067520/), ou de
+l'Internet Archive. La première fois, le jeu demande le dossier du jeu, ses
+fichiers ou un `.zip`, et les fichiers restent sur votre appareil. Sur le
+bureau, Chercher les fichiers du jeu... les trouve pour vous, et l'exemplaire
+de Steam est trouvé tout seul.
 
 ### Web
 
-[**Play now**](https://synthwave-pixel.github.io/ultima5/) in any modern browser. Nothing to install, and it
-works offline after the first visit.
+[**Jouer maintenant**](https://synthwave-pixel.github.io/ultima5/) dans n'importe quel navigateur récent. Rien à
+installer, et cela fonctionne hors ligne après la première visite.
 
-### iPhone and iPad
+### iPhone et iPad
 
-1. Open [the game](https://synthwave-pixel.github.io/ultima5/) in Safari.
-2. Tap Share, then Add to Home Screen.
-3. Play from the new icon. It keeps your save; a Safari tab loses it after
-   seven days without a visit.
+1. Ouvrez [le jeu](https://synthwave-pixel.github.io/ultima5/) dans Safari.
+2. Touchez Partager, puis Sur l'écran d'accueil.
+3. Jouez depuis la nouvelle icône. Elle conserve votre sauvegarde ; un onglet
+   Safari la perd après sept jours sans visite.
 
 ### Windows
 
-1. Download the installer (`...-win-x64-setup.exe`) from
+1. Téléchargez l'installeur (`...-win-x64-setup.exe`) depuis
    [Releases](https://github.com/synthwave-pixel/ultima5/releases/latest).
-2. Run it. SmartScreen asks once: choose More info, then Run anyway.
-3. It updates itself. To update by hand instead, use the portable `.exe`.
+2. Lancez-le. SmartScreen demande une fois : choisissez Informations
+   complémentaires, puis Exécuter quand même.
+3. Il se met à jour tout seul. Pour mettre à jour à la main, utilisez plutôt
+   le `.exe` portable.
 
 ### macOS
 
-Apple Silicon, macOS 13 or later. On an Intel Mac, play on the web.
+Apple Silicon, macOS 13 ou plus récent. Sur un Mac Intel, jouez sur le web.
 
-1. Download the `.dmg` from [Releases](https://github.com/synthwave-pixel/ultima5/releases/latest).
-2. Drag Ultima V to Applications.
-3. Launch it. If run from Applications, updates install automatically. If
-   run from another folder you will get update notifications but you will
-   have to install updates manually.
-4. If macOS asks to let Ultima V use the microphone (it can when the sound
-   plays through a headset or USB microphone), choose Don't Allow. The game
-   never uses it, and the sound plays on.
+1. Téléchargez le `.dmg` depuis [Releases](https://github.com/synthwave-pixel/ultima5/releases/latest).
+2. Glissez Ultima V dans Applications.
+3. Lancez-le. S'il est lancé depuis Applications, les mises à jour
+   s'installent automatiquement. S'il est lancé depuis un autre dossier, vous
+   recevrez des notifications de mise à jour, mais il faudra les installer à
+   la main.
+4. Si macOS demande d'autoriser Ultima V à utiliser le microphone (cela peut
+   arriver quand le son passe par un casque ou un micro USB), choisissez Ne pas
+   autoriser. Le jeu ne s'en sert jamais, et le son continue.
 
 ### SteamOS (Steam Deck)
 
-**If you own Ultima V on Steam**, use the AppImage:
+**Si vous possédez Ultima V sur Steam**, utilisez l'AppImage :
 
-1. Switch to Desktop Mode: Steam button → Power → Switch to Desktop.
-2. Download [`ultima5-sp-x86_64.AppImage`](https://github.com/synthwave-pixel/ultima5/releases/latest/download/ultima5-sp-x86_64.AppImage) and move it to your
-   home folder or `~/Applications`, where it's easy to find and won't be
-   deleted by accident.
-3. Right-click it → Properties → Permissions → Is executable.
-4. Run it. On the title screen choose Steam (beta) → Play from Steam →
-   Compat. tool, and let it restart Steam.
-5. In Steam: Ultima V → ⚙ → Properties → Compatibility → Ultima V Enhanced Edition.
-6. Return to Game Mode and press Play. If the controls don't respond, pick
-   a Gamepad template in the game's controller settings. It updates itself.
+1. Passez en mode Bureau : bouton Steam → Alimentation → Passer au bureau.
+2. Téléchargez [`ultima5-sp-x86_64.AppImage`](https://github.com/synthwave-pixel/ultima5/releases/latest/download/ultima5-sp-x86_64.AppImage) et placez-le dans votre
+   dossier personnel ou dans `~/Applications`, où il est facile à retrouver et
+   ne sera pas supprimé par accident.
+3. Clic droit → Propriétés → Permissions → Est exécutable.
+4. Lancez-le. Sur l'écran-titre, choisissez Steam (beta) → Jouer via
+   Steam → Outil compat., et laissez-le redémarrer Steam.
+5. Dans Steam : Ultima V → ⚙ → Propriétés → Compatibilité → Ultima V Enhanced Edition.
+6. Revenez en mode Jeu et appuyez sur Jouer. Si les commandes ne répondent pas,
+   choisissez un modèle Manette dans les réglages de contrôleur du jeu. Il se
+   met à jour tout seul.
 
-**If your copy is from GOG or elsewhere**, use the Flatpak:
+**Si votre exemplaire vient de GOG ou d'ailleurs**, utilisez le Flatpak :
 
-1. Switch to Desktop Mode.
-2. If the Deck has no password yet, open Konsole and run `passwd`.
-3. Open [install Ultima V](https://synthwave-pixel.github.io/ultima5/flatpak/ultima5.flatpakref), open the downloaded file, and choose
-   Install in Discover.
-4. Start Ultima V once and choose Update when Flatpak asks. That lets it
-   update itself in Game Mode.
-5. In Steam: Add a Game → Add a Non-Steam Game → Ultima V.
-6. Return to Game Mode. If the controls don't respond, pick a Gamepad
-   template in the shortcut's controller settings.
+1. Passez en mode Bureau.
+2. Si la Deck n'a pas encore de mot de passe, ouvrez Konsole et lancez `passwd`.
+3. Ouvrez [installer Ultima V](https://synthwave-pixel.github.io/ultima5/flatpak/ultima5.flatpakref), ouvrez le fichier téléchargé, et choisissez
+   Installer dans Discover.
+4. Lancez Ultima V une première fois et choisissez Mettre à jour quand Flatpak
+   le demande. Il pourra ainsi se mettre à jour tout seul en mode Jeu.
+5. Dans Steam : Ajouter un jeu → Ajouter un jeu non-Steam → Ultima V.
+6. Revenez en mode Jeu. Si les commandes ne répondent pas, choisissez un
+   modèle Manette dans les réglages de contrôleur du raccourci.
 
 ### Linux
 
-1. Download [`ultima5-sp-x86_64.AppImage`](https://github.com/synthwave-pixel/ultima5/releases/latest/download/ultima5-sp-x86_64.AppImage) and keep it in your
-   home folder or `~/Applications`.
-2. Make it executable (`chmod +x ultima5-sp-x86_64.AppImage`) and run it.
-   It updates itself.
-3. On Ubuntu 22.04 or newer (Mint, Pop!_OS...), if it won't start:
-   `sudo apt install libfuse2t64` (`libfuse2` before 24.04).
+1. Téléchargez [`ultima5-sp-x86_64.AppImage`](https://github.com/synthwave-pixel/ultima5/releases/latest/download/ultima5-sp-x86_64.AppImage) et gardez-le dans votre
+   dossier personnel ou dans `~/Applications`.
+2. Rendez-le exécutable (`chmod +x ultima5-sp-x86_64.AppImage`) et lancez-le.
+   Il se met à jour tout seul.
+3. Sur Ubuntu 22.04 ou plus récent (Mint, Pop!_OS...), s'il ne démarre pas :
+   `sudo apt install libfuse2t64` (`libfuse2` avant la 24.04).
 
-Prefer Flatpak? One line installs it, and it updates with your other
-Flatpaks:
+Vous préférez Flatpak ? Une ligne l'installe, et il se met à jour avec vos
+autres Flatpaks :
 
     flatpak install --user https://synthwave-pixel.github.io/ultima5/flatpak/ultima5.flatpakref
 
-To remove it and its saved data:
+Pour le supprimer avec ses données sauvegardées :
 `flatpak uninstall --user --delete-data com.synthwavepixel.ultima5`.
 
 ### Android
 
-1. Download the `.apk` from [Releases](https://github.com/synthwave-pixel/ultima5/releases/latest) and open it on the device.
-2. Allow installs from that source when Android asks.
+1. Téléchargez le `.apk` depuis [Releases](https://github.com/synthwave-pixel/ultima5/releases/latest) et ouvrez-le sur l'appareil.
+2. Autorisez les installations depuis cette source quand Android le demande.
 
-Or let [Obtainium](https://github.com/ImranR98/Obtainium) install it and
-keep it updated:
-[add Ultima V to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.synthwavepixel.ultima5%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsynthwave-pixel%2Fultima5%22%2C%22author%22%3A%22synthwave-pixel%22%2C%22name%22%3A%22Ultima%20V%22%7D).
+Ou laissez [Obtainium](https://github.com/ImranR98/Obtainium) l'installer et
+le tenir à jour :
+[ajouter Ultima V à Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.synthwavepixel.ultima5%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsynthwave-pixel%2Fultima5%22%2C%22author%22%3A%22synthwave-pixel%22%2C%22name%22%3A%22Ultima%20V%22%7D).
 
-### Your saved game
+### Votre partie sauvegardée
 
-The game saves itself in the browser's storage (the desktop and Android
-apps each keep their own), and resumes on the next visit. Export saved
-game and Import saved game (Manage Saves on the title menu, or Settings
-in play) carry a game between browsers,
-devices and the apps, as text on the clipboard or in a file.
+Le jeu se sauvegarde tout seul dans le stockage du navigateur (les applis
+bureau et Android gardent chacune le leur), et reprend à la visite suivante.
+Exporter la partie et Importer une partie (Sauvegardes dans le menu du titre,
+ou Réglages en jeu) font passer une partie d'un navigateur, d'un appareil ou
+d'une appli à l'autre, sous forme de texte dans le presse-papiers ou de fichier.
 
-**Back up your saved game.** Browsers can clear a site's storage on their
-own: Safari and every other iOS browser delete it after seven days without
-a visit, and any browser may drop it when site data is cleared or at the
-end of a private window. Export the game now and then. On iOS, add the
-game to the Home Screen, which keeps its storage; in a browser tab the
-game warns of this once a day.
+**Sauvegardez votre partie.** Les navigateurs peuvent vider d'eux-mêmes le
+stockage d'un site : Safari et tous les autres navigateurs d'iOS le
+suppriment après sept jours sans visite, et n'importe quel navigateur peut le
+perdre quand on efface les données de sites ou à la fermeture d'une fenêtre
+privée. Exportez la partie de temps en temps. Sur iOS, ajoutez le jeu à
+l'écran d'accueil, ce qui garde son stockage ; dans un onglet de navigateur,
+le jeu vous en avertit une fois par jour.
 
-### More
+### Pour aller plus loin
 
-- [Steam](docs/steam.md): playing from Steam, Steam Cloud saves, and
-  adding the game to Steam, for each system.
-- [Advanced](docs/advanced.md): command-line options, how each build
-  updates, showcase saves, and hosting the web game yourself.
-- Every release is on the
-  [Releases page](https://github.com/synthwave-pixel/ultima5/releases).
+- [Steam](docs/steam.md) : jouer depuis Steam, les sauvegardes Steam Cloud et
+  l'ajout du jeu à Steam, pour chaque système.
+- [Avancé](docs/advanced.md) : options en ligne de commande, mise à jour de
+  chaque version, parties d'exemple, et hébergement du jeu web chez vous.
+- Chaque version est sur la
+  [page Releases](https://github.com/synthwave-pixel/ultima5/releases).
 
-## New to Ultima V?
+## Premiers pas avec Ultima V
 
-Ultima V is a role-playing game from 1988. You are the Avatar, called back
-to Britannia to find its missing king, Lord British, and to break the rule
-of Blackthorn and the Shadowlords. It is a big, open game: towns to talk
-your way through, a world and an underworld to cross, dungeons, magic
-mixed from reagents, and a story told mostly through what people say to
-you.
+Ultima V est un jeu de rôle de 1988. Vous êtes l'Avatar, rappelé en Britannia
+pour retrouver son roi disparu, Lord British, et briser le joug de Blackthorn
+et des Shadowlords. C'est un jeu vaste et ouvert : des villes où
+il faut gagner les gens par la parole, un monde et l'Underworld à
+traverser, des donjons, une magie composée à partir de réactifs, et une
+histoire racontée surtout par ce que les gens vous disent.
 
-**What you need** is a copy of the game - GOG sells it in
-[Ultima 4+5+6](https://www.gog.com/en/game/ultima_456), with Ultima IV and
-VI, and the Internet Archive has it. This engine reads everything (every
-word, picture, map and conversation) from those files, so none of the game
-is in it.
+**Ce qu'il vous faut**, c'est un exemplaire du jeu - GOG le vend dans
+[Ultima 4+5+6](https://www.gog.com/en/game/ultima_456), avec Ultima IV et VI,
+et l'Internet Archive l'a aussi. Ce moteur lit tout (chaque mot, image, carte
+et conversation) dans ces fichiers, donc rien du jeu n'est inclus.
 
-**To play**, open <https://synthwave-pixel.github.io/ultima5/> in a
-browser. The first time, it asks for the game's folder, its files or a
-`.zip` (the desktop app can find them itself: Scan for game files...);
-they are checked and kept in your browser, and never leave your device.
+**Pour jouer**, ouvrez <https://synthwave-pixel.github.io/ultima5/> dans un
+navigateur (ou votre version française compilée : voir
+[Cette version française](#cette-version-française)). La première fois, il
+demande le dossier du jeu, ses fichiers ou un `.zip` (l'appli bureau peut les
+trouver elle-même : Chercher les fichiers du jeu...) ; ils sont vérifiés et
+gardés dans votre navigateur, et ne quittent jamais votre appareil.
 
-**Own it on Steam?** [Ultima V on Steam](https://store.steampowered.com/app/3067520/)
-works too: the desktop app can now be what Steam's Play starts, using
-Steam's copy of the game, with your saves in Steam Cloud. See
-[Steam](docs/steam.md).
+**Vous l'avez sur Steam ?** [Ultima V sur Steam](https://store.steampowered.com/app/3067520/)
+fonctionne aussi : l'appli bureau peut désormais être ce que lance le bouton
+Jouer de Steam, en utilisant l'exemplaire du jeu de Steam, avec vos
+sauvegardes dans Steam Cloud. Voir [Steam](docs/steam.md).
 
-**Controls.** A controller, the touch pad or the keyboard all work, and
-the d-pad, A and B are enough to play with: A opens a menu of what you can
-do where you stand, B backs out, and every question is a box to choose
-from. A keyboard works as a controller, its keys laid out as an emulator
-lays them (Z is A, X is B):
+**Commandes.** Une manette, le pavé tactile ou le clavier fonctionnent tous, et
+la croix directionnelle, A et B suffisent pour jouer : A ouvre un menu de ce
+que vous pouvez faire là où vous êtes, B fait reculer, et chaque question est
+une boîte où choisir. Un clavier fait office de manette, ses touches
+disposées comme le fait un émulateur (Z est A, X est B) :
 
-![The controller, as the in-game Help shows it](docs/controller.png)
+![La manette, telle que l'Aide du jeu la montre](docs/controller.png)
 
-| Controller | Keyboard | What it does |
+| Manette | Clavier | Ce que cela fait |
 |---|---|---|
-| D-pad, left stick | Arrows, W A S D | Walk; move through a menu (left and right turn a page in a long list) |
-| Right stick | | In a dungeon, turn left or right where you stand |
-| A | Enter, Z (Tab at the prompt) | Open the menu of what you can do here; choose |
-| B | Space, X, B (Escape in a menu) | Back out; at the prompt, pass a turn; leave a won fight |
-| X | Q, C, / | Attack: in a fight a snap attack on the foe marked (Fire aboard a ship or beside a cannon) |
-| LB, RB | [ and ] | In a fight, the next foe to snap at; at an aim, the next target |
-| Y | E, V, Y, . (full stop) | Cast; in the Journal, a hint; on a world map, back to the party |
-| Start, Select | Escape at the prompt | Pause menu |
+| Croix, stick gauche | Flèches, W A S D | Marcher ; se déplacer dans un menu (gauche et droite tournent une page dans une longue liste) |
+| Stick droit | | Dans un donjon, tourner à gauche ou à droite sur place |
+| A | Entrée, Z (Tab à l'invite) | Ouvrir le menu de ce que vous pouvez faire ici ; choisir |
+| B | Espace, X, B (Échap dans un menu) | Reculer ; à l'invite, passer un tour ; quitter un combat gagné |
+| X | Q, C, / | Attaquer : en combat, une attaque éclair sur l'ennemi marqué (Feu à bord d'un navire ou près d'un canon) |
+| LB, RB | [ et ] | En combat, l'ennemi suivant à frapper ; à la visée, la cible suivante |
+| Y | E, V, Y, . (point) | Lancer un sort ; dans le Journal, un indice ; sur une carte du monde, retour au groupe |
+| Start, Select | Échap à l'invite | Menu Pause |
 
-**Y for a hint, and home on the map.** In the Journal, Y gives a hint for
-the line the bar is on: where a shrine, dungeon or Flame is and who knows
-what it wants, never the mantra or the Word itself. On a world map, Y
-slides the map back to the party, wherever the d-pad has taken it.
+**Y pour un indice, et retour au groupe sur la carte.** Dans le Journal, Y donne
+un indice pour la ligne où se trouve la barre : où se trouve un sanctuaire, un
+donjon ou une Flamme et qui sait ce qu'il veut, mais jamais le mantra ni le
+Mot lui-même. Sur une carte du monde, Y fait glisser la carte jusqu'au groupe,
+où que la croix l'ait emmenée.
 
-At a yes-or-no question Y and N answer too, a number can be typed as
-well as dialled, and a name is typed. Classic input (Gameplay) makes every
-command a letter again, as in 1988.
+À une question oui ou non, Y et N répondent aussi (en français, O pour Oui), un
+nombre peut être tapé autant que composé, et un nom se tape. La saisie
+Classique (Jeu) refait de chaque commande une lettre, comme en 1988.
 
-![The keyboard as a controller](docs/controls.svg)
+![Le clavier en guise de manette](docs/controls.svg)
 
-**Starting out.** Choose Create New Character. You pick a name (or roll
-one), how you are addressed (Lady or Sir), and how your Avatar looks, in a
-bedroom before a mirror. Then Thine Adventure asks how hard a game you
-want - Modern is the recommended one - and a gypsy's questions about
-virtue shape your character. The game begins at Iolo's hut, with Shamino
-and Iolo beside you.
+**Pour débuter.** Choisissez Créer un personnage. Vous choisissez un nom (ou en
+tirez un au hasard), la façon dont on s'adresse à vous (Dame ou Messire), et
+l'aspect de votre Avatar, dans une chambre devant un miroir. Puis Thine
+Adventure demande quel degré de difficulté vous voulez - Moderne est celui
+qui est recommandé - et les questions d'une gitane sur la vertu façonnent
+votre personnage. La partie commence à la hutte d'Iolo, avec Shamino et Iolo à
+vos côtés.
 
-**When you are stuck**, look in the command menu (A, or Enter or Tab):
+**Quand vous êtes bloqué**, regardez dans le menu des commandes (A, ou Entrée
+ou Tab) :
 
-- **Journal**: how the quest stands, every place with how many of its
-  clues you have heard, and the clues townsfolk have given. Y on a line
-  gives a hint.
-- **Map**: the cloth map, with what you have seen painted over it.
+- **Journal** : où en est la quête, chaque lieu avec le nombre d'indices que
+  vous en avez entendus, et les indices donnés par les habitants. Y sur une
+  ligne donne un indice.
+- **Carte** : la carte en tissu, avec ce que vous avez vu peint dessus.
 
-or open the Pause menu (Escape, Start, or the pause button on the touch
-pad):
+ou ouvrez le menu Pause (Échap, Start, ou le bouton de pause du pavé tactile) :
 
-- **Tips** for a new player: first steps, food, healing, magic, talking,
-  dungeons, virtue, travel and the quest.
-- **Help**: short pages on the controls, fights and dungeons.
-- **Cheats**, if you would rather skip the grinding.
+- **Astuces** pour le nouveau joueur : premiers pas, nourriture, soins,
+  magie, dialogue, donjons, vertu, voyage et quête.
+- **Aide** : de courtes pages sur les commandes, les combats et les donjons.
+- **Triches**, si vous préférez éviter les corvées.
 
-The game saves itself when you enter or leave a town, castle, hut or
-dungeon, and says "(saved)"; you can also save from the Pause menu. It
-keeps the seven saves before the last, and when all is lost you can go
-back to any of them.
+Le jeu se sauvegarde tout seul quand vous entrez dans une ville, un château,
+une hutte ou un donjon, ou en sortez, et affiche « (saved) » ; vous pouvez
+aussi sauvegarder depuis le menu Pause. Il garde les sept sauvegardes qui
+précèdent la dernière, et quand tout est perdu, vous pouvez revenir à
+n'importe laquelle.
 
-**More than one character.** Create New Character adds a character
-beside any you have; it never replaces one. With two or more, Journey
-Onward asks whose journey it is, the one played last first, and that
-list can also delete a character; so can Delete Character under Manage
-Saves on the title menu, even the only one. Up to eight characters are kept. Each character has their own saves
-and their own settings, so people sharing a device each play their own
-game their own way.
+**Plus d'un personnage.** Créer un personnage en ajoute un à côté de ceux que
+vous avez ; il n'en remplace jamais un. Avec deux ou plus, Poursuivre le voyage
+demande à qui est le voyage, le dernier joué en premier, et cette liste peut
+aussi supprimer un personnage ; Supprimer un perso, sous Sauvegardes dans le
+menu du titre, le peut aussi, même pour le seul personnage. Huit personnages
+au plus sont conservés. Chaque personnage a ses propres sauvegardes et ses
+propres réglages : des personnes qui partagent un appareil jouent chacune
+leur partie à leur façon.
 
-## Played it in 1988?
+## Vous y jouiez en 1988
 
-Everything of the 1988 game is here, and the rules follow the
-reverse-engineered source of the DOS game,
-[u5d](https://github.com/wonst719/u5d), with its modern build's bug
-fixes. Everything new is optional. [What is new, in full](docs/features.md)
-has the whole list; the highlights:
+Tout le jeu de 1988 est là, et les règles suivent le code source
+rétro-ingénieré du jeu DOS, [u5d](https://github.com/wonst719/u5d), avec les
+corrections de bugs de sa version moderne. Tout ce qui est nouveau est
+facultatif. [Les nouveautés, en détail](docs/features.md) en donne la liste
+complète ; voici l'essentiel :
 
-- **Two interfaces and nine looks.** The *Enhanced* interface (the
-  default) redraws the screen at four times the EGA's size, with the
-  port's conveniences; *Retro* is the 1988 screen and its
-  square-by-square play. Either takes any of nine looks, each its own
-  tiles, dungeon pictures and screen frame: *Remastered* (1988's own art,
-  taken from your files, cleaned up and toned; Enhanced only), *PC EGA*
-  (1988's exactly), *PC CGA* (1988's four colours for a CGA card), and
-  Ultima V as the other computers it was made for drew it - *Apple Color*,
-  *Apple //e* and *Apple //c* (the Apple II's, in colour and on a green or
-  white monitor), *Sharp Shukumei* and *Sharp Senshi* (the Sharp X68000's,
-  in gentler colours or its own) and *C64*. The
-  Ultima V Upgrade's music plays where the Upgrade played it, and one
-  Sound setting chooses it with its effects: Classical, Electronic or
-  Ambient, each with effects in the same instruments and its magic made
-  as sound, not tunes - or Upgrade (2001), its MIDI with the 1988 PC
-  speaker. The Sound and the Music and Sound FX levels are set in the
-  Pause menu, under Audio. The story pages - the introduction, the gypsy, the
-  ending - are read a paragraph at a time, larger and in the game's own
-  lettering.
-- **No more guessing at commands.** Menus offer what makes sense where you
-  stand, and "Blocked!" is kept for walls and water. Walking into a chest
-  searches and opens it, into a foe attacks, into rocks climbs them, into
-  a door opens it (jimmies it, with a key), into the wall that hides a
-  dungeon room's secret way pushes it. A harpsichord opens a keyboard to
-  play. Classic input makes every command a letter again, as in 1988.
-- **Conversation by what you have heard.** On a controller, instead of
-  typing keywords you pick from the words you have actually learnt, and
-  only the ones the game answers to. Words from a guide can be added in
-  Cheats; Classic input still lets you type anything. What a townsman
-  says appears in a box at the top of the view, page by page, with the
-  words to say framed at its foot, so you can see who you are talking
-  to - a merchant's too, haggling and all; Appearance, Dialog: Log keeps it
-  all in the message log, as 1988 did.
-- **A journal, maps and a dungeon map** that fill in as you play, kept
-  with the save. The journal's **The Path** tells how far you walk the
-  path of the Avatar, in 1988's own words, never a number; under the
-  Modern and Story rules it reads four parts - in word, in deed, in battle and in
-  the quest - and a deed that moved it is tinted in the log.
-- **Your own Avatar** (Remastered): five figures and your choice of skin,
-  hair and clothes, changed at any mirror. The old "Male or Female?" is
-  now "How art thou addressed?", since that is all it ever decided.
-- **One setting for the rules**: Story, Modern or Classic. Modern (the
-  default) lets poison and hunger wound rather than kill, shares
-  experience, keeps back your last dagger, spear or throwing axe, adds a
-  little to armour, lets the party step over the chests and loot a fight leaves,
-  and eases sleep, charm and what a fight can breed - a daemon that
-  possesses one of the party is cast out again. Story eases it all
-  further; Classic is 1988's game as the Apple II plays it. [The rules
-  side by side](docs/features.md#difficulty-and-options).
-- **A fight that tells you more**: snap attacks, X striking the foe
-  marked for it without aiming (LB and RB pick another, and each member
-  keeps to the foe they chose), what each bow or thrown weapon has
-  left ("Bow x23:"), a warning before a shot that might hit an ally,
-  Switch Weapon to swap between a member's melee and ranged arms, and
-  Auto combat that knows a charmed friend from a foe - for the whole party,
-  or for everyone but the Avatar while you play the Avatar yourself.
-- **Some old bugs fixed**: armour protects (in the 1988 DOS game it did
-  nothing), a creature's blow is rolled as on the Apple II rather than
-  always its whole attack, the regalia no longer lose their power to a
-  spell or a night's rest, the Glass Sword shatters as it should, and a
-  creature summoned onto a crowded field no longer haunts it as a
-  phantom.
-  [Fixing the 1988 game](docs/fixing-1988.md) tells how they were found,
-  down to the original Apple II disks.
+- **Deux interfaces et neuf aspects.** L'interface *Améliorée* (celle par
+  défaut) redessine l'écran à quatre fois la taille de l'EGA, avec les
+  commodités du portage ; *Rétro* est l'écran de 1988 et son jeu case par
+  case. L'une comme l'autre accepte neuf aspects, chacun avec ses tuiles, ses
+  images de donjon et son cadre d'écran : *Remastered* (l'art de 1988,
+  tiré de vos fichiers, nettoyé et retravaillé ; Améliorée seulement), *PC EGA*
+  (exactement celui de 1988), *PC CGA* (les quatre couleurs de 1988 pour une
+  carte CGA), et Ultima V tel que les autres ordinateurs pour lesquels il fut
+  fait le dessinaient - *Apple Color*, *Apple //e* et *Apple //c* (ceux de
+  l'Apple II, en couleur et sur moniteur vert ou blanc), *Sharp Shukumei* et
+  *Sharp Senshi* (ceux du Sharp X68000, aux couleurs adoucies ou aux siennes)
+  et *C64*. La musique de l'Ultima V Upgrade joue là où l'Upgrade la jouait,
+  et un seul réglage Son la choisit avec ses effets : Classique, Électronique
+  ou Ambiance, chacun avec des effets dans les mêmes instruments et sa magie
+  faite de sons, pas de mélodies - ou Upgrade (2001), son MIDI avec le
+  haut-parleur PC de 1988. Le Son et les volumes Musique et Effets se règlent
+  dans le menu Pause, sous Audio. Les pages d'histoire - l'introduction, la
+  gitane, la fin - se lisent un paragraphe à la fois, en plus grand et dans
+  les lettres propres au jeu.
+- **Fini de deviner les commandes.** Les menus proposent ce qui a du sens là
+  où vous êtes, et « Blocked! » est gardé pour les murs et l'eau. Marcher
+  contre un coffre le fouille et l'ouvre, contre un ennemi l'attaque, contre
+  des rochers les escalade, contre une porte l'ouvre (la crochète, avec une
+  clé), contre le mur qui cache le passage secret d'une salle de donjon le
+  pousse. Un clavecin ouvre un clavier pour jouer. La saisie Classique refait
+  de chaque commande une lettre, comme en 1988.
+- **Une conversation fondée sur ce que vous avez entendu.** À la manette, au
+  lieu de taper des mots-clés, vous choisissez parmi les mots que vous avez
+  réellement appris, et seulement ceux auxquels le jeu répond. Les mots d'un
+  guide peuvent être ajoutés dans Triches ; la saisie Classique permet encore
+  de taper n'importe quoi. Ce que dit un habitant apparaît dans une boîte en
+  haut de la vue, page par page, avec les mots à dire encadrés en bas, pour
+  que l'on voie à qui l'on parle - un marchand aussi, marchandage compris ;
+  Apparence, Dialogue : Messages garde tout dans le journal des messages,
+  comme en 1988.
+- **Un journal, des cartes et une carte de donjon** qui se remplissent au fil
+  de la partie, gardés avec la sauvegarde. **La Voie** du journal dit jusqu'où
+  vous suivez la voie de l'Avatar, dans les mots mêmes de 1988, jamais en
+  chiffre ; sous les règles Moderne et Récit, elle se lit en quatre parties -
+  en parole, en acte, au combat et en quête - et un acte qui l'a fait bouger est
+  teinté dans le journal des messages.
+- **Votre propre Avatar** (Remastered) : cinq silhouettes et votre choix de
+  peau, de cheveux et de vêtements, changés à n'importe quel miroir. L'ancien
+  « Male or Female? » est devenu « How art thou addressed? » (Dame ou
+  Messire), puisque c'est tout ce qu'il décidait.
+- **Un seul réglage pour les règles** : Récit, Moderne ou Classique. Moderne
+  (par défaut) fait que le poison et la faim blessent au lieu de tuer, partage
+  l'expérience, garde votre dernière dague, lance ou hache de jet, ajoute un
+  peu à l'armure, laisse le groupe enjamber les coffres et le butin qu'un
+  combat laisse, et adoucit le sommeil, le charme et ce qu'un combat peut
+  engendrer - un démon qui possède un membre du groupe est de nouveau chassé.
+  Récit adoucit encore tout cela ; Classique est le jeu de 1988 tel que
+  l'Apple II le joue. [Les règles côte à côte](docs/features.md#difficulté-et-options).
+- **Un combat qui en dit plus** : des attaques éclair, X frappant l'ennemi
+  marqué sans viser (LB et RB en choisissent un autre, et chaque membre garde
+  l'ennemi qu'il a choisi), ce qu'il reste à chaque arc ou arme de jet (« Bow
+  x23: »), un avertissement avant un tir qui pourrait toucher un allié,
+  Changer d'arme pour passer de l'arme de mêlée à l'arme à distance d'un
+  membre, et le Combat auto qui distingue un ami charmé d'un ennemi - pour
+  tout le groupe, ou pour tous sauf l'Avatar quand vous jouez l'Avatar
+  vous-même.
+- **Quelques vieux bugs corrigés** : l'armure protège (dans le jeu DOS de 1988,
+  elle ne servait à rien), le coup d'une créature est tiré comme sur l'Apple II
+  au lieu d'être toujours toute son attaque, les insignes royaux ne perdent plus
+  leur pouvoir sur un sort ou après une nuit de repos, l'Épée de verre se brise
+  comme elle le doit, et une créature invoquée sur un terrain encombré ne le
+  hante plus comme un fantôme.
+  [Corriger le jeu de 1988](docs/fixing-1988.md) raconte comment on les a
+  trouvés, jusqu'aux disquettes Apple II d'origine.
 
-## Design notes
+## Notes de conception
 
-The port's aim is the 1988 game, played the way a modern player expects,
-without giving up what made it itself. A few principles decide most
-things:
+Le but du portage est le jeu de 1988, joué comme un joueur moderne l'attend,
+sans renoncer à ce qui faisait son identité. Quelques principes décident de
+la plupart des choses :
 
-- **Ship none of the PC game.** Like OpenMW, the engine reads everything from
-  the player's own files - even the Remastered art is derived from the
-  original tiles as the game runs: lifted off their ground, toned, and
-  repainted through small per-figure rules, so the Avatar's skin, hair and
-  clothes can be recoloured without redrawing a pixel. The tile-by-tile
-  record is in [standard-originals.md](docs/standard-originals.md). The
-  other computers' looks are the exception: their versions' own tiles and
-  dungeon pictures, which a player of the PC game would not otherwise
-  have, and the PC's pictures recoloured in their colours where a machine's
-  own could not be had.
-- **A controller is enough.** Every choice can be made with the d-pad, A
-  and B. A prompt is always a menu, never a wait for a button you would
-  have to know about; that one rule reshaped the commands, the shops, the
-  spellbook and above all conversation.
-- **Never make the player guess, and never spoil.** The word menus offer
-  only words the player has heard, and only ones the game answers to;
-  the journal's hints say where and who, never the mantra or the Word.
-- **Keep 1988 one setting away.** Changes to the rules are options, with
-  the original as a choice (Classic input, the Classic rules, the Retro
-  interface). Bugs that robbed the player are fixed; quirks that are just
-  flavour are kept.
-- **Say what a choice does.** "Male or Female?" only ever chose the words
-  the Avatar is addressed with, so it now asks exactly that. Every
-  setting explains itself at the foot of the list.
-- **Measure before changing.** The figures' animation pace was worked out
-  from the DOS game's own wait loop: the Enhanced interface moves them
-  at the pace of a 1988 XT, Retro at an AT's.
+- **Ne livrer rien du jeu PC.** Comme OpenMW, le moteur lit tout dans les
+  fichiers du joueur - même l'art Remastered est dérivé des tuiles d'origine
+  à l'exécution : détachées de leur fond, retravaillées, et repeintes par de
+  petites règles propres à chaque silhouette, si bien que la peau, les cheveux
+  et les vêtements de l'Avatar peuvent être recolorés sans redessiner un
+  pixel. Le relevé tuile par tuile est dans
+  [standard-originals.md](docs/standard-originals.md). Les aspects des autres
+  ordinateurs font exception : les tuiles et images de donjon de leurs propres
+  versions, qu'un joueur du jeu PC n'aurait pas autrement, et celles du PC
+  recolorées dans leurs couleurs là où celles d'une machine n'ont pu être
+  obtenues.
+- **Une manette suffit.** Tout choix peut se faire avec la croix, A et B. Une
+  invite est toujours un menu, jamais l'attente d'une touche qu'il faudrait
+  connaître ; cette seule règle a remodelé les commandes, les boutiques, le
+  grimoire et surtout la conversation.
+- **Ne jamais faire deviner le joueur, ne jamais divulgâcher.** Les menus de
+  mots ne proposent que des mots que le joueur a entendus, et seulement ceux
+  auxquels le jeu répond ; les indices du journal disent où et qui, jamais le
+  mantra ni le Mot.
+- **Garder 1988 à un réglage de distance.** Les changements de règles sont des
+  options, l'original restant un choix (la saisie Classique, les règles
+  Classiques, l'interface Rétro). Les bugs qui lésaient le joueur sont
+  corrigés ; les bizarreries qui ne sont que de la couleur locale sont gardées.
+- **Dire ce que fait un choix.** « Male or Female? » ne choisissait que les
+  mots avec lesquels on s'adresse à l'Avatar, donc la question demande
+  désormais exactement cela. Chaque réglage s'explique au bas de la liste.
+- **Mesurer avant de changer.** Le rythme d'animation des personnages a été
+  établi d'après la boucle d'attente du jeu DOS lui-même : l'interface
+  Améliorée les fait bouger au rythme d'un XT de 1988, Rétro à celui d'un AT.
 
-[art-brief.md](docs/art-brief.md) is the brief for an artist taking the
-Remastered look's art further. The modern play and the builds follow the
-[ultima3](https://github.com/synthwave-pixel/ultima3) port.
+[art-brief.md](docs/art-brief.md) est le cahier des charges pour un artiste qui
+voudrait pousser plus loin l'art de l'aspect Remastered. Le jeu moderne et les
+builds suivent le portage [ultima3](https://github.com/synthwave-pixel/ultima3).
 
-## Credits
+## Crédits
 
-The engine's code is under the MIT licence: see [LICENSE](LICENSE). The
-PC game itself is not included, and remains its owners'; the engine plays
-the player's own copy.
+Le code du moteur est sous licence MIT : voir [LICENSE](LICENSE). Le jeu PC
+lui-même n'est pas inclus et reste à ses ayants droit ; le moteur fait tourner
+l'exemplaire du joueur.
 
-- **The ultima3 port**
+- **Le moteur d'origine** : [synthwave-pixel/ultima5](https://github.com/synthwave-pixel/ultima5),
+  dont ce dépôt est un fork. Tout ce qui n'est pas la traduction française lui
+  revient.
+- **Le portage ultima3**
   ([synthwave-pixel/ultima3](https://github.com/synthwave-pixel/ultima3)),
-  the modernized version of LairWare's Ultima III, whose modern play and
-  builds this port follows, and whose Ultima III art and chip sounds it
-  borrows (MIT, Copyright (c) 2025 Leon McNeill; see [LICENSE](LICENSE)): its
-  Standard border caps (`web/public/graphics/standard-caps.png`),
-  its Standard figures and painted grounds (`web/art/standard/u3/`, from
-  which `npm run tiles` draws many of the Remastered look's tiles in
-  `standard-tiles.png`; see [its note](web/art/standard/u3/README.md)),
-  and its Standard sound effects, for the effects the two games share
+  la version modernisée d'Ultima III de LairWare, dont ce portage suit le jeu
+  moderne et les builds, et dont il emprunte l'art et les sons de puce
+  d'Ultima III (MIT, Copyright (c) 2025 Leon McNeill ; voir [LICENSE](LICENSE)) :
+  ses bords Standard (`web/public/graphics/standard-caps.png`), ses silhouettes
+  et ses fonds peints Standard (`web/art/standard/u3/`, à partir desquels
+  `npm run tiles` dessine bien des tuiles de l'aspect Remastered dans
+  `standard-tiles.png` ; voir [sa note](web/art/standard/u3/README.md)), et ses
+  effets sonores Standard, pour les effets que les deux jeux partagent
   (`web/src/audio/chip3.ts`).
-- **The box's painting**, by Denis Loubet for Origin Systems (1988): the
-  key art - Steam's library artwork, the boot screen, the banner above
-  (`art/`, `web/art/cover/`). It remains its owners'.
-- **The PC CGA tiles and dungeon pictures** of the PC CGA look
-  (`web/public/graphics/cga-u5-tiles.png`, `pc-cga-u5-dungeon.png`):
-  Ultima V's own, drawn by Origin Systems for the MS-DOS version's CGA
-  mode (1988), read from its `TILES.4` by `npm run cga`
-  (`web/tools/art/cga.ts`) and its `DNG1-3.4`, `ITEMS.4` and `MON0-7.4`
-  by `npm run cga-dungeon` (`web/tools/art/cgaDungeon.ts`). They remain
-  their owners'.
-- **The Apple II tiles and dungeon pictures** of the Apple Color, Apple //e
-  and Apple //c looks (`web/public/graphics/apple2-u5-tiles.png`,
+- **La peinture de la boîte**, de Denis Loubet pour Origin Systems (1988) :
+  l'illustration principale - le visuel de la bibliothèque Steam, l'écran de
+  démarrage, la bannière ci-dessus (`art/`, `web/art/cover/`). Elle reste à
+  ses ayants droit.
+- **Les tuiles et images de donjon PC CGA** de l'aspect PC CGA
+  (`web/public/graphics/cga-u5-tiles.png`, `pc-cga-u5-dungeon.png`) :
+  celles d'Ultima V, dessinées par Origin Systems pour le mode CGA de la
+  version MS-DOS (1988), lues dans son `TILES.4` par `npm run cga`
+  (`web/tools/art/cga.ts`) et dans ses `DNG1-3.4`, `ITEMS.4` et `MON0-7.4` par
+  `npm run cga-dungeon` (`web/tools/art/cgaDungeon.ts`). Elles restent à leurs
+  ayants droit.
+- **Les tuiles et images de donjon de l'Apple II** des aspects Apple Color,
+  Apple //e et Apple //c (`web/public/graphics/apple2-u5-tiles.png`,
   `apple2-u5-mono.png`, `apple2-u5-dungeon.png`,
-  `apple2-u5-dungeon-mono.png`): Ultima V's own, drawn by Origin Systems
-  for the Apple II version (1988), the tiles read off its Program disk by
-  `npm run apple2` (`web/tools/art/apple2.ts`), the dungeon's walls and
-  things off its Dungeon disk by `npm run apple2-dungeon`
-  (`web/tools/art/apple2Dungeon.ts`). Its disks hold no pictures of the
-  dungeon's wandering creatures, so those, its two narrow doorways and
-  one small thing are the PC's, recoloured in the Apple's colours. They
-  remain their owners'.
-- **The Commodore 64 tiles and dungeon pictures** of the C64 look
-  (`web/public/graphics/c64-u5-tiles.png`, `c64-u5-dungeon.png`): Ultima
-  V's own, drawn by Origin Systems for the Commodore 64 version (1988),
-  the tiles read off its first disk by `npm run c64`
-  (`web/tools/art/c64.ts`), the dungeon's walls and things off its second
-  by `npm run c64-dungeon` (`web/tools/art/c64Dungeon.ts`). Its wandering
-  creatures are hardware sprites not yet decoded, so those and its two
-  narrow doorways are the PC's, recoloured. They remain their owners'.
-- **The Sharp X68000 tiles and dungeon pictures** of the two Sharp looks
-  (`web/public/graphics/x68k-u5-tiles.png`, `x68k-u5-dungeon.png`):
-  Ultima V's own, drawn by Infinity Co., Ltd. for Pony Canyon's Japanese
-  Sharp X68000 release (1990). The tiles are from the
-  [Ultima Codex](https://wiki.ultimacodex.com/wiki/Ultima_V_internal_formats)'s
-  images of them, by `npm run x68k` (`web/tools/art/x68k.ts`); thanks to
-  devonsoft, who first put them in the game. The dungeon's walls, things
-  and creatures are read off its first disk by `npm run x68k-dungeon`
-  (`web/tools/art/x68kDungeon.ts`); it has no pictures of two narrow
-  doorways, so those are the PC's, recoloured. They remain their owners'.
-- **LairWare**, and Leon McNeill, whose Macintosh port of Ultima III,
-  and its source ([beastie/ultima3](https://github.com/beastie/ultima3)), posted in 2025, the ultima3 port grew from - and so,
-  through it, this one. Thank you.
-- **The fonts** in `web/public/fonts/`: IM Fell English (Igino Marini),
-  Sixtyfour (the Sixtyfour Project Authors), UnifrakturMaguntia
-  (j. 'mach' wust, after Peter Wiegel) and
+  `apple2-u5-dungeon-mono.png`) : celles d'Ultima V, dessinées par Origin
+  Systems pour la version Apple II (1988), les tuiles lues sur sa disquette
+  Program par `npm run apple2` (`web/tools/art/apple2.ts`), les murs et objets
+  du donjon sur sa disquette Dungeon par `npm run apple2-dungeon`
+  (`web/tools/art/apple2Dungeon.ts`). Ses disquettes ne contiennent aucune image
+  des créatures errantes du donjon : celles-ci, ses deux passages étroits et
+  un petit objet sont donc celles du PC, recolorées aux couleurs de l'Apple.
+  Elles restent à leurs ayants droit.
+- **Les tuiles et images de donjon du Commodore 64** de l'aspect C64
+  (`web/public/graphics/c64-u5-tiles.png`, `c64-u5-dungeon.png`) : celles
+  d'Ultima V, dessinées par Origin Systems pour la version Commodore 64 (1988),
+  les tuiles lues sur sa première disquette par `npm run c64`
+  (`web/tools/art/c64.ts`), les murs et objets du donjon sur la seconde par
+  `npm run c64-dungeon` (`web/tools/art/c64Dungeon.ts`). Ses créatures errantes
+  sont des sprites matériels pas encore décodés : celles-ci et ses deux
+  passages étroits sont donc celles du PC, recolorées. Elles restent à leurs
+  ayants droit.
+- **Les tuiles et images de donjon du Sharp X68000** des deux aspects Sharp
+  (`web/public/graphics/x68k-u5-tiles.png`, `x68k-u5-dungeon.png`) : celles
+  d'Ultima V, dessinées par Infinity Co., Ltd. pour la sortie japonaise
+  Sharp X68000 de Pony Canyon (1990). Les tuiles viennent des images qu'en
+  donne l'[Ultima Codex](https://wiki.ultimacodex.com/wiki/Ultima_V_internal_formats),
+  par `npm run x68k` (`web/tools/art/x68k.ts`) ; merci à devonsoft, qui les a
+  mises le premier dans le jeu. Les murs, objets et créatures du donjon sont lus
+  sur sa première disquette par `npm run x68k-dungeon`
+  (`web/tools/art/x68kDungeon.ts`) ; elle n'a pas d'images de deux passages
+  étroits, qui sont donc celles du PC, recolorées. Elles restent à leurs ayants
+  droit.
+- **LairWare**, et Leon McNeill, dont le portage Macintosh d'Ultima III et son
+  code source ([beastie/ultima3](https://github.com/beastie/ultima3)), publié en
+  2025, ont donné naissance au portage ultima3 - et donc, par lui, à celui-ci.
+  Merci.
+- **Les polices** de `web/public/fonts/` : IM Fell English (Igino Marini),
+  Sixtyfour (les auteurs du Sixtyfour Project), UnifrakturMaguntia
+  (j. 'mach' wust, d'après Peter Wiegel) et
   [Atkinson Hyperlegible Mono](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Mono)
-  (the Braille Institute of America, via Google Fonts), each under the
-  SIL Open Font License 1.1, whose text is beside it;
-  [OpenDyslexic](https://opendyslexic.org/) Mono (Abbie Gonzalez), under
-  the Bitstream Vera licence and Creative Commons Attribution 3.0
-  (`LICENSE-opendyslexicmono.txt`); and Britannian Runes II, whose
-  maker is not known and which comes with no licence of its own, found
-  through [The Almighty Guru's Game Font Database](https://www.thealmightyguru.com/GameFonts/Series-Ultima.html)
+  (le Braille Institute of America, via Google Fonts), chacune sous licence SIL
+  Open Font 1.1, dont le texte est à côté ;
+  [OpenDyslexic](https://opendyslexic.org/) Mono (Abbie Gonzalez), sous licence
+  Bitstream Vera et Creative Commons Attribution 3.0
+  (`LICENSE-opendyslexicmono.txt`) ; et Britannian Runes II, dont l'auteur est
+  inconnu et qui n'a pas de licence propre, trouvée grâce à
+  [The Almighty Guru's Game Font Database](https://www.thealmightyguru.com/GameFonts/Series-Ultima.html)
   (`SOURCE-britannianrunes.txt`).
-- **The music**: the
-  [Ultima 5 Upgrade](https://exodus.voyd.net/projects/ultima5/)'s, from
-  [The Exodus Project](https://exodus.voyd.net/), by Michael C. Maggio
-  (Voyager Dragon) - its arrangements of the Apple II and Commodore 128
-  score, composed for Origin Systems ([its source](https://bitbucket.org/mcmagi/ultima-exodus/));
-  see [web/public/music/README.txt](web/public/music/README.txt). The
-  port's soundtracks re-voice and re-arrange those tunes. Its Original
-  version is rendered through **MuseScore General** (MIT): FluidR3 by
-  Frank Wen, FluidR3Mono by Michael Cowgill, adapted by S. Christian
-  Collins, with instruments by Ethan Winer and Michael Schorsch - its
-  notices in [MuseScore_General_License.md](web/public/music/MuseScore_General_License.md);
-  rendered by [SpessaSynth](https://github.com/spessasus/spessasynth_core)
-  (Apache-2.0), which is not shipped.
-- **u5d** ([wonst719/u5d](https://github.com/wonst719/u5d)), the
-  reverse-engineered source of the DOS game, whose routines the rules
-  follow.
+- **La musique** : celle de l'
+  [Ultima 5 Upgrade](https://exodus.voyd.net/projects/ultima5/), du
+  [Projet Exodus](https://exodus.voyd.net/), par Michael C. Maggio (Voyager
+  Dragon) - ses arrangements de la partition Apple II et Commodore 128, composée
+  pour Origin Systems ([sa source](https://bitbucket.org/mcmagi/ultima-exodus/)) ;
+  voir [web/public/music/README.txt](web/public/music/README.txt). Les bandes-son
+  du portage réorchestrent et réarrangent ces airs. Sa version Original est
+  rendue avec **MuseScore General** (MIT) : FluidR3 de Frank Wen, FluidR3Mono
+  de Michael Cowgill, adapté par S. Christian Collins, avec des instruments
+  d'Ethan Winer et Michael Schorsch - ses mentions dans
+  [MuseScore_General_License.md](web/public/music/MuseScore_General_License.md) ;
+  rendue par [SpessaSynth](https://github.com/spessasus/spessasynth_core)
+  (Apache-2.0), qui n'est pas livré.
+- **u5d** ([wonst719/u5d](https://github.com/wonst719/u5d)), le code source
+  rétro-ingénieré du jeu DOS, dont les routines inspirent les règles.
