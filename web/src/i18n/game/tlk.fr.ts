@@ -1411,6 +1411,20 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SEXT: '',
     },
   },
+  '1:8': {
+    s: {
+      1: 'un grand homme couvert de cicatrices.\n\n"Au nom de Mondain, qu\'est-ce que vous fichez dans mon phare !"\n\n{8f}{91}',
+      3: 'Voilà une sacrée colle !',
+      4: 'Et bon débarras, aussi.',
+      6: "Oui, vous avez deviné, espèce d'andouille !",
+      7: "Ne saviez-vous pas que c'est une propriété privée ?",
+      9: 'Étiez-vous né aussi laid, ou avez-vous perdu un duel contre une poêle à frire ?',
+      10: 'Pas seulement laid, mais stupide aussi !"\n\n{83}"Qu\'est-ce que vous voulez, d\'abord ?',
+    },
+    k: {
+      LIGH: 'phare',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
