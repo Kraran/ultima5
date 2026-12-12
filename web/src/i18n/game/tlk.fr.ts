@@ -393,4 +393,26 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
     },
     k: {},
   },
+  '2:12': {
+    s: {
+      1: 'une âme hâve et torturée en haillons.',
+      3: 'Je suis ici depuis tant de mois, et tout ça pour avoir enfreint une Loi de Vertu !',
+      4: 'Ne me laissez pas ici ! Je vous en prie, brisez mes chaînes !',
+      8: "Vous êtes en grand danger ! Les gardes, les démons et les Shadowlords pullulent ! Vous devez partir avant qu'il ne soit trop tard !",
+      14: 'Oui, ils viennent souvent ici me battre et me railler !',
+      20: "Peu importe, ils ne sont tous qu'une parodie !",
+      22: 'Ils souillent les fondements de la Vertu !',
+    },
+    k: {
+      GRAV: 'grand',
+      DANG: 'danger',
+      GUAR: 'gardes',
+      DAEM: 'démons',
+      SHAD: 'shadowlords',
+      BREA: 'enfreint',
+      LAW: 'loi',
+      VIRT: 'vertu',
+      TRAV: 'parodie',
+    },
+  },
 };
