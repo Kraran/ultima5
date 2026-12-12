@@ -681,6 +681,29 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       TORT: 'torturé',
     },
   },
+  '0:24': {
+    s: {
+      1: 'un petit enfant meurtri, respirant à peine, affalé aux ceps.',
+      2: 'Au secours.',
+      3: "Je crains d'avoir enfreint une loi !",
+      4: 'Ne partez pas.',
+      6: 'Aidez-moi.',
+      10: "J'ai manqué de faire respecter la Septième Loi de Virtue.",
+      16: "Je n'ai pas dénoncé mon père pour avoir donné trop peu à la charité !",
+      18: 'Mario.',
+      22: "C'est du moins ce qu'on me dit !",
+    },
+    k: {
+      HELP: 'aidez',
+      BROK: 'enfreint',
+      LAW: 'loi',
+      SEVE: 'septième',
+      VIRT: 'virtue',
+      FATH: 'père',
+      DONA: 'donné',
+      CHAR: 'charité',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
