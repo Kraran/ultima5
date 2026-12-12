@@ -2,10 +2,10 @@
 
 ![Ultima V: Warriors of Destiny, 1988 à 2026 - l'Avatar debout au-dessus de son ami tombé, trois Shadowlords dressés au-dessus d'eux, d'après la peinture de la boîte](docs/banner.png)
 
-*Un nouveau moteur pour le jeu MS-DOS de 1988, en TypeScript, pour le
+_Un nouveau moteur pour le jeu MS-DOS de 1988, en TypeScript, pour le
 navigateur, le bureau, la Steam Deck et Android. Comme OpenMW pour
 Morrowind, il ne contient rien du jeu PC : il fait tourner votre propre
-exemplaire.*
+exemplaire._
 
 **Jouer (version originale, en anglais) :** <https://synthwave-pixel.github.io/ultima5/>
 
@@ -65,8 +65,8 @@ aux règles du jeu :
   - les panneaux runiques de `SIGNS.DAT` ;
   - `DATA.OVL` (1246 chaînes sur 1319 ; le reste est surtout des noms propres,
     des runes, des codes internes et l'image de titre, qui reste en anglais).
-- **Les accents** : l'interface *Améliorée* les dessine tous (é, è, ê, à, ç,
-  œ...). L'interface *Rétro* utilise la police DOS de 1988, qui n'a pas
+- **Les accents** : l'interface _Améliorée_ les dessine tous (é, è, ê, à, ç,
+  œ...). L'interface _Rétro_ utilise la police DOS de 1988, qui n'a pas
   d'accents : le texte y est ramené à l'ASCII (« é » devient « e »).
 - **Ce qui reste en anglais**, parce que le jeu l'attend tel quel : les noms
   propres, les vertus, les mantras, les Mots de pouvoir, les mots de passe et
@@ -78,7 +78,7 @@ aux règles du jeu :
 
 **Passer en français.** La langue par défaut est l'anglais. Dans le jeu, ouvrez
 le menu Pause (Échap, Start, ou le bouton de pause de l'écran tactile),
-puis Réglages, Jeu, Langue, et choisissez *Français*. Sur l'écran-titre,
+puis Réglages, Jeu, Langue, et choisissez _Français_. Sur l'écran-titre,
 les réglages Jeu sont aussi accessibles : on peut donc changer de langue avant
 même de commencer. Le choix est gardé avec les réglages de chaque personnage.
 
@@ -187,7 +187,7 @@ Apple Silicon, macOS 13 ou plus récent. Sur un Mac Intel, jouez sur le web.
    dossier personnel ou dans `~/Applications`.
 2. Rendez-le exécutable (`chmod +x ultima5-sp-x86_64.AppImage`) et lancez-le.
    Il se met à jour tout seul.
-3. Sur Ubuntu 22.04 ou plus récent (Mint, Pop!_OS...), s'il ne démarre pas :
+3. Sur Ubuntu 22.04 ou plus récent (Mint, Pop!\_OS...), s'il ne démarre pas :
    `sudo apt install libfuse2t64` (`libfuse2` avant la 24.04).
 
 Vous préférez Flatpak ? Une ligne l'installe, et il se met à jour avec vos
@@ -266,16 +266,16 @@ disposées comme le fait un émulateur (Z est A, X est B) :
 
 ![La manette, telle que l'Aide du jeu la montre](docs/controller.png)
 
-| Manette | Clavier | Ce que cela fait |
-|---|---|---|
-| Croix, stick gauche | Flèches, W A S D | Marcher ; se déplacer dans un menu (gauche et droite tournent une page dans une longue liste) |
-| Stick droit | | Dans un donjon, tourner à gauche ou à droite sur place |
-| A | Entrée, Z (Tab à l'invite) | Ouvrir le menu de ce que vous pouvez faire ici ; choisir |
-| B | Espace, X, B (Échap dans un menu) | Reculer ; à l'invite, passer un tour ; quitter un combat gagné |
-| X | Q, C, / | Attaquer : en combat, une attaque éclair sur l'ennemi marqué (Feu à bord d'un navire ou près d'un canon) |
-| LB, RB | [ et ] | En combat, l'ennemi suivant à frapper ; à la visée, la cible suivante |
-| Y | E, V, Y, . (point) | Lancer un sort ; dans le Journal, un indice ; sur une carte du monde, retour au groupe |
-| Start, Select | Échap à l'invite | Menu Pause |
+| Manette             | Clavier                           | Ce que cela fait                                                                                         |
+| ------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Croix, stick gauche | Flèches, W A S D                  | Marcher ; se déplacer dans un menu (gauche et droite tournent une page dans une longue liste)            |
+| Stick droit         |                                   | Dans un donjon, tourner à gauche ou à droite sur place                                                   |
+| A                   | Entrée, Z (Tab à l'invite)        | Ouvrir le menu de ce que vous pouvez faire ici ; choisir                                                 |
+| B                   | Espace, X, B (Échap dans un menu) | Reculer ; à l'invite, passer un tour ; quitter un combat gagné                                           |
+| X                   | Q, C, /                           | Attaquer : en combat, une attaque éclair sur l'ennemi marqué (Feu à bord d'un navire ou près d'un canon) |
+| LB, RB              | [ et ]                            | En combat, l'ennemi suivant à frapper ; à la visée, la cible suivante                                    |
+| Y                   | E, V, Y, . (point)                | Lancer un sort ; dans le Journal, un indice ; sur une carte du monde, retour au groupe                   |
+| Start, Select       | Échap à l'invite                  | Menu Pause                                                                                               |
 
 **Y pour un indice, et retour au groupe sur la carte.** Dans le Journal, Y donne
 un indice pour la ligne où se trouve la barre : où se trouve un sanctuaire, un
@@ -313,7 +313,7 @@ ou ouvrez le menu Pause (Échap, Start, ou le bouton de pause du pavé tactile) 
 - **Triches**, si vous préférez éviter les corvées.
 
 Le jeu se sauvegarde tout seul quand vous entrez dans une ville, un château,
-une hutte ou un donjon, ou en sortez, et affiche « (saved) » ; vous pouvez
+une hutte ou un donjon, ou en sortez, et affiche « (sauvegardé) » ; vous pouvez
 aussi sauvegarder depuis le menu Pause. Il garde les sept sauvegardes qui
 précèdent la dernière, et quand tout est perdu, vous pouvez revenir à
 n'importe laquelle.
@@ -335,18 +335,18 @@ corrections de bugs de sa version moderne. Tout ce qui est nouveau est
 facultatif. [Les nouveautés, en détail](docs/features.md) en donne la liste
 complète ; voici l'essentiel :
 
-- **Deux interfaces et neuf aspects.** L'interface *Améliorée* (celle par
+- **Deux interfaces et neuf aspects.** L'interface _Améliorée_ (celle par
   défaut) redessine l'écran à quatre fois la taille de l'EGA, avec les
-  commodités du portage ; *Rétro* est l'écran de 1988 et son jeu case par
+  commodités du portage ; _Rétro_ est l'écran de 1988 et son jeu case par
   case. L'une comme l'autre accepte neuf aspects, chacun avec ses tuiles, ses
-  images de donjon et son cadre d'écran : *Remastered* (l'art de 1988,
-  tiré de vos fichiers, nettoyé et retravaillé ; Améliorée seulement), *PC EGA*
-  (exactement celui de 1988), *PC CGA* (les quatre couleurs de 1988 pour une
+  images de donjon et son cadre d'écran : _Remastered_ (l'art de 1988,
+  tiré de vos fichiers, nettoyé et retravaillé ; Améliorée seulement), _PC EGA_
+  (exactement celui de 1988), _PC CGA_ (les quatre couleurs de 1988 pour une
   carte CGA), et Ultima V tel que les autres ordinateurs pour lesquels il fut
-  fait le dessinaient - *Apple Color*, *Apple //e* et *Apple //c* (ceux de
-  l'Apple II, en couleur et sur moniteur vert ou blanc), *Sharp Shukumei* et
-  *Sharp Senshi* (ceux du Sharp X68000, aux couleurs adoucies ou aux siennes)
-  et *C64*. La musique de l'Ultima V Upgrade joue là où l'Upgrade la jouait,
+  fait le dessinaient - _Apple Color_, _Apple //e_ et _Apple //c_ (ceux de
+  l'Apple II, en couleur et sur moniteur vert ou blanc), _Sharp Shukumei_ et
+  _Sharp Senshi_ (ceux du Sharp X68000, aux couleurs adoucies ou aux siennes)
+  et _C64_. La musique de l'Ultima V Upgrade joue là où l'Upgrade la jouait,
   et un seul réglage Son la choisit avec ses effets : Classique, Électronique
   ou Ambiance, chacun avec des effets dans les mêmes instruments et sa magie
   faite de sons, pas de mélodies - ou Upgrade (2001), son MIDI avec le

@@ -82,17 +82,17 @@ Remastered sont dessinés.
 
 ## Aspects et son
 
-- **Deux interfaces**, choisies dans Jeu (Interface). *Améliorée* (celle par défaut) est
+- **Deux interfaces**, choisies dans Jeu (Interface). _Améliorée_ (celle par défaut) est
   l'écran propre au portage, à l'échelle du portage ultima3, avec ses commodités : le
   mouvement fluide, les aides au combat, le donjon plein écran et sa carte, les pancartes
-  gravées, le panneau compact. *Rétro* est l'écran de la version PC de 1988 et son jeu case
+  gravées, le panneau compact. _Rétro_ est l'écran de la version PC de 1988 et son jeu case
   par case. Les réglages d'avant sont repris : l'ancien aspect Moderne est Améliorée, PC
   (1988) est Rétro.
-- **Un seul Son**, choisi dans Audio : la musique et ses effets ensemble. *Classique* (par
-  défaut), *Électronique* et *Ambiance* sont chacun une bande-son (plus bas) et une suite
+- **Un seul Son**, choisi dans Audio : la musique et ses effets ensemble. _Classique_ (par
+  défaut), _Électronique_ et _Ambiance_ sont chacun une bande-son (plus bas) et une suite
   d'effets dans son son : un effet qui porte une note est écrit une fois et joué par les
   instruments propres à chaque bande-son, si bien qu'un combat gagné est celui de
-  l'orchestre en Classique et celui des synthés en Électronique. *Upgrade (2001)* est le
+  l'orchestre en Classique et celui des synthés en Électronique. _Upgrade (2001)_ est le
   MIDI de l'Upgrade avec le haut-parleur PC tel que le pilotait le jeu DOS - ce
   qu'entendaient les joueurs de l'Upgrade.
   - Les suites ont été réglées à l'oreille pour être faciles à écouter des heures : rien
@@ -103,9 +103,9 @@ Remastered sont dessinés.
     différents à chaque fois, et la musique est baissée sous les longs.
   - La magie est du design sonore plutôt que de la musique, la même dans les trois :
     ni bonne ni mauvaise, comme un sort peut guérir ou blesser. Un sort est de l'air qui
-    s'engouffre dans un *sub bloom*, une houle profonde de pression ; à partir du troisième
-    cercle une *chambre* y résonne, les résonances d'une salle de pierre, plus forte à
-    chaque cercle ; à partir du sixième, des *murmures*, un souffle à travers les voyelles
+    s'engouffre dans un _sub bloom_, une houle profonde de pression ; à partir du troisième
+    cercle une _chambre_ y résonne, les résonances d'une salle de pierre, plus forte à
+    chaque cercle ; à partir du sixième, des _murmures_, un souffle à travers les voyelles
     d'une voix ; et le huitième est tout cela à la fois. Le sort raté, la magie défaite,
     une invocation, le Sceptre, un artefact, la moongate, la lumière du guérisseur et le
     sommeil sont faits des mêmes.
@@ -132,7 +132,7 @@ Remastered sont dessinés.
 - **Neuf aspects** (Apparence, Look), un seul choix pour l'une ou l'autre interface, comme le
   portage ultima3 a ses jeux. Un aspect est l'Ultima V d'une machine tel qu'on y jouait : ses
   tuiles, ses images de donjon en vue subjective et le cadre de son écran ensemble.
-  - *Remastered* (par défaut ; Améliorée seulement) : les terres, silhouettes et mobilier
+  - _Remastered_ (par défaut ; Améliorée seulement) : les terres, silhouettes et mobilier
     propres au jeu de 1988, tirés des tuiles du joueur à l'exécution, détachés de leur fond,
     retravaillés dans la palette Standard, et redessinés là où l'original était une tache
     (gravats, ossements, bastingage de navire), chaque personne et créature avec un fin trait
@@ -142,15 +142,15 @@ Remastered sont dessinés.
     berge de rivière. Les villes et bâtiments sont ceux de l'écran Amélioré. Son donjon est
     fait des propres images du PC aux couleurs du couloir (plus bas), et son cadre est le
     cuivré, teinté selon l'endroit où se trouve le groupe.
-  - *PC EGA* : exactement le jeu PC de 1988, tiré des fichiers du joueur : ses tuiles, chacune
+  - _PC EGA_ : exactement le jeu PC de 1988, tiré des fichiers du joueur : ses tuiles, chacune
     entière sur noir comme l'EGA les dessinait, avec le groupe dans le monde sous la forme de
     l'icône unique de 1988 ; son donjon ; son cadre bleu.
-  - *PC CGA* : le jeu PC de 1988 pour une carte CGA, en cyan, magenta et blanc sur noir de la
+  - _PC CGA_ : le jeu PC de 1988 pour une carte CGA, en cyan, magenta et blanc sur noir de la
     CGA : les dessins de l'EGA recolorés à la main, tuile par tuile et image par image. Les
     tuiles viennent du `TILES.4` du jeu (`npm run cga`), le donjon de ses `DNG1-3.4`,
     `ITEMS.4` et `MON0-7.4` (`npm run cga-dungeon`), chaque pièce la sienne ; les deux sont
     livrés avec la page, si bien qu'aucune copie n'a besoin de ces fichiers.
-  - *Apple Color* : les propres tuiles Apple II d'Ultima V, les 512, dans les six couleurs de
+  - _Apple Color_ : les propres tuiles Apple II d'Ultima V, les 512, dans les six couleurs de
     l'Apple II, chaque tuile entière sur noir comme l'Apple la dessinait. Le jeu a d'abord été
     dessiné pour l'Apple II, ses tuiles PC ensuite ; les tuiles viennent de la disquette
     Program de la version Apple (`npm run apple2`), les murs et objets du donjon de sa
@@ -158,10 +158,10 @@ Remastered sont dessinés.
     est livré avec la page, si bien que le jeu PC est tout ce qu'il faut à un joueur. Ses
     disquettes n'ont pas d'images des créatures errantes du donjon : celles-ci, ses deux
     passages étroits et un petit objet sont ceux du PC, recolorés aux couleurs de l'Apple.
-  - *Apple //e* et *Apple //c* : la même chose sur un moniteur monochrome, chaque point
+  - _Apple //e_ et _Apple //c_ : la même chose sur un moniteur monochrome, chaque point
     allumé net et seul, vert (celui du //e) ou blanc (celui du //c).
-  - *Sharp Shukumei* et *Sharp Senshi* : les tuiles de la version japonaise Sharp X68000
-    (1990), nommées d'après les moitiés de son titre, *Ultima V: Shukumei no Senshi*
+  - _Sharp Shukumei_ et _Sharp Senshi_ : les tuiles de la version japonaise Sharp X68000
+    (1990), nommées d'après les moitiés de son titre, _Ultima V: Shukumei no Senshi_
     (« Warriors of Destiny ») - Shukumei dans des couleurs plus douces, Senshi dans les huit
     du X68000 lui-même, telles que ses disquettes les ont. Au double du détail du PC, ses
     gens et créatures se dressant sur la terre comme le X68000 les dessinait
@@ -170,13 +170,13 @@ Remastered sont dessinés.
     objets et créatures en couleur, au double de la taille du PC (`npm run x68k-dungeon`, de
     sa première disquette). Elle n'a pas d'images de deux passages étroits : ce sont ceux du
     PC, recolorés dans ses couleurs.
-  - *C64* : les tuiles de la version Commodore 64, dans ses couleurs, chacune entière sur noir
+  - _C64_ : les tuiles de la version Commodore 64, dans ses couleurs, chacune entière sur noir
     (`npm run c64`, de sa première disquette), et les murs et objets de son donjon, des lignes
     bleu clair sur noir, à sa propre taille (`npm run c64-dungeon`, de sa seconde). Ses
     créatures errantes sont des sprites matériels pas encore décodés : celles-ci et ses deux
     passages étroits sont ceux du PC, recolorés.
 
-  Chaque jeu est les 512 tuiles du PC dans l'ordre du PC ; *Tous les jeux, côte à côte* de la
+  Chaque jeu est les 512 tuiles du PC dans l'ordre du PC ; _Tous les jeux, côte à côte_ de la
   page des tuiles montre chaque tuile dans les huit, et la page des donjons le couloir de
   chaque jeu. L'eau coule, les flammes vacillent et (dans les jeux Apple et PC CGA) les
   drapeaux flottent comme sur le PC. Chaque aspect sauf Remastered a le cadre plat propre à sa
@@ -185,6 +185,7 @@ Remastered sont dessinés.
   prend PC EGA, l'aspect dont il est tiré. Les réglages d'avant sont repris : un joueur sur
   l'aspect PC (1988) garde les tuiles qu'il avait, et l'ancien réglage Contours a disparu, les
   silhouettes de Remastered étant toujours cernées.
+
 - **Les effets n'arrêtent pas le jeu.** Un effet joue et le jeu continue, comme ceux du portage
   ultima3. Le jeu DOS restait figé tant que son haut-parleur sonnait (un sort du premier cercle
   tenait la vue clignotante près de deux secondes) ; désormais un sort clignote un dixième de
@@ -616,13 +617,14 @@ demandent dans une petite boîte à deux colonnes en bas de la vue, l'autel et l
 vue au-dessus, et la boîte est rangée une seconde avant chaque chant ; les deuxième et troisième chants sont
 proposés à partir du mot qu'on vient de chanter. La question d'un citadin se répond par Oui, Non, ou ce
 qu'elle attend de ce qu'on a entendu. Une question qui n'attend rien en particulier et n'est pas un oui-non
+
 - le « how art thou doing on this fine day? » de Camile - propose quelques réponses écrites pour elle
-(« Bien », « Mal »), le citadin continuant comme il le faisait avec tout ce qu'on tapait. Une question
-« l'un ou l'autre » - le « leave on thy own or must I throw thee off the battlements? » de Stillwelt -
-propose ses deux réponses à la place de Oui, Non et chaque mot qu'elle attend. Une seule question est une énigme -
-Lord Kenneth, qui enseigne le clavecin, demande les notes suivantes d'un air que 1988 imprimait dans le Book
-of Lore - et se répond à partir des lettres mêmes de sa réponse, en quatre ordres, un mauvais se grisant une
-fois essayé. C'est plus facile qu'avant, et voulu ainsi.
+  (« Bien », « Mal »), le citadin continuant comme il le faisait avec tout ce qu'on tapait. Une question
+  « l'un ou l'autre » - le « leave on thy own or must I throw thee off the battlements? » de Stillwelt -
+  propose ses deux réponses à la place de Oui, Non et chaque mot qu'elle attend. Une seule question est une énigme -
+  Lord Kenneth, qui enseigne le clavecin, demande les notes suivantes d'un air que 1988 imprimait dans le Book
+  of Lore - et se répond à partir des lettres mêmes de sa réponse, en quatre ordres, un mauvais se grisant une
+  fois essayé. C'est plus facile qu'avant, et voulu ainsi.
 
 Les menus Dire et Répondre se tiennent au pied de la vue, encadrés comme la boîte Oui et Non, aussi larges
 que leur ligne la plus longue et centrés, sans titre : une rangée à l'écart du groupe, et de celui à qui il
@@ -678,8 +680,7 @@ se dire. Pour jurer devant un citadin, réglez Saisie sur Classique et tapez-le.
   le vent, dans un donjon avec la direction où fait face le groupe. Le sort durable en vigueur est nommé sous
   le groupe avec ses tours restants (« Protection 17 »), et sans aucun, les regalia portés (« Black Badge »),
   comme l'unique emplacement de 1988 montrait l'un ou l'autre ; les regalia sont aussi sur la bordure haute de
-  la boîte (« Crown »). La date est redessinée en plein combat comme partout. L'interface Rétro garde l'écran de
-  1988.
+  la boîte (« Crown »). La date est redessinée en plein combat comme partout. L'interface Rétro garde l'écran de 1988.
 - **Les noms prennent la couleur de leur état** : vert empoisonné, lavande endormi, rose charmé en combat, gris
   mort, bleu quand l'apparition du camp accorderait un niveau. Les points de vie s'affichent en actuels sur
   maximum (« 5/240 », l'actuel en jaune quand il est bas et en rouge quand il est presque épuisé). La lettre de
@@ -763,35 +764,35 @@ se dire. Pour jurer devant un citadin, réglez Saisie sur Classique et tapez-le.
   l'Apple II l'a - là où le jeu DOS et l'Apple II diffèrent, la conception de l'Apple II, comme le dit
   [Corrections du jeu de 1988](fixing-1988.md). Moderne l'adoucit, et Récit davantage. En détail :
 
-| | Récit | Moderne | Classique (1988, l'Apple II) |
-|---|---|---|---|
-| **Poison** | S'arrête à 1 point de vie | S'arrête à 1 point de vie | Peut tuer |
-| **Faim** | Ne blesse jamais, rien n'est dit ; la nourriture se mange tout de même | S'arrête à la moitié des points de vie du groupe | Peut tuer |
-| **L'expérience d'une mise à mort** | Tout à chacun des vivants | La moitié, arrondie au supérieur, à chacun des vivants | Tout à celui qui frappe |
-| **La dernière dague, lance ou hache de jet** | Gardée | Gardée | Peut être jetée |
-| **Flèches et carreaux portés** | 999, un achat en ajoutant 99 | 999, un achat en ajoutant 99 | 99, un achat remplissant le carquois ; ce qu'on apporte des autres règles est gardé, sans rien y ajouter, jusqu'à être tiré à 99 |
-| **Un arc ou une arbalète sans flèches ni carreaux** | Équipé tout de même, et gardé en main | Équipé tout de même, et gardé en main | Ne peut s'équiper ; le dernier tir le range |
-| **Ajouté à l'armure avant le jet d'un coup** | +10 tant que le groupe a de la nourriture, +3 sans | +3 | +0, l'armure seule |
-| **Le coup d'une gargouille, d'un démon ou d'un dragon** | La moitié de son attaque pour tout | La moitié de son attaque pour tout | 1 à son attaque |
-| **Le coup de toute autre créature** | 1 à son attaque | 1 à son attaque | 1 à son attaque |
-| **Un dormeur touché, et debout** | Une chance sur deux de se réveiller | Une chance sur deux de se réveiller | Dort toujours |
-| **Un dormeur, chaque tour** | Se réveille 1 fois sur 10 | Se réveille 1 fois sur 10 | Membres 1 sur 16, créatures 1 sur 17 |
-| **Le charmé ou le possédé** | Peut s'en défaire à chaque tour, sur le jet qui y a résisté | Peut s'en défaire à chaque tour | Retenu pendant tout le combat |
-| **Un démon qui a possédé l'un du groupe** | Chassé à ses côtés quand cela finit : un invoqué pendant le combat avec 1 point de vie, un coup de la disparition ; un avec lequel le combat a commencé affaibli comme avec les règles Moderne | Chassé à ses côtés, affaibli de combien le jet du membre pour s'en défaire est resté sous sa cible (2,5 % de ses points de vie le point - plus le membre est malin, plus c'est dur), ou d'un cinquième quand la possession a fini autrement | Disparu avec la possession |
-| **Un évanouissement** (plus personne de non possédé debout, un Shadowlord tué ou en fuite) | Libère le premier membre possédé | Libère le premier | Les libère tous |
-| **Un invocateur fait entrer un démon** | 1 tour sur 8 | 1 tour sur 8 | 1 tour sur 32 |
-| **Copies et invocations qu'un combat permet** (les deux camps ensemble) | 6 | 12 | Aucune borne |
-| **Fois qu'une créature avec laquelle le combat a commencé peut se diviser** (une copie une de moins) | 2 | 3 | Aucune borne |
-| **Une égratignure divise un gargouille ou une vase** | Non | Non | Oui |
-| **L'armure du mimique** | 3 | 3 | 8 |
-| **Un corpser blessé qui fuit** | S'échappe aussitôt sous terre, sauf si le groupe l'encercle sans chemin vers le bord du terrain ; encerclé, il reste et se bat | Comme Récit | Ne creuse que dans l'herbe, et enterré à la dernière, hors d'atteinte, se soigne jusqu'à se battre de nouveau |
-| **Un coffre, ou du butin qui traîne, en combat** | Enjambé, comme un corps - par l'un ou l'autre camp ; on marche dedans pour l'ouvrir ou le prendre une fois qu'aucun ennemi ne tient debout | Enjambé, comme Récit | Sur le chemin, tant qu'on ne s'en est pas occupé |
-| **Combat auto et l'un du groupe charmé contre lui** | Le laisse tranquille | Le laisse tranquille | Le frappe |
-| **Peur et An Corp Xen sur les créatures du groupe lui-même** (invoquées, ou charmées de son côté) | Passées | Passées | Mises en fuite avec les ennemis, comme en 1988 |
-| **Dormeurs quand on quitte le combat d'un camp pris en embuscade** | Se réveillent | Se réveillent | Dorment toujours (dehors dans Britannia, jusqu'à une ville, un sort ou le prochain camp) |
-| **Le vieil homme à un camp en extérieur qui s'est reposé** | Chaque fois qu'un niveau est dû ; sinon 1 sur 4, pas dans les deux semaines suivant sa dernière visite | Comme Récit | 1 sur 4, à chaque camp |
-| **In Lor, ou un parchemin de Lumière, avec une lumière plus longue allumée** | La plus longue gardée | La plus longue gardée | Ramenée à la sienne (les 100 minutes d'In Lor, les 240 du parchemin), comme en 1988 |
-| **Une potion** | Ce que dit sa couleur | Ce que dit sa couleur | 1 sur 16 la potion de sommeil, quelle que soit sa couleur, et 1 sur 16 l'une des huit, comme en 1988 - dit dans le journal (« The potion was not what it seemed! ») |
+|                                                                                                      | Récit                                                                                                                                                                                          | Moderne                                                                                                                                                                                                                                     | Classique (1988, l'Apple II)                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Poison**                                                                                           | S'arrête à 1 point de vie                                                                                                                                                                      | S'arrête à 1 point de vie                                                                                                                                                                                                                   | Peut tuer                                                                                                                                                           |
+| **Faim**                                                                                             | Ne blesse jamais, rien n'est dit ; la nourriture se mange tout de même                                                                                                                         | S'arrête à la moitié des points de vie du groupe                                                                                                                                                                                            | Peut tuer                                                                                                                                                           |
+| **L'expérience d'une mise à mort**                                                                   | Tout à chacun des vivants                                                                                                                                                                      | La moitié, arrondie au supérieur, à chacun des vivants                                                                                                                                                                                      | Tout à celui qui frappe                                                                                                                                             |
+| **La dernière dague, lance ou hache de jet**                                                         | Gardée                                                                                                                                                                                         | Gardée                                                                                                                                                                                                                                      | Peut être jetée                                                                                                                                                     |
+| **Flèches et carreaux portés**                                                                       | 999, un achat en ajoutant 99                                                                                                                                                                   | 999, un achat en ajoutant 99                                                                                                                                                                                                                | 99, un achat remplissant le carquois ; ce qu'on apporte des autres règles est gardé, sans rien y ajouter, jusqu'à être tiré à 99                                    |
+| **Un arc ou une arbalète sans flèches ni carreaux**                                                  | Équipé tout de même, et gardé en main                                                                                                                                                          | Équipé tout de même, et gardé en main                                                                                                                                                                                                       | Ne peut s'équiper ; le dernier tir le range                                                                                                                         |
+| **Ajouté à l'armure avant le jet d'un coup**                                                         | +10 tant que le groupe a de la nourriture, +3 sans                                                                                                                                             | +3                                                                                                                                                                                                                                          | +0, l'armure seule                                                                                                                                                  |
+| **Le coup d'une gargouille, d'un démon ou d'un dragon**                                              | La moitié de son attaque pour tout                                                                                                                                                             | La moitié de son attaque pour tout                                                                                                                                                                                                          | 1 à son attaque                                                                                                                                                     |
+| **Le coup de toute autre créature**                                                                  | 1 à son attaque                                                                                                                                                                                | 1 à son attaque                                                                                                                                                                                                                             | 1 à son attaque                                                                                                                                                     |
+| **Un dormeur touché, et debout**                                                                     | Une chance sur deux de se réveiller                                                                                                                                                            | Une chance sur deux de se réveiller                                                                                                                                                                                                         | Dort toujours                                                                                                                                                       |
+| **Un dormeur, chaque tour**                                                                          | Se réveille 1 fois sur 10                                                                                                                                                                      | Se réveille 1 fois sur 10                                                                                                                                                                                                                   | Membres 1 sur 16, créatures 1 sur 17                                                                                                                                |
+| **Le charmé ou le possédé**                                                                          | Peut s'en défaire à chaque tour, sur le jet qui y a résisté                                                                                                                                    | Peut s'en défaire à chaque tour                                                                                                                                                                                                             | Retenu pendant tout le combat                                                                                                                                       |
+| **Un démon qui a possédé l'un du groupe**                                                            | Chassé à ses côtés quand cela finit : un invoqué pendant le combat avec 1 point de vie, un coup de la disparition ; un avec lequel le combat a commencé affaibli comme avec les règles Moderne | Chassé à ses côtés, affaibli de combien le jet du membre pour s'en défaire est resté sous sa cible (2,5 % de ses points de vie le point - plus le membre est malin, plus c'est dur), ou d'un cinquième quand la possession a fini autrement | Disparu avec la possession                                                                                                                                          |
+| **Un évanouissement** (plus personne de non possédé debout, un Shadowlord tué ou en fuite)           | Libère le premier membre possédé                                                                                                                                                               | Libère le premier                                                                                                                                                                                                                           | Les libère tous                                                                                                                                                     |
+| **Un invocateur fait entrer un démon**                                                               | 1 tour sur 8                                                                                                                                                                                   | 1 tour sur 8                                                                                                                                                                                                                                | 1 tour sur 32                                                                                                                                                       |
+| **Copies et invocations qu'un combat permet** (les deux camps ensemble)                              | 6                                                                                                                                                                                              | 12                                                                                                                                                                                                                                          | Aucune borne                                                                                                                                                        |
+| **Fois qu'une créature avec laquelle le combat a commencé peut se diviser** (une copie une de moins) | 2                                                                                                                                                                                              | 3                                                                                                                                                                                                                                           | Aucune borne                                                                                                                                                        |
+| **Une égratignure divise un gargouille ou une vase**                                                 | Non                                                                                                                                                                                            | Non                                                                                                                                                                                                                                         | Oui                                                                                                                                                                 |
+| **L'armure du mimique**                                                                              | 3                                                                                                                                                                                              | 3                                                                                                                                                                                                                                           | 8                                                                                                                                                                   |
+| **Un corpser blessé qui fuit**                                                                       | S'échappe aussitôt sous terre, sauf si le groupe l'encercle sans chemin vers le bord du terrain ; encerclé, il reste et se bat                                                                 | Comme Récit                                                                                                                                                                                                                                 | Ne creuse que dans l'herbe, et enterré à la dernière, hors d'atteinte, se soigne jusqu'à se battre de nouveau                                                       |
+| **Un coffre, ou du butin qui traîne, en combat**                                                     | Enjambé, comme un corps - par l'un ou l'autre camp ; on marche dedans pour l'ouvrir ou le prendre une fois qu'aucun ennemi ne tient debout                                                     | Enjambé, comme Récit                                                                                                                                                                                                                        | Sur le chemin, tant qu'on ne s'en est pas occupé                                                                                                                    |
+| **Combat auto et l'un du groupe charmé contre lui**                                                  | Le laisse tranquille                                                                                                                                                                           | Le laisse tranquille                                                                                                                                                                                                                        | Le frappe                                                                                                                                                           |
+| **Peur et An Corp Xen sur les créatures du groupe lui-même** (invoquées, ou charmées de son côté)    | Passées                                                                                                                                                                                        | Passées                                                                                                                                                                                                                                     | Mises en fuite avec les ennemis, comme en 1988                                                                                                                      |
+| **Dormeurs quand on quitte le combat d'un camp pris en embuscade**                                   | Se réveillent                                                                                                                                                                                  | Se réveillent                                                                                                                                                                                                                               | Dorment toujours (dehors dans Britannia, jusqu'à une ville, un sort ou le prochain camp)                                                                            |
+| **Le vieil homme à un camp en extérieur qui s'est reposé**                                           | Chaque fois qu'un niveau est dû ; sinon 1 sur 4, pas dans les deux semaines suivant sa dernière visite                                                                                         | Comme Récit                                                                                                                                                                                                                                 | 1 sur 4, à chaque camp                                                                                                                                              |
+| **In Lor, ou un parchemin de Lumière, avec une lumière plus longue allumée**                         | La plus longue gardée                                                                                                                                                                          | La plus longue gardée                                                                                                                                                                                                                       | Ramenée à la sienne (les 100 minutes d'In Lor, les 240 du parchemin), comme en 1988                                                                                 |
+| **Une potion**                                                                                       | Ce que dit sa couleur                                                                                                                                                                          | Ce que dit sa couleur                                                                                                                                                                                                                       | 1 sur 16 la potion de sommeil, quelle que soit sa couleur, et 1 sur 16 l'une des huit, comme en 1988 - dit dans le journal (« The potion was not what it seemed! ») |
 
 La même chose sous les trois : l'armure portée compte (celle du jeu DOS ne faisait rien) ; le coup d'une
 créature est tiré au sort, jamais toute son attaque à chaque fois ; résister à un charme est de
@@ -880,9 +881,9 @@ nombres aléatoires sont aléatoires. Tout autre mal du jeu tue comme il l'a tou
   morsure ou ses griffes, et pour ce qu'elle lance, crache ou souffle (le feu d'un démon, le crachat d'un python)
   un ennemi à sa propre portée sur une ligne dégagée, un ennemi avec un ami à côté étant passé comme pour un tir.
   Visé à la main, son viseur va aussi loin que cette portée et pas plus.
-- **Combat auto** (menu Pause) : Non, Alliés ou Tous, un appui le faisant passer de l'un à l'autre. *Tous* joue le
+- **Combat auto** (menu Pause) : Non, Alliés ou Tous, un appui le faisant passer de l'un à l'autre. _Tous_ joue le
   groupe, et les créatures invoquées ou charmées de son côté, jusqu'à ce qu'on le coupe (plus bas) ou qu'il rende
-  le combat. *Alliés* les joue tous sauf l'Avatar, que le joueur joue : les touches sont alors celles du joueur,
+  le combat. _Alliés_ les joue tous sauf l'Avatar, que le joueur joue : les touches sont alors celles du joueur,
   et celle pressée pendant le tour d'un allié est lâchée ; une fois le terrain gagné les alliés passent, et
   l'Avatar le quitte (Quitter combat, Piller et partir, la sortie d'une salle) - ou, l'Avatar tombé, endormi ou
   charmé, les alliés le quittent comme Tous le fait. Tous pille un terrain gagné comme Piller et partir - chaque
@@ -1031,6 +1032,7 @@ nombres aléatoires sont aléatoires. Tout autre mal du jeu tue comme il l'a tou
   stirs. ». Un indice sur des choses dont la quête est quitte - la quête de sa vertu accomplie, son donjon descellé,
   son Shadowlord tué, son éclat ou ses regalia tenus - est grisé et mis après le reste, et compté à part (« Mantras
   1/3 » : un reste à utiliser, sur trois).
+
 - **La carte** : la carte avec laquelle le groupe est parti - les côtes de Britannia dessinées à l'encre sur papier d'après le
   propre BRIT.DAT du joueur, les lieux que connaissait le cartographe marqués en brun (comme la carte de tissu dans la boîte :
   ses villes, châteaux, forts, villages, phares, sanctuaires et moongates, mais ni hutte ni donjon tant que le groupe ne l'a pas
@@ -1182,7 +1184,7 @@ disquettes Apple II d'origine - est raconté dans [Corriger le jeu de 1988](fixi
 
 Le jeu se sauvegarde de lui-même, comme le fait le portage ultima3, chaque fois que le groupe passe de l'extérieur à
 l'intérieur d'un lieu - une ville, un château, un fort, une hutte ou un donjon - ou en sort (jamais aux portes à
-l'intérieur d'un lieu), et dit « (saved) » quand c'est fait ; ce qui est sauvegardé est toujours le groupe dehors, sur
+l'intérieur d'un lieu), et dit « (sauvegardé) » quand c'est fait ; ce qui est sauvegardé est toujours le groupe dehors, sur
 la case du lieu. Il se sauvegarde aussi à Quitter (Q) et depuis le menu pause, dans le stockage du navigateur. Le
 navigateur est prié de garder le stockage de la page, et un onglet de navigateur iOS est averti, une fois par jour, des
 sept jours de WebKit.
@@ -1191,7 +1193,7 @@ sept jours de WebKit.
 côte à côte d'un seul joueur - chacun avec ses propres sauvegardes (la dernière et les sept d'avant) et tous ses propres
 réglages, jeu, aspect, son et saisie confondus. Nouveau personnage en ajoute un, avec une copie des réglages utilisés,
 et ne remplace personne. Avec un seul personnage Poursuivre le voyage entre directement ; avec plusieurs il demande
-*Quel voyageur ?*, la dernière sauvegarde la plus récente d'abord, chacun par nom et niveau, où ils sont et quand ils
+_Quel voyageur ?_, la dernière sauvegarde la plus récente d'abord, chacun par nom et niveau, où ils sont et quand ils
 ont sauvegardé pour la dernière fois, et sa dernière ligne, Supprimer un perso..., en laisse partir un avec toutes ses
 sauvegardes après une double demande ; Supprimer un perso, une ligne propre au titre chaque fois qu'un personnage est
 gardé, fait de même pour n'importe lequel, le seul aussi (Poursuivre le voyage devenant alors grisé). Une version plus
@@ -1215,8 +1217,8 @@ le dossier du jeu par compte et synchronisées par Steam Cloud, à part de celle
 Importer font passer une partie de l'un à l'autre. Le titre de la fenêtre et l'écran titre disent Ultima V Enhanced
 Edition et la version, et Réglages se termine par les deux, une ligne chacun.
 
-La sauvegarde est vérifiée : chaque sauvegarde est relue avant que le jeu dise « (saved) » ou « Done. », et là où elle ne
-peut être gardée (stockage plein ou fermé, comme dans une fenêtre privée) le journal dit « Not saved! » et les sauvegardes
+La sauvegarde est vérifiée : chaque sauvegarde est relue avant que le jeu dise « (sauvegardé) » ou « Fait ! », et là où elle ne
+peut être gardée (stockage plein ou fermé, comme dans une fenêtre privée) le journal dit « Non sauvegardé ! » et les sauvegardes
 d'avant sont laissées telles qu'elles étaient. Le jeu garde les sept sauvegardes d'avant la dernière, huit en tout, faites
 à la main ou à une porte, et une sauvegarde d'une partie où rien n'a été joué depuis n'est pas gardée deux fois ; quand le
 stockage est plein, la plus ancienne sauvegarde antérieure - de n'importe qui - fait de la place, et la dernière sauvegarde
@@ -1244,7 +1246,7 @@ L'appli bureau vérifie aussi son propre code au chargement (l'intégrité ASAR 
 avec l'exécution comme Node, NODE_OPTIONS et l'inspecteur désactivés) : une copie altérée refuse de démarrer.
 
 Exporter et Importer (Sauvegardes dans le menu du titre, Réglages en jeu) se font tout à l'écran, si bien qu'une manette peut les
-faire, un personnage à la fois : la partie en cours, ou au titre celle choisie (*Exporter la partie de qui ?*, là où il y en a
+faire, un personnage à la fois : la partie en cours, ou au titre celle choisie (_Exporter la partie de qui ?_, là où il y en a
 plusieurs), part avec ses réglages vers le presse-papiers ou un fichier (`ultima5-Name-YYYYMMDD-HHMM.json`), et revient de l'un ou
 l'autre, vérifiée - un fichier qui n'est pas une sauvegarde d'Ultima V dit pourquoi - comme un nouveau personnage une fois Ajouter
 choisi ; là où un du même nom est gardé, Remplacer le met à la place de sa partie (la partie remplacée gardée parmi ses sauvegardes
@@ -1254,7 +1256,7 @@ qu'il passe intact par le courrier, la messagerie et les presse-papiers ; et ce 
 guillemets courbés, une marque d'ordre des octets, des espaces de largeur nulle ou insécables insérées) est défait à l'Import, où
 le texte ne se lirait pas tel qu'il est venu. Dans l'appli Android, « To a file » d'Exporter ouvre le sélecteur propre à Android pour
 l'endroit où va le fichier, proposé sous ce nom ; le nom peut y être changé, et le jeu dit le nom sous lequel il a été sauvegardé.
-Annuler le sélecteur ne sauvegarde rien. « From a file » d'Importer ouvre le sélecteur d'Android pour un fichier à lire.
+Annuler le sélecteur ne sauvegarde rien. « Depuis un fichier » d'Importer ouvre le sélecteur d'Android pour un fichier à lire.
 
 ## Sous le capot : comment est dessinée l'interface Améliorée
 

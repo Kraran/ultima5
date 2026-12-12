@@ -9,6 +9,7 @@
  */
 
 import { GAME_ID } from '../brand.ts';
+import { t as tx } from '../i18n/index.ts';
 import { kept } from './keyStore.ts';
 import { charKey, chooseCharacter, MAX_CHARACTERS, newCharacter } from './characters.ts';
 import type { GameCore } from './gameCore.ts';
@@ -107,7 +108,7 @@ export function exportName(when = new Date(), who = ''): string {
 }
 
 /** A character, as a list of them names each: the Avatar's name ("Shalom"). */
-const nameOf = (c: Character): string => saveCodec().avatarName(c.data) || 'The nameless';
+const nameOf = (c: Character): string => saveCodec().avatarName(c.data) || tx('xfer.nameless');
 
 const say = async (g: GameCore, title: string, text: string): Promise<void> => void (await showText(g, title, wrap(text)));
 
@@ -121,7 +122,7 @@ export async function exportGame(g: GameCore): Promise<void> {
   if (all.length > 1) {
     const i = await choose(
       g,
-      'Export whose game?',
+      tx('xfer.whose'),
       all.map((c) => ({ label: nameOf(c) })),
       0,
       true,
@@ -130,14 +131,14 @@ export async function exportGame(g: GameCore): Promise<void> {
     id = all[i].id;
   }
   const text = exportText(g, id);
-  if (!text) return say(g, 'Export', 'There is no saved game to export.');
+  if (!text) return say(g, tx('xfer.export'), tx('xfer.nothing'));
   const fileName = exportName(new Date(), saveCodec().avatarName(saveCodec().parse(text)));
   const where = await choose(
     g,
-    'Export',
+    tx('xfer.export'),
     [
-      { label: 'To the clipboard', note: 'To paste into Import on another browser or device.' },
-      ...(t.save ? [{ label: 'To a file', note: `Saved as ${fileName}.` }] : []),
+      { label: tx('xfer.toClipboard'), note: tx('xfer.toClipboardNote') },
+      ...(t.save ? [{ label: tx('xfer.toFile'), note: tx('xfer.toFileNote', { name: fileName }) }] : []),
     ],
     0,
     true,
@@ -145,16 +146,16 @@ export async function exportGame(g: GameCore): Promise<void> {
   if (where === 0) {
     try {
       await t.copy(text);
-      await say(g, 'Export', 'The game is copied to the clipboard.');
+      await say(g, tx('xfer.export'), tx('xfer.copied'));
     } catch {
-      await say(g, 'Export', 'The clipboard is not available here.');
+      await say(g, tx('xfer.export'), tx('xfer.noClipboard'));
     }
   } else if (where === 1 && t.save) {
     try {
       const name = await t.save(text, fileName);
-      if (name !== null) await say(g, 'Export', `The game is saved as ${name}.`); // null: no place chosen
+      if (name !== null) await say(g, tx('xfer.export'), tx('xfer.savedAs', { name })); // null: no place chosen
     } catch {
-      await say(g, 'Export', 'A file could not be saved here.');
+      await say(g, tx('xfer.export'), tx('xfer.noFile'));
     }
   }
 }
@@ -167,7 +168,7 @@ export async function exportGame(g: GameCore): Promise<void> {
 export async function importGame(g: GameCore): Promise<boolean> {
   const t = g.hooks.transfer;
   if (!t) return false;
-  const from = await choose(g, 'Import', [{ label: 'From the clipboard' }, { label: 'From a file' }], 0, true);
+  const from = await choose(g, tx('xfer.import'), [{ label: tx('xfer.fromClipboard') }, { label: tx('xfer.fromFile') }], 0, true);
   let text: string | null;
   if (from === 0) {
     try {
@@ -175,21 +176,21 @@ export async function importGame(g: GameCore): Promise<boolean> {
     } catch {
       // The clipboard not to be read here (a browser that will not, an app's web view): the page's box to paste into.
       if (!t.pasteBox) {
-        await say(g, 'Import', 'The clipboard cannot be read here.');
+        await say(g, tx('xfer.import'), tx('xfer.cannotRead'));
         return false;
       }
       text = (await t.pasteBox())?.trim() ?? null;
       if (text === null) return false;
     }
     if (!text) {
-      await say(g, 'Import', 'The clipboard is empty.');
+      await say(g, tx('xfer.import'), tx('xfer.empty'));
       return false;
     }
   } else if (from === 1) {
     try {
       text = (await t.open()).trim();
     } catch {
-      await say(g, 'Import', 'The file could not be read.');
+      await say(g, tx('xfer.import'), tx('xfer.fileUnread'));
       return false;
     }
     if (!text) return false; // none picked
@@ -198,39 +199,37 @@ export async function importGame(g: GameCore): Promise<boolean> {
   try {
     file = readImport(text);
   } catch (e) {
-    const why = e instanceof SyntaxError ? 'it is not a saved game' : (e as Error).message;
-    await say(g, 'Import', `That will not do: ${why}.`);
+    const why = e instanceof SyntaxError ? tx('xfer.notASave') : (e as Error).message;
+    await say(g, tx('xfer.import'), tx('xfer.wontDo', { why }));
     return false;
   }
   const { settings: sent, ...save } = file;
   // The settings of a game exported before the mixer say Music and Sound FX in the old way: put in today's words first.
   const settings = sent && normaliseOptions(sent);
-  const name = saveCodec().avatarName(save) || 'The nameless';
+  const name = saveCodec().avatarName(save) || tx('xfer.nameless');
   const same = characters().find((c) => saveCodec().avatarName(c.data) === saveCodec().avatarName(save));
   // A new character only where there is room for one (MAX_CHARACTERS); a namesake's place may always be taken.
   const room = roomForCharacter();
   if (!same && !room) {
-    await say(g, 'Import', `${MAX_CHARACTERS} characters are kept, all there is room for: delete one to import ${name}.`);
+    await say(g, tx('xfer.import'), tx('xfer.full', { max: MAX_CHARACTERS, name }));
     return false;
   }
   const lines: { label: string; note: string; act: 'replace' | 'add' | null }[] = [
-    ...(same
-      ? [{ label: `Replace ${name}'s game`, note: `${name}'s game is kept among their earlier saves.`, act: 'replace' as const }]
-      : []),
+    ...(same ? [{ label: tx('xfer.replace', { name }), note: tx('xfer.replaceNote', { name }), act: 'replace' as const }] : []),
     ...(room
       ? [
           {
-            label: same ? 'Keep both' : `Add ${name}`,
-            note: `${name} is added as ${same ? 'another' : 'a'} character.`,
+            label: same ? tx('xfer.keepBoth') : tx('xfer.add', { name }),
+            note: tx(same ? 'xfer.addAnotherNote' : 'xfer.addNote', { name }),
             act: 'add' as const,
           },
         ]
       : []),
-    { label: 'Cancel', note: 'Nothing changes.', act: null },
+    { label: tx('xfer.cancel'), note: tx('xfer.cancelNote'), act: null },
   ];
   const answer = await choose(
     g,
-    'Import?',
+    tx('xfer.importQ'),
     lines.map(({ label, note }) => ({ label, note })),
     lines.length - 1,
     true,
@@ -248,7 +247,7 @@ export async function importGame(g: GameCore): Promise<boolean> {
   if (!localSave.put(JSON.stringify(save))) {
     if (!replacing) deleteCharacter(id);
     chooseCharacter(was);
-    await say(g, 'Import', 'The game could not be stored here.');
+    await say(g, tx('xfer.import'), tx('xfer.notStored'));
     return false;
   }
   return true;

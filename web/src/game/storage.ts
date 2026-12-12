@@ -60,11 +60,11 @@ export function autosave(g: GameCore): boolean {
   const saved = localSave.write(g);
   // In the log, whatever window was being drawn in: coming back from "All is lost" to the last save, the screen's
   // was, and the note was printed over the frame's corner.
-  const t = g.text;
-  const was = t.current;
-  t.select(Win.messages);
-  g.print(saved ? '(saved)\n' : 'Not saved!\n');
-  t.select(was);
+  const w = g.text;
+  const was = w.current;
+  w.select(Win.messages);
+  g.print(saved ? t('menu.savedNote') : t('menu.notSaved') + '\n');
+  w.select(was);
   return saved;
 }
 

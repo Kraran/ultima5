@@ -73,7 +73,7 @@ async function dying(g: Game): Promise<void> {
   // The port's: the party's end said, and held until it is read - a trapdoor into Stonegate's lava, drowning, a fight
   // lost - before All is lost is put to the player, where it came at once and read as a jump to the saves (#90).
   const { keyToGoOn } = await import('./input.ts');
-  g.print('\nThe party has perished!\n');
+  g.print(tx('dead.perished'));
   await keyToGoOn(g);
   // The port's (from the ultima3 port): the choice to take up the last save again instead, or one of the seven before
   // it - each greyed, and said, where there is none - each line saying what it does. A choice, not a question to be
@@ -87,30 +87,30 @@ async function dying(g: Game): Promise<void> {
     const { choose, restoreView } = await import('./menu.ts');
     const lines = [
       {
-        label: 'Load the last save',
+        label: tx('dead.last'),
         enabled: last !== null,
         note: last
-          ? `Back to the game saved ${savedWhen(last.data.written, Date.now(), true)} (${savedWhere(g, last.data)}), all since undone.`
-          : 'No game has been saved yet.',
+          ? tx('dead.lastNote', { when: savedWhen(last.data.written, Date.now(), true), where: savedWhere(g, last.data) })
+          : tx('menu.noSaves'),
       },
       {
-        label: 'Load an earlier save',
+        label: tx('dead.earlier'),
         enabled: earlier.length > 0,
         note:
           earlier.length === 0
-            ? 'No save before the last is kept yet.'
+            ? tx('dead.earlierNone')
             : earlier.length === 1
-              ? 'Back to the save before the last, chosen by when and where it was made.'
-              : `Back to one of the ${earlier.length} saves before the last, chosen by when and where each was made.`,
+              ? tx('dead.earlierOne')
+              : tx('dead.earlierMany', { n: earlier.length }),
       },
-      { label: "Lord British's aid", note: 'Raised in his castle at dawn, as in 1988: all carried kept, some experience lost.' },
+      { label: tx('dead.aid'), note: tx('dead.aidNote') },
     ];
     let at = last ? 0 : 2;
     for (;;) {
-      const i = await choose(g, 'All is lost', lines, at);
+      const i = await choose(g, tx('dead.title'), lines, at);
       if (i === 0 && last) await takeUp(g, last.data);
       if (i === 1) {
-        const chosen = await chooseSave(g, 'Earlier saves', earlier);
+        const chosen = await chooseSave(g, tx('dead.earlierTitle'), earlier);
         if (chosen) await takeUp(g, chosen.data);
         at = 1;
         continue;
