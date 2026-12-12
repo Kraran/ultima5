@@ -3256,4 +3256,18 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       ITEM: 'armes',
     },
   },
+  '3:10': {
+    s: {
+      1: 'une abomination aux ailes de cuir\n\n{91}',
+      5: 'Mortel immonde, vous avez troublé mon paisible repos !"\n\n{8f}"Mon devoir lié est d\'empêcher les intrus de passer ! Et ainsi ferai-je !"\n\n{8f}"Mais d\'abord, vous semblez une personne lettrée, aussi vous offré-je une solution lettrée au problème présent..."\n\n{8f}"Je propose un combat d\'esprit pour votre passage. Si je gagne, je vous occirai ; si vous gagnez, je vous laisserai passer pour affronter les périls au-dedans !"\n\n{8f}"Acceptez-vous ?',
+      6: 'Qu\'il en soit ainsi !{8b}"\n{82}',
+      8: 'Ah bien, je n\'ai pas éprouvé mon esprit depuis longtemps !"\n\n{8f}{92}',
+      9: "Qu'est-ce qui est haut comme une maison, rond comme une coupe, et que tous les chevaux du roi ne peuvent tirer vers le haut ?",
+      10: 'Ha ! Vous avez échoué ! Maintenant, tenons ma part du marché !{8b}"\n{82}',
+      12: 'Vous avez bien deviné, insensé : le puits ! Mais vous avez commis une erreur fatale !"\n\n{8f}"Ne jamais se fier à la parole d\'un Démon ! Ha, ha, ha !{8b}"\n{82}',
+    },
+    k: {
+      WELL: 'puits',
+    },
+  },
 };
