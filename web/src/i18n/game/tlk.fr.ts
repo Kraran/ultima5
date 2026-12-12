@@ -3024,4 +3024,22 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       JOIN: 'rejoindre',
     },
   },
+  '3:1': {
+    s: {
+      1: 'un mage hirsute en robe en lambeaux.\n\n"Enfin, une autre âme qui vive !"\n\n{ff}',
+      3: 'Je crains les Shadowlords !',
+      4: 'Prenez garde !',
+      8: 'Il y a des années, mon navire fut englouti par un énorme tourbillon. Les restes de mon navire s\'échouèrent sur cette île avec moi-même et trois autres."\n\n{8f}"Quand je repris mes esprits, j\'explorai les alentours, et trouvai une grande gemme brisée en trois shards."\n\n{8f}"Les Shards, emplis de mal, me poussèrent à tuer mes trois compagnons, et de leur sang jaillirent les trois Shadowlords."\n\n{8f}"Emportant les Shards au fond de cet underworld, ils emprisonnèrent Lord British, et tiennent Blackthorn en leur pouvoir."\n\n{8f}"Ils ne m\'épargnent que pour me railler de telles nouvelles jusqu\'à mon dernier jour."\n\n{8f}{91}',
+      9: 'Sauverez-vous Britannia ?',
+      10: 'Quel dommage."\n{82}',
+      12: '{92}',
+      13: 'Puis-je me joindre à vous ?',
+      14: 'Quel dommage."\n{82}',
+      16: 'Laissez-moi racheter mes fautes."\n\n{84}',
+    },
+    k: {
+      FEAR: 'crains',
+      SHAD: 'shadowlords',
+    },
+  },
 };
