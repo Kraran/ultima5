@@ -1361,6 +1361,30 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       PATH: 'chemin',
     },
   },
+  '0:45': {
+    s: {
+      1: 'une jeune femme au grand coeur.',
+      2: 'Bonjour, {81}, je suppose que vous allez bien.',
+      3: 'Je partage la charge de travail dans les champs de la communauté.',
+      4: 'Portez-vous bien.{8c}{91}"\n\n{83}"Ah, au fait..."\n\n{83}{88}"\n{82}',
+      8: "Nous travaillons de longues journées, mais c'est un choix libre !",
+      12: 'Privée de liberté, que serait la virtue...',
+      14: "Nul n'est plus désespérément asservi que ceux qui croient à tort être libres !",
+      22: 'Ceux qui suivent sans réfléchir la volonté et la tyrannie de Blackthorn ! Et pourtant, beaucoup se croient libres !',
+      23: '"\n{82}',
+    },
+    k: {
+      COMM: 'communauté',
+      FIEL: 'champs',
+      CHOI: 'choix',
+      FREE: 'libre',
+      VIRT: 'virtue',
+      HOPE: 'désespérément',
+      ENSL: 'asservi',
+      FALS: 'tort',
+      BELI: 'croient',
+    },
+  },
   '1:1': {
     s: {
       1: 'une jeune fille hâlée.',
