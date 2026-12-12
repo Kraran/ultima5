@@ -3853,4 +3853,28 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       DUCK: '',
     },
   },
+  '3:31': {
+    s: {
+      1: 'un combattant robuste.\n\n{91}',
+      3: 'Nous vivons ici à Bordermarch pour échapper aux Shadowlords !',
+      4: 'Adieu, bon Avatar !',
+      8: 'Des spectres du Mal !',
+      10: '{93}',
+      11: 'Ne nous sommes-nous pas déjà rencontrés ?',
+      12: 'Ah oui, je me souviens, c\'était avant les temps sombres !"\n\n{8f}{92}',
+      13: "Tu es l'Avatar de la légende, n'est-ce pas ?",
+      14: "Oh, j'aurais juré que c'était toi.",
+      16: '{93}',
+      17: 'Es-tu ici pour recruter des aventuriers pour ta cause ?',
+      18: 'Je vois.',
+      20: '{94}',
+      21: 'Je serais honoré de me joindre à toi, veux-tu de moi ?',
+      22: 'Je comprends.',
+      24: 'C\'est en effet un honneur de combattre à tes côtés."\n\n{84}',
+    },
+    k: {
+      EVIL: 'mal',
+      SHAD: 'spectres',
+    },
+  },
 };
