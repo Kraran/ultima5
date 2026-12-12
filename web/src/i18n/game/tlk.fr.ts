@@ -717,4 +717,24 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       SOIL: 'terre',
     },
   },
+  '2:23': {
+    s: {
+      1: 'un robuste valet de ferme.',
+      3: 'Je travaille pour Mademoiselle Vigil',
+      4: 'Bonne journée.',
+      8: 'Elle possède la ferme.',
+      10: "C'est là que je travaille.",
+      15: "Oui, l'aube est belle.\"\n\n{83}\"Difficile d'y résister, n'êtes-vous pas d'accord ?",
+      16: 'Assurément !',
+      17: 'À qui résistez-vous ?',
+      18: 'Je vois.',
+      21: 'Nous aussi, nous résistons à son régime abject et oppressif !"\n\n{8f}"Avez-vous jamais affronté un Shadowlord ?',
+      22: 'Nous avons ouï dire qu\'ici même, à la surface de Britannia, il est un lieu où leurs énergies se concentrent !"\n\n{8f}"Où exactement, nous l\'ignorons, mais vous en apprendrez peut-être davantage en cherchant Sir Sean, qui vit..."\n\n{8f}"Ah oui, au Lycaeum, sur Dagger Isle."\n\n{8f}"Si vous le trouvez, interrogez-le sur Stonegate ! Peut-être ces Spectres pourront-ils être chassés de ce plan d\'existence !"\n{82}',
+    },
+    k: {
+      MISS: 'mademoiselle',
+      VIGI: 'vigil',
+      FARM: 'ferme',
+    },
+  },
 };
