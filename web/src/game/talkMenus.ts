@@ -12,7 +12,7 @@ import { sayable, talksBackwards } from './words.ts';
 import { townsfolkSaying } from './ultima5Lexicon.ts';
 import { KEYWORD_LABELS } from './keywordLabels.ts';
 import { t } from '../i18n/index.ts';
-import { frenchLabel } from '../i18n/game/talk.ts';
+import { answerLabels, frenchLabel } from '../i18n/game/talk.ts';
 import { EITHER_ANSWERS, OPEN_ANSWERS } from './openAnswers.ts';
 import { talkMenu } from './speech.ts';
 import { merchantSpeaking } from './merchantSpeech.ts';
@@ -146,8 +146,10 @@ export async function answerMenu(
     const written = expected.length === 0 ? OPEN_ANSWERS[key] : undefined;
     // An either-or question, written for: its answers alone, in place of Yes, No and its words (EITHER_ANSWERS).
     const either = EITHER_ANSWERS[key];
-    if (either) for (const label of either) lines.push({ label, word: label.toUpperCase() });
-    else if (written) for (const label of written) lines.push({ label, word: label.toUpperCase() });
+    // (In French the label is the answer's French, the word said still the English it stands for.)
+    const french = answerLabels(g.talk.labels, key);
+    if (either) either.forEach((label, i) => lines.push({ label: french?.[i] ?? label, word: label.toUpperCase() }));
+    else if (written) written.forEach((label, i) => lines.push({ label: french?.[i] ?? label, word: label.toUpperCase() }));
     else if (!open) lines.push({ label: t('talk.yes'), word: 'YES' }, { label: t('talk.no'), word: 'NO' });
     for (const stub of either ? [] : expected) {
       // A letter alone is a way of saying yes (Malik's "o.k.?" listening for O), which Yes says: not a word to offer -
@@ -163,18 +165,20 @@ export async function answerMenu(
         reviewed: KEYWORD_LABELS[g.talk.labels + stub.toUpperCase()],
         backwards: !own.size || talksBackwards(own, said),
       });
+      const fr = word ? frenchLabel(g.talk.labels, stub) : undefined;
+      const label = fr || (word ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() : '');
       if (word && !lines.some((l) => l.word === sayable(stub, word)))
-        lines.push({ label: word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(), word: sayable(stub, word) });
+        lines.push({ label: fr ? label.charAt(0).toUpperCase() + label.slice(1) : label, word: sayable(stub, word) });
     }
   }
   // A question goes on being asked until it is answered; only a name may be kept to oneself - and a riddle may be
   // walked away from, which the original did not allow, since there the answer could always be typed.
-  if (own) lines.push({ label: 'Say nothing', word: '' });
+  if (own) lines.push({ label: t('talk.sayNothing'), word: '' });
   if (open) lines.push({ label: t('talk.knowNot'), word: knowNot(expected) });
   if (riddle || (open && again)) lines.push({ label: t('talk.takeLeave'), word: LEAVE });
   const at = await choose(
     g,
-    'Answer',
+    t('talk.answer'),
     lines.map((l) => ({ label: l.label, dim: l.dim })),
     0,
     false,

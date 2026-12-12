@@ -1096,6 +1096,8 @@ export const en = {
   'talk.anArrow': 'an arrow',
   'talk.aQuarrel': 'a quarrel',
   'talk.say': 'Say',
+  'talk.answer': 'Answer',
+  'talk.sayNothing': 'Say nothing',
   'talk.sayName': 'Name',
   'talk.sayJob': 'Job',
   'talk.takeLeave': 'Take leave',

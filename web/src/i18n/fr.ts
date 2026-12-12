@@ -1113,6 +1113,8 @@ export const fr: Partial<Record<Key, string>> = {
   'talk.anArrow': 'une flèche',
   'talk.aQuarrel': 'un carreau',
   'talk.say': 'Dire',
+  'talk.answer': 'Répondre',
+  'talk.sayNothing': 'Se taire',
   'talk.sayName': 'Nom',
   'talk.sayJob': 'Travail',
   'talk.takeLeave': 'Prendre congé',

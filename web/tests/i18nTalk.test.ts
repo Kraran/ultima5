@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { setAsciiOnly, setLanguage } from '../src/i18n/index.ts';
 import { gridSafe } from '../src/i18n/chars.ts';
 import { frenchLabel, frenchScript, typedToStub, withStubs, type TalkFr } from '../src/i18n/game/talk.ts';
+import { ANSWERS_FR } from '../src/i18n/game/answers.fr.ts';
+import { OPEN_ANSWERS, EITHER_ANSWERS } from '../src/game/openAnswers.ts';
 import { TLK_FR } from '../src/i18n/game/tlk.fr.ts';
 import { newGame } from './helpers.ts';
 
@@ -128,5 +130,11 @@ describe('the conversations in French (i18n/game/talk.ts)', () => {
     expect(g.words.forStub('star')).toBeTruthy();
     expect(g.words.forStub('shad')).toBeTruthy();
     expect(g.words.forStub('scep')).toBeNull();
+  });
+
+  it("gives each written answer's French, as many as the answers there are", () => {
+    for (const [key, labels] of Object.entries(ANSWERS_FR)) {
+      expect(labels.length, key).toBe((OPEN_ANSWERS[key] ?? EITHER_ANSWERS[key]).length);
+    }
   });
 });

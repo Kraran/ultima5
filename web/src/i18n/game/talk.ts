@@ -10,6 +10,7 @@
 
 import { asciiFold, plain } from '../chars.ts';
 import { gameText, language } from '../index.ts';
+import { ANSWERS_FR } from './answers.fr.ts';
 import { TLK_FR, type TalkFr } from './tlk.fr.ts';
 
 export type { TalkFr };
@@ -36,6 +37,11 @@ const fold = (s: string): string => asciiFold(plain(s)).toUpperCase().trim();
 export function talkFr(labels: string): TalkFr | undefined {
   if (language() !== 'fr') return undefined;
   return TLK_FR[labels.replace(/:$/, '')];
+}
+
+/** The French of a question's written answers (openAnswers.ts), in their order, where its conversation is in French. */
+export function answerLabels(labels: string, key: string): readonly string[] | undefined {
+  return talkFr(labels) ? ANSWERS_FR[key] : undefined;
 }
 
 /** The French word labelling a keyword of this conversation, its stub as the script writes it; none without one. */
