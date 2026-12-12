@@ -3067,4 +3067,26 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       AMUL: 'amulet',
     },
   },
+  '3:3': {
+    s: {
+      1: 'une grande et belle femme.',
+      3: 'Je pratique les arts mystiques.',
+      4: 'Marchez doucement, votre destin est grand !',
+      8: "Je vois que vous n'êtes pas un mortel ordinaire, mais l'Avatar de la légende, et donc familier de ma profession.",
+      14: '{91}',
+      16: '{92}',
+      17: 'Je le vois dans vos yeux, mais dites-moi, soutenez-vous le règne de Blackthorn ?',
+      18: 'Je vois.',
+      20: 'Je savais que celui qui a foulé le chemin de la Virtue ne pouvait approuver l\'état actuel des choses."\n\n{8f}{92}',
+      21: "J'ai vu l'Amulet que Lord British porta jadis. Elle gît oubliée dans l'Underworld, parmi les tombes de vaillants guerriers.\"\n\n{8f}\"Elle seule vous permettra de trouver votre chemin en un lieu de ténèbres impies, que j'ai prévu devoir vous barrer la route.\"\n\n{8f}\"C'est par-delà un tel lieu qu'il vous faut chercher, si vous voulez réparer l'injustice infligée au monde par Blackthorn et ses spectres !\"\n{82}",
+    },
+    k: {
+      ARTS: 'arts',
+      MYST: 'mystiques',
+      PROF: 'profession',
+      LEGE: 'légende',
+      AVAT: 'avatar',
+      AMUL: '',
+    },
+  },
 };
