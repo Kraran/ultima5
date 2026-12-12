@@ -864,4 +864,27 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       IDEA: 'idées',
     },
   },
+  '2:28': {
+    s: {
+      1: "un petit tronc d'homme barbu",
+      3: 'Je travaille ma forge, à faire de beaux accastillages !',
+      4: 'Revenez quand vous voulez, je serai là.',
+      10: 'De nos jours, ils se tournent vers toutes ces nouveautés magiques pour mener les navires, loin du temps de la sueur et du fer !',
+      20: "Dans ma jeunesse, on trouvait bizarre d'user d'autre chose que ce qui poussait sur les plages pour bâtir nos vaisseaux.\"\n\n{8f}\"Et fiers nous étions de notre ouvrage, même quand il coulait.\"\n\n{8f}\"Puis, juste comme j'apprenais le métier, on s'est mis à employer plus de fer et d'acier que de bois. Et tout allait bien jusqu'à maintenant.",
+      26: 'Maintenant, avec toute cette magie, personne ne sait plus ce qui se passe !',
+    },
+    k: {
+      PART: 'accastillages',
+      FORG: 'forge',
+      SHIP: 'navires',
+      SWEA: 'sueur',
+      IRON: 'fer',
+      STUF: 'nouveautés',
+      MAGI: 'magie',
+      DAYS: 'temps',
+      TIL: 'maintenant',
+      UNTI: 'maintenant',
+      NOW: 'maintenant',
+    },
+  },
 };
