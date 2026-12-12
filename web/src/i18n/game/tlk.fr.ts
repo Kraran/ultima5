@@ -1032,6 +1032,25 @@ export const TLK_FR: Readonly<Record<string, TalkFr>> = {
       LORD: 'seigneur',
     },
   },
+  '0:35': {
+    s: {
+      1: 'Une belle jeune fille.\n\n"Salut, {81}, mon vieil ami, quel bonheur de te revoir !"\n\n{8f}{91}',
+      3: 'Je travaille ici pour la Résistance depuis que Blackthorn a pris le pouvoir.',
+      4: "Viens me chercher bientôt, vieil ami : je n'attends que de te rejoindre !",
+      7: 'Alors dis-moi, es-tu revenu pour remettre les choses en ordre ?',
+      10: 'Quoi ! Non ! Hors de ma vue !"\n{82}',
+      13: 'Bien !"\n\n{83}"Tes voyages se sont-ils bien passés jusqu\'ici ?',
+      16: 'Dommage."\n\n{93}',
+      18: 'Ravie de l\'entendre."\n\n{93}',
+      19: 'Je travaille ici pour la Résistance depuis que Blackthorn a pris le pouvoir."\n\n{8f}{94}',
+      20: 'Est-il temps que je me joigne à ta quête ?',
+      21: 'Fais-moi seulement signe.',
+      23: 'J\'ai soif de combat !"\n\n{84}',
+    },
+    k: {
+      JOIN: 'rejoindre',
+    },
+  },
   '2:1': {
     s: {
       1: 'un musicien mélancolique.',
